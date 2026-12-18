@@ -1,0 +1,100 @@
+{
+  "dataset": "MELD",
+  "task": "sentiment",
+  "model": "TF-IDF + LogisticRegression",
+  "protocol": "official dialogue splits; train-only vocabulary; dev macro-F1 selects C",
+  "scope": "text-only reference, no masked-face claim",
+  "counts": {
+    "train": 9989,
+    "dev": 1109,
+    "test": 2610
+  },
+  "seed": 42,
+  "selected_C": 1.0,
+  "validation_trials": [
+    {
+      "C": 0.1,
+      "accuracy": 0.4842200180342651,
+      "macro_f1": 0.3536868305194396,
+      "weighted_f1": 0.39979695383752534
+    },
+    {
+      "C": 1.0,
+      "accuracy": 0.5374211000901713,
+      "macro_f1": 0.481030211083939,
+      "weighted_f1": 0.513714302978852
+    },
+    {
+      "C": 10.0,
+      "accuracy": 0.5112714156898106,
+      "macro_f1": 0.47486739748567675,
+      "weighted_f1": 0.5008762806633996
+    }
+  ],
+  "test": {
+    "accuracy": 0.5754789272030651,
+    "macro_f1": 0.512569053141945,
+    "weighted_f1": 0.5539695681063935
+  },
+  "majority_test": {
+    "accuracy": 0.4812260536398467,
+    "macro_f1": 0.21658906708053113,
+    "weighted_f1": 0.3126849060381001
+  },
+  "classification_report": {
+    "negative": {
+      "precision": 0.5687203791469194,
+      "recall": 0.43217286914765907,
+      "f1-score": 0.49113233287858116,
+      "support": 833.0
+    },
+    "neutral": {
+      "precision": 0.5784883720930233,
+      "recall": 0.7921974522292994,
+      "f1-score": 0.6686827956989247,
+      "support": 1256.0
+    },
+    "positive": {
+      "precision": 0.5719844357976653,
+      "recall": 0.2821497120921305,
+      "f1-score": 0.37789203084832906,
+      "support": 521.0
+    },
+    "accuracy": 0.5754789272030651,
+    "macro avg": {
+      "precision": 0.5730643956792026,
+      "recall": 0.5021733444896963,
+      "f1-score": 0.512569053141945,
+      "support": 2610.0
+    },
+    "weighted avg": {
+      "precision": 0.5740725525780861,
+      "recall": 0.5754789272030651,
+      "f1-score": 0.5539695681063935,
+      "support": 2610.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      360,
+      429,
+      44
+    ],
+    [
+      195,
+      995,
+      66
+    ],
+    [
+      78,
+      296,
+      147
+    ]
+  ],
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "elapsed_seconds": 0.9750857353210449
+}

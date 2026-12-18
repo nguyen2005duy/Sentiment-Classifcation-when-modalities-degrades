@@ -1,0 +1,5 @@
+# Does the budget effect survive reversing decode order?
+
+Use the same paired clips. Reverse which alignment is available to the confidence scheduler. Hold request count and mixing rule constant. A useful deployment rule should beat random allocation regardless of which alignment came first. Average over the two possible orders and compare with the exact expected UAR under uniform random selection of the same number of clips. Report individual orders too. Use the paired source and seed bootstrap from repair_analysis and inspect original-ASR losses. Primary endpoint is the order-averaged confidence advantage with the four-cohort adjustment. MOSI secondary. Compute the order-averaged gain over decoding once as well. The two orders are counterfactual schedules, not an ensemble available at quarter cost.
+
+Explore a decision-side safeguard against asymmetric uncertainty. Allocate the same fraction within each *predicted* class, assigning the rounding remainder to class 1. Compare against global low confidence and check both orders. This uses no labels or second transcript for scheduling. All analyses remain exploratory.

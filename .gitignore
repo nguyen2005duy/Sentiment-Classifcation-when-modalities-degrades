@@ -1,0 +1,44 @@
+# Raw datasets, media, and cached features (never commit)
+data/
+downloads/
+unified_multimodal_emotion/
+unified_multimodal_emotion_v2/
+third_party/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.pkl
+*.joblib
+*.h5
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Feature caches & logs
+experiments/features*/
+experiments/cache*/
+experiments/logs/
+logs/
+*.log
+
+# Python & environments
+speech/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+.DS_Store

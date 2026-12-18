@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Binary sentiment with surgical-mask simulation, filtered audio, and Whisper text. Entries show UAR / macro-F1 / ECE.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Model & Pooled & CMU-MOSEI & MELD \\
+\midrule
+Softmax & 0.798 / 0.795 / 0.086 & 0.841 / 0.827 / 0.057 & 0.677 / 0.675 / 0.149 \\
+Temperature-scaled softmax & 0.798 / 0.795 / 0.033 & 0.841 / 0.827 / 0.014 & 0.677 / 0.675 / 0.089 \\
+TMC & 0.800 / 0.797 / 0.022 & 0.842 / 0.827 / 0.014 & 0.683 / 0.681 / 0.079 \\
+EF-TMC & 0.798 / 0.795 / 0.080 & 0.840 / 0.826 / 0.047 & 0.681 / 0.679 / 0.149 \\
+Evidential hybrid & 0.801 / 0.797 / 0.052 & 0.842 / 0.828 / 0.024 & 0.681 / 0.680 / 0.112 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Paired Whisper control on a test subset using the same CPU decoder in all views.}
+\label{tab:wer}
+\begin{tabular}{lrr}
+\toprule
+Waveform & WER (\%) & $\Delta$ vs. clean (pts) \\
+\midrule
+Original & 33.2 & +0.0 \\
+Filtered & 35.2 & +2.0 \\
+Original + 5\,dB noise & 43.8 & +10.6 \\
+Filtered + 5\,dB noise & 48.1 & +14.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

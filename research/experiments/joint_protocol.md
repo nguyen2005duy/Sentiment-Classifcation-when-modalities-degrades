@@ -1,0 +1,5 @@
+# Joint-path replication
+
+Keep all 586 foreground clips and their independent 5 dB noise draws from the source-disjoint acoustic replication. Pass the exact same waveform bytes through the frozen Whisper decoder and HuBERT. Keep video masked. No changes to the trained models. The clean reference for the gap is unperturbed audio and the corresponding greedy Whisper transcript. The prior replication held the transcript fixed while the acoustic signal changed. This follow-up jointly changes the direct acoustic and transcript inputs. Include controls with the direct audio fixed and changing only text.
+
+Primary targets are mean UAR and correctness under both noise types. Compare the one-direction correction with the original paired baseline, muting the audio input, training without it, averaging paired and muted probabilities and the other acoustic projections. Examine direct audio contribution when transcripts deteriorate, using unperturbed Whisper as a paired reference. No selection of clips by test labels. Six paired seeds, two architectures, separate source bootstrap by corpus. This is a sequential internal replication on existing corpora.

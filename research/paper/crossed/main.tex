@@ -1,0 +1,180 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite,amsmath,booktabs,graphicx,hyperref}
+\hypersetup{hidelinks}
+\title{When Speech Noise Changes a Sentiment Decision\\
+Comparing Audio and Transcript Paths}
+\author{\IEEEauthorblockN{Duy Nguyen}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single noisy recording can enter a multimodal sentiment classifier twice, once as an acoustic representation and again as an automatic transcript. How often does each path change the decision? We cross the acoustic features and transcripts of the same utterance under white noise and competing speech at 5 dB. For each foreground utterance this yields four decisions. Comparing their edges separates sensitivity to each path from changes in accuracy. Across 928 distinct videos or dialogues in CMU-MOSEI and MELD, changing the transcript background produced 7.54 to 14.77 percentage points more class switches than changing the direct acoustic background. All four corpus-by-split intervals exclude zero after adjustment for these four comparisons. The direction held across five transcription strategies and three visual conditions. Averaging transcript embeddings from two temporal alignments improved test point estimates, but the gain did not replicate reliably on disjoint validation sources. The results identify a recurring source of decision instability and quantify the limits of addressing it through repeated transcription.
+\end{abstract}
+
+\section{Introduction}
+Consider a video classifier that consumes a face crop, the speaker's voice and words transcribed from that voice. Replacing a background fan with nearby conversation can change both speech-derived inputs. A correct prediction under one background and an incorrect one under the other tell us little about which path carried the change. Conversely, nearly identical average recall can hide frequent changes to individual decisions.
+
+Studies of multimodal sentiment have measured sensitivity to missing inputs, noise and changes in modality availability~\cite{hazarika-etal-2022-analyzing,mao2023robust}. Work on masked emotion recognition considers visual, acoustic and language evidence together~\cite{bujnowski2023select}. Recognition quality also depends on which words change. Rugayan et al.~\cite{rugayan} examine semantic assessment of automatic speech recognition (ASR) errors for downstream tasks including sentiment. These perspectives motivate an experiment where one waveform disturbance reaches two encoders and the unit of analysis is the downstream decision.
+
+We ask three questions. First, which speech-derived input changes the binary decision more often when the background changes at fixed signal-to-noise ratio (SNR)? Second, does the answer persist across visual conditions, decoding strategies and source groups? Third, can the system recover accuracy by transcribing the observed recording twice?
+
+We use a paired diagnostic with two physically realizable conditions and two controlled feature substitutions. Our primary result is a class-balanced difference in switching rates. A direct enumeration of the four predictions shows which utterances can contribute to this difference. We then compare a low-complexity intervention with beam search, repeated decoding, score averaging and selective inference. We report the validation check separately because the test sources informed method development.
+
+\section{A paired decision diagnostic}
+\subsection{Two paths from one recording}
+Let $W$ and $S$ denote white noise and competing speech. For a fixed utterance, visual input $v$ and fitted classifier $f$, let
+\begin{equation}
+ d_{ij}=\arg\max_y f_y(v,A(x_i),T(x_j)),\quad i,j\in\{W,S\}.
+\end{equation}
+Here $A$ extracts acoustic features and $T$ transcribes and encodes text. The diagonal cells use exactly the same recording for both encoders. The off-diagonal cells hold one path fixed and replace the other. They are post-encoding diagnostics. They do not model a deployment in which the system observes an unavailable clean recording. None of the four cells requires a clean input.
+
+Write $(a,b,c,d)=(d_{WW},d_{WS},d_{SW},d_{SS})$. With brackets denoting indicators, define
+\begin{align}
+ I_T &= ([a\ne b]+[c\ne d])/2,\\
+ I_A &= ([a\ne c]+[b\ne d])/2,\\
+ D &= I_T-I_A.
+\end{align}
+These are the coordinate influences of a two-variable Boolean function under uniform weighting of the other coordinate~\cite{odonnell}. The contribution here is their application to two paths from the same physical disturbance. The construction does not depend on the scale of the predicted probabilities.
+
+\subsection{Which decisions contribute?}
+For binary outputs there are exactly 16 possible tables. If all decisions agree, both influences vanish. If one corner differs from the other three, each influence is $1/2$. In a checkerboard, both equal one. The remaining cases are the two horizontal and two vertical partitions. Consequently
+\begin{align}
+ D={}&[a=c,\ b=d,\ a\ne b]\nonumber\\
+     &-[a=b,\ c=d,\ a\ne c].
+\end{align}
+Thus a positive average gap counts the excess of examples whose decision follows the transcript background alone over examples whose decision follows the acoustic background alone. This statement applies to the two observed backgrounds for one model and utterance. It makes no assertion about a universally dominant modality.
+
+For example, $(0,1,0,1)$ contributes $+1$ regardless of the true sentiment. When the true class is positive, switching from $WW$ to $SS$ corrects the prediction. When it is negative, the same change introduces an error. We therefore report both switching and class-balanced recall (UAR). With binary decisions, the balanced fraction correct under both backgrounds equals mean diagonal UAR minus half the diagonal switch rate. This identity makes the tradeoff between accuracy and stability explicit.
+
+\section{Experimental design}
+\subsection{Foreground sources and models}
+We use near-frontal binary sentiment clips from CMU-MOSEI~\cite{zadeh2018multimodal} and MELD~\cite{poria2019meld}, excluding neutral or zero sentiment. The official splits are preserved. Of 7,660 MOSEI training clips, 6,478 fit the models and transformations. Another 1,182 from separate videos provide calibration inputs. No MELD data enter fitting. Evaluation samples one eligible utterance per source video or dialogue. The test probe excludes sources from an earlier pilot. Validation uses all represented validation groups. Table~\ref{sources} gives exact counts. Different groups need not contain different speakers.
+
+\begin{table}[t]
+\centering
+\caption{One foreground clip per source. Counts precede noise generation.}
+\label{sources}
+\begin{tabular}{lrrr}
+\toprule
+Cohort & Negative & Positive & Total\\
+\midrule
+MOSEI test &121&318&439\\
+MELD test &89&58&147\\
+MOSEI validation &64&177&241\\
+MELD validation &72&29&101\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We reuse the same twelve fitted models throughout. They comprise a trusted multi-view classifier (TMC)~\cite{han2021trusted} and a softmax transformer, each trained with seeds 42--47. TMC combines modality-specific evidence. The transformer uses two layers with four attention heads and a learned gate. Both have width 64. The three active inputs are text, direct audio and face features. Auxiliary input slots receive zeros.
+
+Frozen text features concatenate SiEBERT and CardiffNLP Twitter RoBERTa representations and logits with an all-MiniLM-L6-v2 sentence embedding. An emotion-tuned HuBERT~\cite{hsu2021hubert} provides acoustic features, and a facial-expression vision transformer provides video features. Standardization and principal component analysis use only the model-fit partition. The projected dimensions are 256, 192 and 128 for text, audio and video.
+
+Each training example has a reference view and a degraded view. We use the human transcript, original audio and visible face for the reference. The latter combines a synthetic surgical mask, speech low-pass filtered at 3.2 kHz and its Whisper transcript. The views share modality dropout draws with probabilities 0.25 for text and 0.15 each for audio and video. A cosine consistency penalty of weight 0.35 aligns the degraded representation with the detached reference. AdamW uses an initial learning rate of $7\times10^{-4}$ with cosine decay over 12 fixed epochs. We evaluate the final epoch. Neither evaluation background is added to the paired training recipe.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{switching.pdf}
+\caption{Excess switching through the transcript path. The left panel gives the four primary differences with adjusted intervals. The right panel shows point estimates for all five transcription strategies under each visual condition. The same sources and models recur across conditions.}
+\label{fig:cross}
+\end{figure*}
+
+\subsection{Waveforms and decoding}
+We restrict foreground speech to the first ten seconds at 16 kHz. Each utterance receives a Gaussian white noise draw and a mixture of four distinct MOSEI training videos. We standardize each interfering recording, apply a random circular offset, wrap short signals, and center their sum. For each noise vector $n$, the mixture is
+\begin{equation}
+ x_n=x+10^{-5/20}\,\|x\|_2\,n/\|n\|_2 .
+\end{equation}
+Equal SNR does not imply equal perceptual difficulty. The test backgrounds use recordings from the training calibration partition. Validation uses model-fit recordings and new noise draws. This change limits interpretation of differences between splits. Hashes verify waveform identity across speech encoders.
+
+Whisper base.en~\cite{radford2023whisper} uses CPU INT8 inference, a 12-second window, no timestamps and a 64-token generation allowance. The primary analysis uses greedy decoding and a simulated surgical mask. The two alignments were decoded separately on test and in the same batch on validation, alternating the order by clip. The other visual states are a visible face and zeroed vision features. Face detection precedes masking. The four additional transcript strategies are a shifted greedy decode, an average of the two greedy embeddings, the first hypothesis from width-two beam search, and an average of both beam embeddings. The shift replaces 320 ms of trailing padding with leading silence, preserving every recorded sample. The downstream model receives the mean of the two projected embeddings in one forward pass. A separate control averages two final probabilities. Multiple ASR hypotheses have precedent in spoken language understanding~\cite{ganesan-etal-2021-n}.
+
+\subsection{Estimation and scope}
+We average per-utterance quantities over models and then give the positive and negative classes equal weight. We resample foreground sources and training seeds independently with replacement, preserving paired conditions and retaining both architectures. Each split and corpus is analyzed separately. We draw 16,000 bootstrap samples. For the four primary switching differences we report 98.75\% percentile intervals, using a Bonferroni adjustment for a nominal 95\% family level. Other contrasts use pointwise 95\% intervals.
+
+This is an exploratory analysis. We fixed the switching protocol after observing earlier probability changes on these same sources. The adjustment covers the four specified comparisons only. The intervention and its validation criteria were fixed before the validation comparison. MOSEI validation had prior project use. Intervals condition on the cached decoder outputs, background draws and feature extractors. They do not cover the full preceding search over interventions.
+
+
+
+\section{Results}
+\subsection{A reproducible gap in decision switching}
+Changing the background in the transcript path produced more sentiment switches in all four cohorts (Table~\ref{switch}). The smallest adjusted lower endpoint was 1.97 points. In MOSEI test, 13.03\% of class-balanced decisions followed the transcript background alone, compared with 2.18\% following direct audio alone. Their difference gives the observed 10.85 points. In MELD validation these fractions were 16.78\% and 2.01\%.
+
+\begin{table}[t]
+\centering
+\caption{Class-balanced switch rates in percent. Differences and adjusted intervals are in percentage points.}
+\label{switch}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Cohort & Text & Audio & Difference [98.75\%]\\
+\midrule
+MOSEI test &17.26&6.41&10.85 [6.41, 15.81]\\
+MELD test &19.97&7.18&12.79 [5.64, 20.62]\\
+MOSEI validation &13.42&5.88&7.54 [1.97, 13.65]\\
+MELD validation &22.44&7.68&14.77 [5.73, 24.64]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap remained positive in all 60 combinations of cohort, visual input and transcript strategy (Fig.~\ref{fig:cross}). The minimum was 5.05 points. It was positive in all 120 class-specific comparisons after averaging models. Among the 720 individual architecture-by-seed comparisons, two reversed direction. Both occurred on MOSEI validation with softmax and the first beam hypothesis. The checks share sources and model weights. We count them to describe sensitivity to design choices.
+
+\subsection{Decoder variability and accuracy}
+Repeated greedy decoding can yield different transcripts. The test cohort has two unshifted runs with different CPU thread settings. We held the direct acoustic background fixed and compared their decisions on identical noisy recordings. Averaged over both direct audio inputs and both transcript backgrounds, the two runs disagreed on 1.57\% of MOSEI and 1.31\% of MELD decisions. Changing the transcript background within each run and averaging over runs yielded 17.25\% and 20.20\%. Paired excesses were 15.68 [12.42, 19.11] and 18.89 [13.65, 24.61] points respectively. We also shifted the same noisy input by 320 ms. The corresponding switch rates were 9.58\% and 15.29\%. Changing the background exceeded the effect of shifting by 7.67 [4.77, 10.72] points on MOSEI and 4.91 [$-0.35$, 10.48] on MELD. The latter estimate leaves substantial uncertainty about the role of alignment. No complete unshifted repeat was available for validation.
+
+The higher switch rate does not imply that one noise type universally harms accuracy. Moving both paths from white noise to competing speech on MELD test corrected 12.48\% of class-balanced decisions and spoiled 10.12\%. On MELD validation, the corresponding numbers were 9.26\% and 13.98\%. The direction of the net change reversed even though the transcript path remained more sensitive.
+
+\subsection{Can a second transcript help?}
+Table~\ref{methods} compares the two-alignment embedding average with a single greedy transcript and a beam pair. The alignment strategy improved the test point estimates by 1.62 and 2.39 points. On validation the changes were $+0.91$ [$-1.17$, 3.19] and $-0.21$ [$-3.27$, 2.78]. Against beam averaging they were $+1.40$ [$-0.58$, 3.56] and $-0.94$ [$-5.13$, 3.43]. These intervention intervals use the original 8,000 paired bootstrap draws. Neither corpus met the preselected validation criterion of an interval entirely above zero. On unperturbed masked speech the changes were $+0.65$ and $-0.29$ points, within the allowed 0.5-point loss on point estimates.
+
+\begin{table}[t]
+\centering
+\caption{Mean UAR over the two matched noisy recordings. Beam and alignment average transcript embeddings. Selective requests a second alignment only at low confidence.}
+\label{methods}
+\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}
+\toprule
+Cohort & Greedy & Beam & Alignment & Selective\\
+\midrule
+MOSEI test &75.77&76.83&77.39&77.32\\
+MELD test &63.52&65.24&65.91&65.43\\
+MOSEI validation &78.28&77.78&79.18&79.14\\
+MELD validation &64.58&65.31&64.37&65.03\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Averaging embeddings also failed to reliably suppress transcript switching. Compared with a single greedy decode, switching changed by $-2.14$ and $-2.43$ points on the test cohorts and $-0.66$ and $+1.96$ points on validation. All four pointwise intervals included zero.
+
+\begin{table}[t]
+\centering
+\caption{Validation with masked video, averaged over the two backgrounds. ECE uses ten equal-width confidence bins. Gap is unperturbed ASR UAR minus noisy UAR. All entries are percentages or percentage points.}
+\label{metrics}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Corpus & Method & UAR & F1 & Acc-2 & ECE & Gap\\
+\midrule
+MOSEI & Greedy &78.28&77.65&82.23&6.79&2.77\\
+& Beam &77.78&77.08&81.74&6.84&2.99\\
+& Alignment &79.18&78.41&82.76&6.45&2.51\\
+\midrule
+MELD & Greedy &64.58&62.60&66.50&15.86&3.72\\
+& Beam &65.31&63.25&66.87&15.85&4.72\\
+& Alignment &64.37&62.67&67.00&14.61&3.64\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{metrics} reports macro-F1, binary accuracy (Acc-2), expected calibration error (ECE) and paired degradation gaps. On MELD validation, alignment increased accuracy by 0.50 points while UAR fell by 0.21 points. As negative clips outnumbered positive ones by more than two to one, an accuracy-only comparison could favor a method that failed our balanced-recall criterion. We average each metric across individual models and backgrounds after computing it on the corresponding foreground set.
+
+\subsection{Cost of obtaining alternative transcripts}
+Two greedy passes consumed 1.77 times the decoder CPU time of one beam search across eight warmed batches of 24 waveforms. Timing includes mel extraction and detokenization and excludes text encoding and classification. As a cheaper alternative, we simulated requesting a second transcript when confidence fell into the bottom quarter of each model's training calibration distribution. Calibration used masked video and filtered ASR. Actual request rates under validation noise were 26.33\% on MOSEI and 43.48\% on MELD. Distribution shift therefore complicates enforcement of a fixed compute budget. Cached simulation cannot establish end-to-end latency.
+
+\section{Limitations and conclusion}
+The crossed cells can break natural acoustic and lexical correspondence. This intervention measures how a fixed classifier responds to a change in an input path. It cannot identify the semantic cause of a decision or show that text should receive less weight. One recognizer, one acoustic encoder, two synthetic backgrounds, a near-frontal subset and simulated masks limit generalization. MELD validation contains only 29 positive examples. Background videos can recur across mixtures, and the bootstrap does not resample the donor pool.
+
+Across the two corpora, decisions changed more frequently through automatic transcripts than through acoustic features. This result survived a change in decoding strategy and video availability. A second transcript yielded uncertain improvements on disjoint validation sources. A useful next test would vary recognizers and naturally recorded interference while preserving the paired design and measuring inference cost.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references,hazarika,ganesan}
+\end{document}

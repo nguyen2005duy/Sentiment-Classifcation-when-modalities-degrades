@@ -1,0 +1,5 @@
+# Does the 5 dB correction transfer across noise severity?
+
+The direction and models are frozen. No severity-specific fit or new training. Use the same 384 evaluation clips and simulated competing-speech mixtures. Compare 0, 5 and 10 dB SNR. Reuse the first white-noise draw only at each severity for equal noise counts. Reconstruct interference from the archived 5 dB waveform, verify the SHA256 hash, and rescale the same realization to each severity. Hold the unperturbed Whisper transcript and synthetic surgical overlay fixed. This is a direct acoustic stress test. No statement about ASR performance follows from this comparison.
+
+Measure class-balanced positive decision drift, individual absolute change in positive probability, decision switching, mean UAR and UAR requiring correctness under both interference types. Include controls fitted on white alone, competing speech alone, both directions, random direction and the unmodified paired model. Use 8,000 paired source and seed resamples on each dataset. The previously untested 0 and 10 dB conditions are held out by severity only, with familiar clips and interference realizations.

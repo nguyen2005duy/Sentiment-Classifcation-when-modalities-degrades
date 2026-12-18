@@ -1,0 +1,5 @@
+split,dataset,clips,foreground_overlap,with_training_clip_in_background,with_training_source_in_background,distinct_clips
+replication_audio,CMU-MOSEI,439,0,403,439,228
+replication_audio,MELD,147,0,133,147,154
+holdout_speech,CMU-MOSEI,241,0,0,0,0
+holdout_speech,MELD,101,0,0,0,0

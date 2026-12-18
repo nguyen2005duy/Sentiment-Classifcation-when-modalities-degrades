@@ -1,0 +1,3 @@
+# Exploratory follow-up on the embedding midpoint
+
+The fixed-count probability average lost to embedding averaging on all nine speech groups, with overlapping models and reused sources. Test one extra copy of the midpoint deviation from the mean of endpoint log odds. This uses both noisy transcripts on the existing quarter budget. No learned coefficients. Compare with midpoint (primary), endpoint log odds and the first alignment. The latter two test whether the original midpoint itself transfers. Report unconstrained decisions and a fixed-count diagnostic. Compare log-odds extrapolation with probability extrapolation. Keep the same four primary groups, safeguards, and uncertainty rules as quota_protocol.md. No independent confirmation is possible on these cohorts.

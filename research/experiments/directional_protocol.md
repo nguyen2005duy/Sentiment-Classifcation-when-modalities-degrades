@@ -1,0 +1,11 @@
+# Directional consistency experiment
+
+Exploratory tests on the two previously examined corpora. Fixed epoch 12. Equal network passes. Preserve the paired recipe including feature consistency and shared modality dropout. No tuning from test outcomes. Use TMC and Softmax with seeds 42–47, reporting seeds 45–47 separately as a training stability check. No fresh corpus is implied.
+
+Primary candidate is directional. Compute binary true-class probability margin 2p(y) − 1 on clean and degraded views. Detach the clean margin. Square the positive part of clean minus degraded, and average over the entire batch with zero weight if clean margin is nonpositive. Multiply by 0.25, equivalent to a unit coefficient on squared probability difference. Symmetric uses both directions, ungated removes the correctness check, gated keeps the check but uses both directions. Boundary caps the target at +0.2 before the one-sided penalty, aiming only to preserve a modest correct margin. Original baseline adds no margin loss. These losses are training-only. The clean view is subject to dropout during training.
+
+Primary outcome is UAR on surgical overlay, filtered audio and Whisper text (VAT). Guard against clean loss over 0.5 points. Also check three masks with noisier ASR, per-class metrics, calibration and correct-to-wrong and wrong-to-correct transitions on exactly the same clean-to-VAT contrast. The earlier ASR-only transition result motivated this test but uses a different intervention. Require consistent primary improvement on both datasets versus baseline and evidence of benefit over simpler controls before recommending a new loss. Intervals are exploratory and paired by source.
+
+## Follow-up after observing class-specific trade-offs
+
+Run two extra training arms on both architectures and all six seeds. Weight each example by the reciprocal frequency of its label in the fit split divided by two. Balanced applies these weights to the directional penalty. Brier applies the same weights to the squared complement of degraded true-label probability. This simpler classification control does not require the clean target. Compare each with the paired baseline and with the original directional loss, using the same evaluation. This extension was prompted by the observed trade-off between positive and negative recall, so it cannot provide fresh confirmation.

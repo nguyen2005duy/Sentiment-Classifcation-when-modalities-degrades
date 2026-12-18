@@ -1,0 +1,98 @@
+{
+  "checked_utc": "2026-12-05T11:17:36Z",
+  "assets": [
+    {
+      "asset": "mosi_features",
+      "status": "verified",
+      "bytes": 367257274,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null
+    },
+    {
+      "asset": "mosei_features",
+      "status": "verified",
+      "bytes": 4683341880,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null
+    },
+    {
+      "asset": "mosi_video",
+      "status": "verified",
+      "bytes": 513334806,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null
+    },
+    {
+      "asset": "mosei_video",
+      "status": "verified",
+      "bytes": 27289781932,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null
+    },
+    {
+      "asset": "meld_video",
+      "status": "verified",
+      "bytes": 10878146150,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null
+    },
+    {
+      "asset": "iemocap",
+      "status": "location_pending",
+      "bytes": null,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": "User reports approved access; awaiting authorized archive path or download link.",
+      "error": null
+    },
+    {
+      "asset": "mer2023",
+      "status": "verified",
+      "bytes": null,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null,
+      "completed_files": 13,
+      "total_files": 13,
+      "completed_bytes": 139909335375,
+      "expected_bytes": 139909335375,
+      "partial_allocated_bytes": 0,
+      "progress_note": "completed files await final whole-release verification; partial allocated bytes are unverified"
+    },
+    {
+      "asset": "mer2024",
+      "status": "verified",
+      "bytes": null,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": null,
+      "error": null,
+      "completed_files": 23,
+      "total_files": 23,
+      "completed_bytes": 218430964010,
+      "expected_bytes": 218430964010,
+      "partial_allocated_bytes": 0,
+      "progress_note": "completed files await final whole-release verification; partial allocated bytes are unverified"
+    },
+    {
+      "asset": "mafw",
+      "status": "location_pending",
+      "bytes": null,
+      "chunks_complete": null,
+      "chunks_total": null,
+      "reason": "User reports approved access; awaiting authorized archive path or download link.",
+      "error": null
+    }
+  ]
+}

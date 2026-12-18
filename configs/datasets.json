@@ -1,0 +1,32 @@
+{
+  "mosi_features": {
+    "dataset": "CMU-MOSI", "kind": "features", "gdrive_id": "1VqjkYqcgUlggZVN7B3NpXwQ-BIWIXxkj",
+    "path": "data/raw/mosi/aligned_50.pkl", "bytes": 367257274,
+    "sha256": "d3994fd25681f9c7ad6e9c6596a6fe9b4beb85ff7d478ba978b124139002e5f9",
+    "source": "https://github.com/thuiar/MMSA#2-datasets"
+  },
+  "mosei_features": {
+    "dataset": "CMU-MOSEI", "kind": "features", "gdrive_id": "16LfoCDw8LncJMVHaCOhN3H3_jjiKBmPu",
+    "path": "data/raw/mosei/aligned_50.pkl", "bytes": 4683341880,
+    "sha256": "45eccfb748a87c80ecab9bfac29582e7b1466bf6605ff29d3b338a75120bf791",
+    "source": "https://github.com/thuiar/MMSA#2-datasets"
+  },
+  "mosi_video": {
+    "dataset": "CMU-MOSI", "kind": "video", "gdrive_id": "1-38kUvB-3LTmMvb1bgkSVxgup0UvYQUp",
+    "path": "downloads/MOSI.Raw.zip", "source": "https://github.com/thuiar/MMSA#2-datasets"
+  },
+  "mosei_video": {
+    "dataset": "CMU-MOSEI", "kind": "video", "gdrive_id": "1LKsuRkO0MqfdLZIyjoBgEEQPH8napiKi",
+    "path": "downloads/MOSEI.Raw.zip", "source": "https://github.com/thuiar/MMSA#2-datasets"
+  },
+  "meld_video": {
+    "dataset": "MELD", "kind": "video", "url": "https://huggingface.co/datasets/declare-lab/MELD/resolve/main/MELD.Raw.tar.gz",
+    "path": "downloads/MELD.Raw.tar.gz", "bytes": 10878146150,
+    "sha256": "a56b4407d574195cbce470d86f9c9d72fcfea59b0e34502ecd4babee4a5c613e",
+    "source": "https://github.com/declare-lab/MELD"
+  },
+  "iemocap": {"dataset": "IEMOCAP", "status": "location_pending", "source": "https://sail.usc.edu/iemocap/iemocap_release.htm", "reason": "User reports approved access; awaiting authorized archive path or download link."},
+  "mer2023": {"dataset": "MER2023", "status": "location_pending", "source": "https://huggingface.co/datasets/MERChallenge/MER2023", "reason": "User reports approved access; awaiting authorized archive path or download link. Confirm permission for locally modified/masked derivatives."},
+  "mer2024": {"dataset": "MER2024", "status": "location_pending", "source": "https://github.com/zeroQiaoba/MERTools/tree/master/MER2024", "reason": "User reports approved access; awaiting authorized archive path or download link. README restricts sample editing; clarify local masking permission."},
+  "mafw": {"dataset": "MAFW", "status": "location_pending", "source": "https://github.com/MAFW-database/MAFW", "reason": "User reports approved access; awaiting authorized archive path or download link."}
+}

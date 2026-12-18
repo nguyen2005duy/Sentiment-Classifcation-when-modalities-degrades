@@ -1,0 +1,171 @@
+{
+  "modalities": "A",
+  "training": "clean",
+  "seed": 44,
+  "best_epoch": 7,
+  "validation_macro_f1": 0.10730119634060521,
+  "conditions": {
+    "clean": {
+      "accuracy": 0.45,
+      "macro_f1": 0.12652270210409747,
+      "weighted_f1": 0.35554263565891475
+    },
+    "lower_face": {
+      "accuracy": 0.45,
+      "macro_f1": 0.12652270210409747,
+      "weighted_f1": 0.35554263565891475
+    },
+    "lower_rectangle": {
+      "accuracy": 0.45,
+      "macro_f1": 0.12652270210409747,
+      "weighted_f1": 0.35554263565891475
+    },
+    "upper_face": {
+      "accuracy": 0.45,
+      "macro_f1": 0.12652270210409747,
+      "weighted_f1": 0.35554263565891475
+    },
+    "missing_visual": {
+      "accuracy": 0.45,
+      "macro_f1": 0.12652270210409747,
+      "weighted_f1": 0.35554263565891475
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_ce": 1.9654290080070496,
+      "validation": {
+        "accuracy": 0.11,
+        "macro_f1": 0.028314028314028315,
+        "weighted_f1": 0.0218018018018018
+      }
+    },
+    {
+      "epoch": 2,
+      "train_ce": 1.9645269513130188,
+      "validation": {
+        "accuracy": 0.11,
+        "macro_f1": 0.028314028314028315,
+        "weighted_f1": 0.0218018018018018
+      }
+    },
+    {
+      "epoch": 3,
+      "train_ce": 1.9546097815036774,
+      "validation": {
+        "accuracy": 0.11,
+        "macro_f1": 0.028314028314028315,
+        "weighted_f1": 0.0218018018018018
+      }
+    },
+    {
+      "epoch": 4,
+      "train_ce": 1.9540307819843292,
+      "validation": {
+        "accuracy": 0.11,
+        "macro_f1": 0.028314028314028315,
+        "weighted_f1": 0.0218018018018018
+      }
+    },
+    {
+      "epoch": 5,
+      "train_ce": 1.930384635925293,
+      "validation": {
+        "accuracy": 0.11,
+        "macro_f1": 0.028314028314028315,
+        "weighted_f1": 0.0218018018018018
+      }
+    },
+    {
+      "epoch": 6,
+      "train_ce": 1.8991219103336334,
+      "validation": {
+        "accuracy": 0.17,
+        "macro_f1": 0.06299130070223247,
+        "weighted_f1": 0.11057226705796036
+      }
+    },
+    {
+      "epoch": 7,
+      "train_ce": 1.8742550909519196,
+      "validation": {
+        "accuracy": 0.35,
+        "macro_f1": 0.10730119634060521,
+        "weighted_f1": 0.25831157635467983
+      }
+    },
+    {
+      "epoch": 8,
+      "train_ce": 1.8222019672393799,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 9,
+      "train_ce": 1.8228008151054382,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 10,
+      "train_ce": 1.5121799111366272,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 11,
+      "train_ce": 1.4348316192626953,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 12,
+      "train_ce": 1.6886332333087921,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 13,
+      "train_ce": 1.4338256120681763,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 14,
+      "train_ce": 1.64578977227211,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    },
+    {
+      "epoch": 15,
+      "train_ce": 1.4259572327136993,
+      "validation": {
+        "accuracy": 0.41,
+        "macro_f1": 0.08308004052684903,
+        "weighted_f1": 0.23843971631205674
+      }
+    }
+  ]
+}

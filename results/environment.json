@@ -1,0 +1,67 @@
+{
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+  "executable": "/mnt/data/duy-nguyen/additional_data/wav_transcript/speech/bin/python",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "repositories": {
+    "CMU-MultimodalSDK": {
+      "commit": "4f2eadcd7e7b9e20e83b868cdad385b41830285c",
+      "remote": "https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "IF-MMIN": {
+      "commit": "f4d65fc49640f3a1f88dc83cc21a8d12b6095f96",
+      "remote": "https://github.com/ZhuoYulang/IF-MMIN.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "MELD": {
+      "commit": "e8cedf27b5d2877e198332c957127e16eb214afe",
+      "remote": "https://github.com/declare-lab/MELD.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "MERTools": {
+      "commit": "89120b780ab18b28349f0e37dcc12b8cc253cb02",
+      "remote": "https://github.com/zeroQiaoba/MERTools.git",
+      "dirty": false,
+      "untracked_artifacts": true
+    },
+    "MIME": {
+      "commit": "55c18a5805a7b4c3c74391c4d42822b5465a2f6e",
+      "remote": "https://github.com/oiiizhou/MIME.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "MMIN": {
+      "commit": "69a45fedff66fa0da74205ad425440c1ee8f6d1f",
+      "remote": "https://github.com/AIM3-RUC/MMIN.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "MMSA": {
+      "commit": "a94e65d07fa1ae0d44e552390074b29b0898edfd",
+      "remote": "https://github.com/thuiar/MMSA.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "MissModal": {
+      "commit": "83713ff92d64084effd4e0f53334bfcc61e31f32",
+      "remote": "https://github.com/RH-Lin/MissModal.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "SocialMAE": {
+      "commit": "e77ac715f1cce68a228726e9ff5979a99ea547e1",
+      "remote": "https://github.com/HuBohy/SocialMAE.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    },
+    "TFR-Net": {
+      "commit": "00f06a68a44a6b6fc0043f01954336f30ec3b090",
+      "remote": "https://github.com/thuiar/TFR-Net.git",
+      "dirty": false,
+      "untracked_artifacts": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+predictor,outcome,spearman
+distance,draw_disagreement,0.2930312632106585
+distance,speech_noise_change,0.4125430890199456
+distance,additional_word_errors,-0.007708106112735491
+norm,draw_disagreement,0.007709923299797314
+norm,speech_noise_change,0.03541531136604905
+norm,additional_word_errors,0.14483777476858678

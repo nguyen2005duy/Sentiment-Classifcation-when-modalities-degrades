@@ -1,0 +1,3 @@
+# Frozen transcript perturbations on CMU-MOSI
+
+The single white-noise perturbation had positive noisy archive estimates across six seeds on MOSEI and MELD. Compare it against the unmodified baseline and Gaussian control on all 656 non-neutral MOSI test clips using the existing seven conditions. Primary endpoint is masked joint white-noise UAR with no more than 0.5 clean points lost. Also inspect whether the masked ASR to masked joint gap shrinks. Evaluate all ten interventions without refitting or changing the methods. Retain both architectures and independently resample six paired seeds and whole videos. Include the two duplicate exclusions separately. Other project models already used this corpus, so this is exploratory transfer.

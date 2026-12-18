@@ -1,0 +1,373 @@
+{
+  "method": "paired MAE, seed-averaged clip errors, source-video cluster bootstrap",
+  "config": {
+    "repetitions": 2000,
+    "seed": 42
+  },
+  "convention": "positive occlusion effect means masking hurts; negative augmentation effect means augmentation helps",
+  "limitation": "conditional on trained runs and synthetic overlays; no physical-mask or across-dataset generalization claim",
+  "occlusion_effects": [
+    {
+      "run": "mosi_spatial_lmf_augmented",
+      "condition": "lower_face",
+      "seeds": 3,
+      "mae_difference": 0.0007589186213193791,
+      "ci95": [
+        -0.004281037629866778,
+        0.006134509022725856
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_augmented",
+      "condition": "lower_rectangle",
+      "seeds": 3,
+      "mae_difference": -0.0004863934107197186,
+      "ci95": [
+        -0.0045301559721939826,
+        0.003605503300024046
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_augmented",
+      "condition": "upper_face",
+      "seeds": 3,
+      "mae_difference": 2.4402498261258602e-05,
+      "ci95": [
+        -0.004333827186117976,
+        0.004294763908567887
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_augmented",
+      "condition": "missing_visual",
+      "seeds": 3,
+      "mae_difference": -0.002901449311023216,
+      "ci95": [
+        -0.004986719818086305,
+        -0.0007815671205039621
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_clean",
+      "condition": "lower_face",
+      "seeds": 3,
+      "mae_difference": -0.015265097174579884,
+      "ci95": [
+        -0.07170129017419825,
+        0.04164573355372127
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_clean",
+      "condition": "lower_rectangle",
+      "seeds": 3,
+      "mae_difference": -0.0141989028839751,
+      "ci95": [
+        -0.06884610543259867,
+        0.04261729673442683
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_clean",
+      "condition": "upper_face",
+      "seeds": 3,
+      "mae_difference": -0.03469731925716994,
+      "ci95": [
+        -0.06610016759234838,
+        -0.0014766398699179125
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_lmf_clean",
+      "condition": "missing_visual",
+      "seeds": 3,
+      "mae_difference": -0.0026844500711566033,
+      "ci95": [
+        -0.021360964035649608,
+        0.015908682715998296
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_augmented",
+      "condition": "lower_face",
+      "seeds": 3,
+      "mae_difference": -0.0062146112576228416,
+      "ci95": [
+        -0.012121403685832303,
+        -3.890851002228333e-05
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_augmented",
+      "condition": "lower_rectangle",
+      "seeds": 3,
+      "mae_difference": -0.0036418732215873937,
+      "ci95": [
+        -0.007526735814044669,
+        0.0007787182690717924
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_augmented",
+      "condition": "upper_face",
+      "seeds": 3,
+      "mae_difference": -0.005781929436763355,
+      "ci95": [
+        -0.010629717885243854,
+        -0.0009972210013552373
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_augmented",
+      "condition": "missing_visual",
+      "seeds": 3,
+      "mae_difference": -0.005894014126719838,
+      "ci95": [
+        -0.010939726777406676,
+        -0.0009449129846297436
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_clean",
+      "condition": "lower_face",
+      "seeds": 3,
+      "mae_difference": 0.39138817926552016,
+      "ci95": [
+        0.2159523784745512,
+        0.5665757075037586
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_clean",
+      "condition": "lower_rectangle",
+      "seeds": 3,
+      "mae_difference": 0.23544540560729188,
+      "ci95": [
+        0.09096370238451212,
+        0.3897417219958255
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_clean",
+      "condition": "upper_face",
+      "seeds": 3,
+      "mae_difference": -0.03060220450568361,
+      "ci95": [
+        -0.10626679355480699,
+        0.057799192193680286
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_mer_attention_clean",
+      "condition": "missing_visual",
+      "seeds": 3,
+      "mae_difference": -0.03500862729865098,
+      "ci95": [
+        -0.06801428992529861,
+        -0.005324628682884948
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_tfn_clean",
+      "condition": "lower_face",
+      "seeds": 3,
+      "mae_difference": -0.002196786818397745,
+      "ci95": [
+        -0.07677783538579148,
+        0.07046676924009831
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_tfn_clean",
+      "condition": "lower_rectangle",
+      "seeds": 3,
+      "mae_difference": -0.031123677730212754,
+      "ci95": [
+        -0.08949254801687076,
+        0.028474613583642894
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_tfn_clean",
+      "condition": "upper_face",
+      "seeds": 3,
+      "mae_difference": -0.049122255284654165,
+      "ci95": [
+        -0.09585719415557943,
+        0.001477210482957948
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "run": "mosi_spatial_tfn_clean",
+      "condition": "missing_visual",
+      "seeds": 3,
+      "mae_difference": 0.0058299516218165,
+      "ci95": [
+        -0.019431169502654007,
+        0.03280424403279398
+      ],
+      "source_videos": 31,
+      "clips": 686
+    }
+  ],
+  "augmentation_effects": [
+    {
+      "model": "mosi_spatial_lmf",
+      "comparison": "augmented minus clean training",
+      "condition": "clean",
+      "mae_difference": -0.0063239791710201256,
+      "ci95": [
+        -0.03082133735764887,
+        0.020349663627525022
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_lmf",
+      "comparison": "augmented minus clean training",
+      "condition": "lower_face",
+      "mae_difference": 0.009700036624879133,
+      "ci95": [
+        -0.046943586014256716,
+        0.06356179092696614
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_lmf",
+      "comparison": "augmented minus clean training",
+      "condition": "lower_rectangle",
+      "mae_difference": 0.007388530302235257,
+      "ci95": [
+        -0.04778751180561431,
+        0.06006663779644146
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_lmf",
+      "comparison": "augmented minus clean training",
+      "condition": "upper_face",
+      "mae_difference": 0.028397742584411075,
+      "ci95": [
+        -0.008542174077211568,
+        0.060186753410059045
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_lmf",
+      "comparison": "augmented minus clean training",
+      "condition": "missing_visual",
+      "mae_difference": -0.006540978410886734,
+      "ci95": [
+        -0.03354203572017686,
+        0.02133835244126799
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_mer_attention",
+      "comparison": "augmented minus clean training",
+      "condition": "clean",
+      "mae_difference": -0.01431543841429482,
+      "ci95": [
+        -0.05974877137190762,
+        0.0303107414426317
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_mer_attention",
+      "comparison": "augmented minus clean training",
+      "condition": "lower_face",
+      "mae_difference": -0.41191822893743785,
+      "ci95": [
+        -0.6065737956521231,
+        -0.2092738067087937
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_mer_attention",
+      "comparison": "augmented minus clean training",
+      "condition": "lower_rectangle",
+      "mae_difference": -0.2534027172431741,
+      "ci95": [
+        -0.42901288460813114,
+        -0.08617478175006002
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_mer_attention",
+      "comparison": "augmented minus clean training",
+      "condition": "upper_face",
+      "mae_difference": 0.01050483665462544,
+      "ci95": [
+        -0.0900552211644419,
+        0.10637336321968106
+      ],
+      "source_videos": 31,
+      "clips": 686
+    },
+    {
+      "model": "mosi_spatial_mer_attention",
+      "comparison": "augmented minus clean training",
+      "condition": "missing_visual",
+      "mae_difference": 0.014799174757636323,
+      "ci95": [
+        -0.024651148400228813,
+        0.0564209493942744
+      ],
+      "source_videos": 31,
+      "clips": 686
+    }
+  ]
+}

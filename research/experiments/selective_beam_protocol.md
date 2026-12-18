@@ -1,0 +1,3 @@
+# Conventional fallback on identical requests
+
+Use the exact same first probabilities and lowest-margin quarter as the alignment midpoint. Either replace the first prediction by the cached unshifted width-two beam embedding mean, or average the first and beam log odds with equal weight. Primary comparison is beam replacement minus alignment midpoint. Evaluate both first orders, and separately the unshifted first order because the beam input has no padding shift. No test fitting. Request counts match, decoder compute does not. Rebuild queues in 12,000 paired draws. Assess on both test and sibling cohorts with the same 0.5 point original safeguard and intervals as the quota study. Retain every available transfer cohort. This is a control on already studied data.

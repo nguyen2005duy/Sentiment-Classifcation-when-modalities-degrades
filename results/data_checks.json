@@ -1,0 +1,17 @@
+{
+  "mosi_clips": 2199,
+  "source_video_counts": {
+    "train": 52,
+    "valid": 10,
+    "test": 31
+  },
+  "source_splits_disjoint": true,
+  "all_video_paths_exist": true,
+  "neural_metrics_verified_against_sklearn": true,
+  "meld_pilot_prediction_metrics_verified": true,
+  "meld_pilot_official_split_counts": {
+    "train": 100,
+    "dev": 100,
+    "test": 100
+  }
+}

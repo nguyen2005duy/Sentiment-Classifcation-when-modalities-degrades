@@ -1,0 +1,7 @@
+# Paired transcript preference
+
+Exploratory follow-up using previously examined cohorts. Keep the low-confidence 25% schedule fixed. Can the direction separating degraded from unperturbed transcripts within a training utterance predict which alignment deserves greater weight on the same noisy clip?
+
+Primary rule uses 256 MOSEI fit utterances only. Fit logistic regression with C=1, no intercept on clean minus noisy ASR embedding differences and their negatives, each coordinate scaled by training RMS. Use the sigmoid of the signed projection of shifted minus first as shifted weight in an embedding mixture. No sentiment labels or reference transcripts enter fitting. Check source-group out-of-fold accuracy and whether the score orders actual word errors on non-tied pairs. Controls include reversed preference, absolute quality logistic regression, higher embedding norm, first only, shifted only, equal probability and equal embedding averages, and a beam comparison where available. Beam after greedy gating costs extra. Evaluate also the diagnostic ceiling from choosing the better sentiment decision with labels.
+
+Use the same metrics, seeds, bootstrap and acceptance criteria as repair_protocol.md. Primary contrast against equal embedding averaging on exactly the same requests, with original masked-ASR guard against first alone as well. If quality fails to transfer, distinguish poor ordering of word errors from poor sentiment value of lower word errors. Evaluate a diagnostic choosing lower errors with reference access, averaging on ties. No test fitting.

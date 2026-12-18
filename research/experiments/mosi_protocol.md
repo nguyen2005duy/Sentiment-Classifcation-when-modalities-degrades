@@ -1,0 +1,11 @@
+# CMU-MOSI transfer with shared waveform degradation
+
+Freeze before extracting new MOSI features. Use all 656 nonzero official test clips in data/processed/mosi_full.jsonl. Verify source separation from the MOSEI fit and other manifest clips. No fitting, calibration or method selection on MOSI. An older unrelated pipeline has evaluated these clips, so this is an exploratory third-corpus check. Keep all clips if possible and explicitly flag any missing face sequences. Use zero projected vision for missing faces. Use frozen HuBERT, greedy Whisper base.en INT8, the three text encoders and FER-ViT. Use up to the first ten seconds of speech with and without a single draw of white noise at 5 dB. Sample 12 frames from the clip for the existing unoccluded and surgical mask conditions.
+
+Primary comparison is baseline against all-channel, vision-only, audio plus text, diagonal and mean-direction filters on masked shared noise, with reference clean UAR as guardrail. Include rank loss and the factorial controls. Score clean, unperturbed ASR, masked unperturbed ASR, isolated noise paths with masks, and masked and unmasked shared noise. Report six training seeds on TMC and Softmax. Resample entire source videos. All baselines train solely on MOSEI with the frozen paired recipe.
+
+## Duplicate audit
+
+While checking acoustic hashes before MOSI sentiment scoring, two test IDs had identical original speech. Hashing all 2,199 source files found one byte-identical pair in validation and one in test. No byte-identical video crossed an official split. Keep official scores and recompute architecture-averaged UAR contrasts on the 655 unique nonzero test videos with each possible representative. Both IDs have negative labels, but the seeded white-noise draws and mask rendering may differ.
+
+Before MOSI scoring, add a secondary check of the pattern from the other corpora. Compare isolated transcript and acoustic UAR losses against the original Whisper condition with facial occlusion held fixed. Also estimate marginal filter effects over the other two channel settings. Use 8,000 paired source and seed resamples. This is a single noise draw per clip, whereas the two earlier probes average two. Do not pool the datasets.

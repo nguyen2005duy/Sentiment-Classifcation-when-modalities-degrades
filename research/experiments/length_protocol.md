@@ -1,0 +1,3 @@
+# Is short first-pass text a useful reason to call beam?
+
+In competing speech, beam replacement on the least confident quarter wins on MELD and loses on MOSEI in four comparisons apiece. Test a simple proxy without dataset labels. On requested clips use beam replacement if the first transcript whitespace word count is at most the median over 284 held-out training clips and both orders and all three conditions. Otherwise request the complementary alignment and use the embedding midpoint. Compare with both fixed policies and the reverse rule. Assess the same original safeguard and rebuilt intervals as before. This hypothesis was generated on reused data. Retain all failures.

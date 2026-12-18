@@ -1,0 +1,59 @@
+{
+  "mosi_full_extraction": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:25:52Z"
+  },
+  "mosei_feature_download": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:20:02Z"
+  },
+  "meld_download": {
+    "status": "waiting",
+    "updated_utc": "2026-12-02T11:20:02Z"
+  },
+  "mosei_lmf_clean": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:24:41Z"
+  },
+  "meld_video_prepare": {
+    "status": "running",
+    "updated_utc": "2026-12-02T11:22:42Z",
+    "command": [
+      "/mnt/data/duy-nguyen/additional_data/wav_transcript/speech/bin/python",
+      "scripts/prepare_meld_video.py"
+    ]
+  },
+  "meld_workflow": {
+    "status": "failed",
+    "updated_utc": "2026-12-02T11:23:29Z",
+    "error": "Command '['/mnt/data/duy-nguyen/additional_data/wav_transcript/speech/bin/python', 'scripts/prepare_meld_video.py']' returned non-zero exit status 1."
+  },
+  "mosi_merge": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:25:53Z"
+  },
+  "mosi_spatial_lmf_clean": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:26:23Z"
+  },
+  "mosi_spatial_lmf_augmented": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:26:54Z"
+  },
+  "mosi_spatial_tfn_clean": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:27:21Z"
+  },
+  "summarize_spatial": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:27:21Z"
+  },
+  "final_environment": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:27:21Z"
+  },
+  "final_report": {
+    "status": "complete",
+    "updated_utc": "2026-12-02T11:27:21Z"
+  }
+}

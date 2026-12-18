@@ -1,0 +1,106 @@
+{
+  "protocol": {
+    "preset": "rgb_rect_144x56_v1",
+    "clips_per_dataset": 160,
+    "frames": 3,
+    "model": "/home/dev-23/.cache/huggingface/hub/models--trpakov--vit-face-expression/snapshots/ef0bc6fc34241b6587e7e009e7711357be28c024",
+    "device": "cpu",
+    "views": [
+      "clean",
+      "mouth_blue",
+      "eyes_blue",
+      "mouth_dark",
+      "eyes_dark"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "skipped": [],
+  "anchor_error": 1.1920928955078125e-07,
+  "paired_uar_points": {
+    "Pooled sampled clips": {
+      "Mouth minus eyes, blue": [
+        -0.6863711001642037,
+        -2.0499197339754613,
+        0.6447610343112499
+      ],
+      "Mouth minus eyes, dark": [
+        -1.4318555008210179,
+        -2.980493524075626,
+        -0.005489878332695832
+      ],
+      "Mouth minus eyes, both appearances": [
+        -1.0591133004926108,
+        -2.38579225920104,
+        0.17147788827712598
+      ],
+      "Mouth minus clean, both appearances": [
+        -0.27422003284072244,
+        -1.4789980201766542,
+        0.9511263009904313
+      ],
+      "Eyes minus clean, both appearances": [
+        0.7848932676518882,
+        -0.23212644911877645,
+        1.9163495126956513
+      ]
+    },
+    "CMU-MOSEI": {
+      "Mouth minus eyes, blue": [
+        -0.7246376811594202,
+        -2.96631318554915,
+        1.0933254575230897
+      ],
+      "Mouth minus eyes, dark": [
+        -1.379354182557844,
+        -3.4205547046381546,
+        0.3788967258794839
+      ],
+      "Mouth minus eyes, both appearances": [
+        -1.0519959318586318,
+        -2.9007126506359406,
+        0.47061625749357583
+      ],
+      "Mouth minus clean, both appearances": [
+        0.36231884057971014,
+        -1.0310665695644583,
+        1.6571551089008596
+      ],
+      "Eyes minus clean, both appearances": [
+        1.414314772438342,
+        -0.6580402887750348,
+        3.7739617778642263
+      ]
+    },
+    "MELD": {
+      "Mouth minus eyes, blue": [
+        -1.4709940939449138,
+        -4.10040439443104,
+        1.2039800063349637
+      ],
+      "Mouth minus eyes, dark": [
+        -2.2492686427112654,
+        -4.704612359762981,
+        0.28748235531357064
+      ],
+      "Mouth minus eyes, both appearances": [
+        -1.8601313683280898,
+        -4.27387282294023,
+        0.5176324388209116
+      ],
+      "Mouth minus clean, both appearances": [
+        -1.4392559474526687,
+        -4.014372020517346,
+        1.0125945604779072
+      ],
+      "Eyes minus clean, both appearances": [
+        0.42087542087542085,
+        -1.0418251352265044,
+        1.7063756601357043
+      ]
+    }
+  }
+}

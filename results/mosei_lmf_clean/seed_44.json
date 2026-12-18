@@ -1,0 +1,77 @@
+{
+  "seed": 44,
+  "best_epoch": 3,
+  "best_validation_mae": 0.575206458568573,
+  "elapsed_seconds": 62.364840030670166,
+  "conditions": {
+    "clean": {
+      "mae": 0.6061315536499023,
+      "pearson": 0.6902411534866719,
+      "acc7": 0.4953852758102597,
+      "acc2_nonnegative": 0.7866494955999142,
+      "weighted_f1_nonnegative": 0.792194237481314,
+      "acc2_exclude_zero": 0.8208585580627408,
+      "weighted_f1_exclude_zero": 0.8201839461972387
+    },
+    "missing_visual": {
+      "mae": 0.6098709106445312,
+      "pearson": 0.6862386151414082,
+      "acc7": 0.4880875724404379,
+      "acc2_nonnegative": 0.7872934106031337,
+      "weighted_f1_nonnegative": 0.7926026650231623,
+      "acc2_exclude_zero": 0.8192074848651624,
+      "weighted_f1_exclude_zero": 0.8184342996176414
+    },
+    "missing_audio": {
+      "mae": 0.6078190207481384,
+      "pearson": 0.6887476970554395,
+      "acc7": 0.49559991414466625,
+      "acc2_nonnegative": 0.7928740072977034,
+      "weighted_f1_nonnegative": 0.7973219414647704,
+      "acc2_exclude_zero": 0.8219592735277931,
+      "weighted_f1_exclude_zero": 0.8206918909823195
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mae": 0.6847953321065922,
+      "valid_mae": 0.5842638611793518
+    },
+    {
+      "epoch": 2,
+      "train_mae": 0.5891229986794541,
+      "valid_mae": 0.5849177241325378
+    },
+    {
+      "epoch": 3,
+      "train_mae": 0.5502594824873072,
+      "valid_mae": 0.575206458568573
+    },
+    {
+      "epoch": 4,
+      "train_mae": 0.517804710249145,
+      "valid_mae": 0.5873924493789673
+    },
+    {
+      "epoch": 5,
+      "train_mae": 0.48549219986347303,
+      "valid_mae": 0.5804650783538818
+    },
+    {
+      "epoch": 6,
+      "train_mae": 0.4558601076122366,
+      "valid_mae": 0.592836320400238
+    },
+    {
+      "epoch": 7,
+      "train_mae": 0.4295424763295515,
+      "valid_mae": 0.5838768482208252
+    },
+    {
+      "epoch": 8,
+      "train_mae": 0.4020280431219743,
+      "valid_mae": 0.6009595394134521
+    }
+  ]
+}

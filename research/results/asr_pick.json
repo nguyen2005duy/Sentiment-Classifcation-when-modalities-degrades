@@ -1,0 +1,5 @@
+{
+  "pick": "nearest",
+  "score": 0.8565593568215881,
+  "rule": "mean clean, filtered and noisy development UAR, clean floor baseline minus 0.005"
+}

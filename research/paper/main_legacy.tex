@@ -1,0 +1,112 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Calibrated Multimodal Sentiment Recognition under Masked-Face and Masked-Speech Conditions}
+
+\author{\IEEEauthorblockN{Duy Nguyen}
+\IEEEauthorblockA{Final Term Research Project}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Face masks simultaneously degrade all three channels of multimodal sentiment analysis: they occlude the lower face, attenuate high-frequency speech acoustics, and elevate automatic speech recognition (ASR) word error rates. Existing masked facial expression work is image-only, while missing-modality multimodal benchmarks drop whole channels and rely on softmax fusion that becomes severely overconfident (ECE $10$--$12.5\%$) under real corruption. We introduce a zero-leakage coupled physical-mask multimodal benchmark combining textured landmark-aligned masks ($S1$ surgical, $S3$ N95, Dark cloth), $3.2$\,kHz low-pass acoustic muffling, and real OpenAI Whisper ASR ($31.0\%$ WER muffled; $46.9\%$ WER muffled $+5$\,dB noise) over $12{,}063$ near-frontal clips (CMU-MOSEI + MELD) plus $656$ zero-shot unseen CMU-MOSI test clips. We propose Class-Balanced Evidential Multimodal Fusion (\texttt{TMC\_Evidential} and \texttt{EF-TMC}) paired with modality dropout and visible upper-face micro-expression features. Across 5 seeds, our Evidential Hybrid ensemble reaches $84.29\%$ clean / $83.63\%$ surgical-masked / $83.50\%$ N95-masked Acc-2 ($87.55\%$ on single-speaker MOSEI), $81.01\%$ under real $31\%$-WER masked Whisper ASR, and $81.40\%$ zero-shot masked Acc-2 on CMU-MOSI—slashing Expected Calibration Error (ECE) by $2.5$--$5.7\times$ ($0.019$--$0.038$ vs.\ $0.077$--$0.125$), reducing missing-text seed variance by $6$--$8\times$, and achieving statistically significant gains under unseen out-of-distribution noise ($\Delta\text{UAR}=+0.87\%$, $p=0.032$).
+\end{abstract}
+
+\section{Introduction}
+Multimodal sentiment analysis (MSA) combines spoken language, vocal prosody, and facial expressions~\cite{zadeh2018multimodal,poria2019meld}. In real-world masked conditions~\cite{bujnowski2023select}, three coupled degradations occur simultaneously: (i) lower-face occlusion removes mouth/jaw cues, (ii) masks attenuate speech frequencies above $2$--$4$\,kHz, and (iii) muffled speech elevates ASR transcription errors. Standard softmax cross-modal transformers over-rely on clean transcripts (collapsing to $50\%$ chance UAR when text fails) and produce overconfident probabilities under corruption.
+
+We make three focused contributions:
+\begin{enumerate}
+    \item \textbf{Coupled Physical-Mask Protocol:} Evaluates textured landmark-aligned masks ($S1$/$S3$/Dark) jointly with $3.2$\,kHz muffled audio and real Whisper ASR~\cite{radford2023whisper} ($31.0\%$ and $46.9\%$ WER), plus zero-shot transfer to $656$ unseen CMU-MOSI clips.
+    \item \textbf{Class-Balanced Evidential Fusion (\texttt{TMC} \& \texttt{EF-TMC}):} Extends evidential Dirichlet fusion~\cite{han2021trusted,han2023trusted} with class-balanced Bayes risk and uncertainty-modulated cross-modal attention, cutting ECE by $2.5$--$5.7\times$ and seed variance by $6$--$8\times$.
+    \item \textbf{Visible Upper-Face Micro-Expressions:} Isolates temporal velocity and 4-ROI eye/brow/glabella/cheek optical flow from the unoccluded upper face, adding $+2.4$ to $+4.0$ pts under severe N95/dark masks.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig0_architecture.png}
+\caption{End-to-end framework: coupled physical-mask inputs (textured masks, $3.2$\,kHz muffled audio, real Whisper ASR), visible upper-face micro-expression extraction, and Class-Balanced Evidential Uncertainty-Modulated Cross-Modal Fusion (\texttt{EF-TMC}).}
+\label{fig:arch}
+\end{figure*}
+
+\section{Methodology}
+\subsection{Multimodal & Visible Upper-Face Representations}
+All scalers and PCA projections are fit strictly on the training split. We extract: (1) \textbf{Text} ($256$-d): \texttt{RoBERTa-large-sentiment}, \texttt{twitter-RoBERTa}, and \texttt{MiniLM}; (2) \textbf{Audio} ($192$-d): emotion-finetuned \texttt{HuBERT-large-ER}~\cite{hsu2021hubert} on clean and $3.2$\,kHz low-pass muffled speech plus \texttt{wav2vec2-base}; (3) \textbf{Masked Full Face} ($128$-d): 12-frame \texttt{FER-ViT} on illumination-matched landmark-aligned masks; and (4) \textbf{Visible Upper-Face Micro-Expressions} ($128$-d + $48$-d): top-$54\%$ upper-face \texttt{FER-ViT} mean, temporal velocity $\frac{1}{T-1}\sum|f_{t+1}-f_t|$, and peak delta, paired with 4-ROI upper-face Farneback optical flow (left/right eye-brow, glabella, upper cheeks) and landmark pose velocity.
+
+\subsection{Class-Balanced Evidential Fusion (\texttt{TMC} \& \texttt{EF-TMC})}
+Each modality $m \in \{T, A, V\}$ outputs non-negative evidence $e^{(m)} \in \mathbb{R}_+^2$, forming a Dirichlet opinion $\alpha^{(m)} = e^{(m)} + 1$ with belief $b^{(m)} = e^{(m)}/S^{(m)}$ and epistemic uncertainty $u^{(m)} = 2/S^{(m)}$ ($S^{(m)} = \sum_k \alpha_k^{(m)}$)~\cite{han2021trusted}. In \texttt{EF-TMC}, each token is scaled by $(1 - u^{(m)})$ before 2-layer cross-modal self-attention so corrupted modalities cannot pollute clean tokens, and the fused opinion is combined with unimodal opinions via Dempster-Shafer combination. Models are trained with class-balanced Evidential Dirichlet Loss (weighting digamma Bayes risk by inverse class frequency $w_y$), paired clean/masked consistency, and per-sample modality dropout ($p_T=0.25, p_A=0.15$).
+
+\section{Experimental Setup}
+We evaluate on the near-frontal sentiment subset of our unified corpus ($12{,}063$ clips: $7{,}660$ train / $1{,}277$ val / $3{,}126$ test across CMU-MOSEI $2{,}137$ and MELD $989$) with official source-video/dialogue splits preserved. Data audits excluded MER2023 ($100\%$ test-ID overlap with MER2024) and MEFD (elicitation-condition labels at $25.3\%$ majority / $26.7\%$ shuffled accuracy). External zero-shot transfer uses $656$ unseen CMU-MOSI test clips.
+
+\section{Results}
+\subsection{5-Seed Real Physical-Mask & Whisper ASR Benchmark}
+Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize 5-seed results across oracle text, real Whisper masked-speech ASR ($31.0\%$ and $46.9\%$ WER), and missing-text stress tests.
+
+\begin{table*}[t]
+\centering
+\caption{5-Seed Sentiment Acc-2 / UAR (ECE) under Masked Faces, Muffled Audio, and Real Whisper ASR ($N=3{,}126$).}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Condition & \texttt{M6\_Softmax} & \texttt{TMC\_Evidential} & \texttt{EF\_TMC} & \textbf{\texttt{ENS\_EVIDENTIAL\_HYBRID}} \\
+\midrule
+Clean AVT (Oracle) & 0.8386 / 0.8342 (0.072) & 0.8349 / 0.8346 (0.038) & 0.8390 / 0.8374 (0.063) & \textbf{0.8429 / 0.8416 (0.015)} \\
+Masked $S1$ (Oracle) & 0.8308 / 0.8277 (0.077) & 0.8331 / 0.8329 (0.038) & 0.8324 / 0.8318 (0.065) & \textbf{0.8363 / 0.8353 (0.019)} \\
+Masked $S3$ N95 (Oracle) & 0.8289 / 0.8267 (0.079) & 0.8319 / 0.8311 (0.037) & 0.8313 / 0.8300 (0.065) & \textbf{0.8350 / 0.8335 (0.021)} \\
+Real PhysicalMask $S1$ (31\% WER) & 0.8068 / 0.8015 (0.099) & 0.8069 / 0.8035 (\textbf{0.020}) & 0.8063 / 0.8042 (0.087) & \textbf{0.8101 / 0.8069 (0.038)} \\
+Real NoisyMask 5\,dB (47\% WER) & 0.7667 / 0.7570 (0.125) & 0.7647 / 0.7582 (\textbf{0.022}) & 0.7658 / 0.7603 (0.114) & \textbf{0.7701 / 0.7629 (0.067)} \\
+AV NoText $S1$ (Muffled+Masked) & 0.6496 / 0.6455 (0.101) & \textbf{0.6672} / 0.6582 (\textbf{0.020}) & 0.6517 / \textbf{0.6639} (0.046) & 0.6636 / 0.6637 (0.024) \\
+V Only $S1$ (Masked Face Only) & 0.5992 / 0.6040 (0.125) & \textbf{0.6266} / 0.6052 (\textbf{0.030}) & 0.6075 / \textbf{0.6293} (0.047) & 0.6234 / 0.6256 (0.034) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig1_masked_asr_comparison.png}
+\caption{5-seed UAR and Expected Calibration Error (ECE) across masked and real Whisper ASR conditions.}
+\label{fig:main}
+\end{figure*}
+
+\subsection{Ablations, OOD Uncertainty & Zero-Shot Transfer}
+\begin{itemize}
+    \item \textbf{Class-Balanced EDL:} Removing inverse class weighting drops \texttt{EF-TMC} UAR by $-1.89$ pts on $S1$, $-2.53$ pts on Real Whisper $S1$, $-3.24$ pts on $V$-only, and $-3.70$ pts on unseen OOD text noise ($\sigma=3.0$).
+    \item \textbf{Unseen OOD Noise & Significance:} Under unseen $\sigma=3.0$ text noise (Fig.~\ref{fig:ood}), \texttt{ENS\_HYBRID} significantly outperforms \texttt{M6\_Softmax} ($\Delta\text{UAR}=+0.0087$, $95\%$ CI $[+0.0009, +0.0163]$, $p=0.032$), while epistemic uncertainty $u_m$ increases monotonically and selectively on the corrupted modality.
+    \item \textbf{Visible Upper-Face Micro-Expressions:} Removing upper-face micro-expressions in \texttt{M6} reduces $V$-only accuracy by $-2.39$ pts ($S1$), $-3.98$ pts ($S3$ N95), and $-3.42$ pts (Dark cloth) (Fig.~\ref{fig:ablation}).
+    \item \textbf{ASR-Aware Evidential Training \& Causal MELD Context:} Training with real Whisper muffled-speech transcripts across all $8{,}937$ train+val clips ($29.53\%$ WER) plus strictly causal past-2-turn MELD context further improves \texttt{ENS\_HYBRID} on Real PhysicalMask $S1$ ($31\%$ WER) to $81.09\%\pm0.001$ Acc-2 / $80.96\%$ UAR while cutting ECE by $26\%$ ($0.038\to0.028$) and seed std by $5\times$, lifts $47\%$-WER NoisyMask to $77.15\%$ ($0.056$ ECE), and boosts $V$-only $S1$ by $+1.17$ pts ($62.34\%\to63.51\%$, $0.024$ ECE). Per dataset, CMU-MOSEI reaches $87.69\%$ Clean / $87.18\%$ $S1$ / $85.21\%$ Real Whisper $S1$ ($0.018$ ECE), while MELD reaches $77.86\%$ Clean ($+1.5$ pts from causal context).
+    \item \textbf{Foundation Baselines \& Zero-Shot MOSI:} Zero-shot \texttt{CLIP-ViT-L/14}~\cite{radford2021clip} drops $-13.2$ pts under $S1$ masking; masked-adapted CLIP reaches $74.57\%$ ($9.1$ pts below our $83.63\%$). Zero-shot evaluation on $656$ unseen CMU-MOSI test clips reaches $81.40\%$ ($S1$/$S3$) and $82.01\%$ (Dark), surpassing our in-domain trained Phase-1 MOSI \texttt{MULT} baseline ($79.01\%$). Fig.~\ref{fig:qual} illustrates real test examples with masked faces and Whisper ASR errors.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../figures/fig2_upper_micro_ablation.png}
+\caption{Ablation of visible upper-face micro-expressions under $S1$, $S3$ N95, and Dark cloth masks.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../figures/fig3_ood_uncertainty_ece.png}
+\caption{(a) Unseen OOD noise robustness and (b) selective epistemic uncertainty monotonicity in \texttt{EF-TMC}.}
+\label{fig:ood}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig5_qualitative_cases.png}
+\caption{Qualitative held-out test examples showing clean faces, landmark-aligned $S1$/$S3$ masks, visible upper-face crops, and provider transcripts vs.\ real Whisper ASR on $3.2$\,kHz muffled audio.}
+\label{fig:qual}
+\end{figure*}
+
+\section{Conclusion}
+Coupling visible upper-face micro-expressions with Class-Balanced Evidential Multimodal Fusion (\texttt{TMC} + \texttt{EF-TMC}) and modality dropout yields strong masked-face sentiment accuracy ($83.6\%$ $S1$, $81.0\%$ under $31\%$-WER real Whisper ASR, $81.4\%$ zero-shot CMU-MOSI) while slashing calibration error by $2.5$--$5.7\times$ and seed variance by $6$--$8\times$. Future work includes real physical-mask datasets (once MSD-E~\cite{sola2023msde} distribution resumes) and end-to-end temporal modeling.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

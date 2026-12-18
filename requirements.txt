@@ -1,0 +1,15 @@
+numpy
+scipy
+scikit-learn
+pandas
+opencv-python-headless
+requests
+huggingface-hub
+gdown
+tqdm
+pyyaml
+h5py
+librosa
+soundfile
+libarchive-c
+# Install torch/torchvision separately from https://download.pytorch.org/whl/cpu

@@ -1,0 +1,55 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Does Masked Video Still Help When Speech Is Degraded? A Paired Study of Multimodal Sentiment and Calibration}
+\author{\IEEEauthorblockN{Duy Nguyen}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate the contribution of video to binary sentiment recognition when simulated lower-face occlusion coincides with filtered speech and automatic transcripts. The study varies video, audio, and transcripts on the same utterances. We train on CMU-MOSEI and evaluate 2,137 CMU-MOSEI clips and 989 MELD transfer clips over three seeds. In trusted multi-view classification (TMC), adding surgical-mask video to filtered audio and Whisper text increases pooled unweighted average recall (UAR) by 0.91 percentage points (95\% source-group bootstrap interval [0.26, 1.57]). The matched comparison shows a 1.06-point gain on CMU-MOSEI and a negative estimate on MELD. In the primary masked condition, pooled expected calibration error is 0.086 for softmax, 0.033 for temperature-scaled softmax, and 0.022 for TMC. Pooled negative log-likelihood gives no clear advantage to TMC over temperature scaling. The results identify a modest visual contribution under simulated occlusion and show that the calibration comparison depends on the baseline and target corpus.
+\end{abstract}
+
+\section{Introduction}
+A face covering can affect visual and acoustic cues, and the acoustic change can propagate into automatic speech recognition (ASR)~\cite{corey2020acoustic}. Bujnowski et al. studied video, audio and ASR for emotion recognition with recordings of actors wearing actual masks~\cite{bujnowski2023select}. Robust-MSA studied modality-specific corruption in multimodal sentiment recognition~\cite{mao2023robust}. We use a paired input protocol to isolate the contribution of video under fixed audio and transcript degradation. The same protocol supports a comparison of probabilistic calibration against standard temperature scaling~\cite{guo2017calibration}.
+
+\section{Paired protocol}
+The binary sentiment subset uses the official CMU-MOSEI and MELD splits~\cite{zadeh2018multimodal,poria2019meld}. Of 7,660 near-frontal CMU-MOSEI training clips, 6,478 fit the models and 1,182 source-group-disjoint clips fit calibration temperatures. The CMU-MOSEI development set contributes 813 clips for epoch selection. We use 2,137 CMU-MOSEI and 989 MELD test clips. MELD contributes exclusively to transfer evaluation.
+
+Text representations combine two sentiment RoBERTa encoders and MiniLM. The ASR variant uses Whisper base.en~\cite{radford2023whisper}. Emotion-tuned HuBERT~\cite{hsu2021hubert} encodes the clean or 3.2\,kHz low-pass waveform. A frozen ViT encodes the full-face image for the specified treatment. We use landmark-aligned surgical, N95-style, and dark-cloth overlays. Absent modalities receive zero inputs. The degraded inputs use neither clean audio features nor clean face crops or reference-transcript length. Scaling and PCA are fit on model training groups and yield 256 text, 192 audio, and 128 vision components.
+
+The softmax transformer, TMC~\cite{han2021trusted}, and an uncertainty-gated evidential transformer use identical input conditions. They train on paired clean/reference and surgical/filtered/Whisper views, with dropout over text, audio, and video and a paired consistency penalty. The evidential training objectives use inverse-frequency class weights. We compare a fixed mixture and post-hoc temperature-scaled softmax in addition to the individual models. Each model uses hidden width 64 and 12 epochs with seeds 42, 43, and 44. Development UAR averaged across the clean and surgical settings selects the checkpoint. The temperature minimizes negative log-likelihood on the training-only calibration subset.
+
+\section{Results}
+\subsection{Matched clean-audio Whisper control}
+Separately from the embedded ASR cache, we decode paired waveforms with the same greedy INT8 Whisper base.en decoder for 256 randomly selected test clips (128 per dataset). Filtering increases pooled word error rate from 33.22\% to 35.19\%, a change of 1.97 points (95\% paired source-group interval [1.23, 2.77]). The 5\,dB noise-only and noise-plus-filtering conditions yield 43.80\% and 48.10\%, respectively (Table~\ref{tab:wer}). This control measures transcription sensitivity with the decoder and utterances held fixed.
+
+\subsection{Remaining visual information}
+In TMC, pooled UAR with filtered audio and Whisper text is 79.12\% without video, 80.03\% with surgical-mask video, and 80.61\% with clean video. Relative to removing the face, surgical-mask video adds 1.06 points on CMU-MOSEI (95\% CI [0.14, 1.94]) and changes MELD UAR by $-1.36$ points (95\% CI [$-2.80$, 0.03]). On MELD, surgical-mask versus clean video gives $-1.93$ points (95\% CI [$-3.12$, $-0.82$]). These comparisons use the same clips, audio and transcripts. Intervals resample source videos or dialogues and average paired effects across the three seeds. They are exploratory and unadjusted.
+
+For TMC, the benefit of masked video over absent video was 2.42 UAR points larger on CMU-MOSEI than on MELD (95\% CI [0.76, 4.09]). We estimated this difference by resampling source groups independently within each corpus 2,000 times, keeping conditions paired. The corresponding gaps were 0.25 points for softmax, 1.00 for EF-TMC and 0.87 for the mixture. All three intervals included zero. The evidence for a transfer gap is strongest for TMC. Corpus differences in recording conditions and label distributions preclude attributing the gap to a specific cause.
+
+\subsection{Equal-area occlusion control}
+Earlier facial expression studies compared eye and mouth occlusion~\cite{benitez2014facial}. We tested whether patch location matters for sentiment with filtered audio and Whisper text held fixed. We sampled 160 test clips per corpus and re-encoded up to three frames per clip for all views. We centered the same 144$\times$56 pixel rectangle on either the eye or mouth landmarks in a 224$\times$224 crop, using blue pleated and solid dark versions. All 320 clips yielded usable crops.
+
+In Table~\ref{tab:region}, averaged over appearances, TMC scored 1.06 UAR points lower with the mouth covered than with the eyes covered (95\% CI [$-$2.39, +0.17]). Both corpora showed the same direction. Relative to the same-frame clean baseline, mouth occlusion changed pooled UAR by $-$0.27 points and eye occlusion by +0.78 points. These estimates leave the role of mouth information unresolved. The rectangles can cover neighboring features, and the sample gives each corpus equal representation.
+
+\input{equal_area_table.tex}
+
+\subsection{Exploratory stable visual features}
+A separate logistic probe ranks face dimensions by class separation and drift between clean and surgical-mask training pairs. In the held-out dark-cloth simulation, the 64 selected dimensions yield .617 pooled visual-only UAR. Using all dimensions yields .531 and selecting 64 by class separation alone yields .606. The UAR gain over the dimension-matched baseline did not repeat within each test corpus, and fusion gains were inconclusive.
+
+\section{Limitations and conclusion}
+The overlays and shared low-pass filter simulate selected mask effects. Face detection precedes the overlay, and the benchmark does not capture changes in speech production, material-specific acoustics, or face tracking on actual masked faces. In the sentiment benchmark, the 5\,dB condition changes the waveform entering Whisper while the classifier audio remains filtered without additive noise. The cached ASR and HuBERT waveform durations have 12- and 10-second limits, respectively. In the core evaluation, reference text versus cached Whisper text includes ordinary ASR error as well as filtering. For TMC, masked facial evidence contributes modestly to sentiment on CMU-MOSEI and transfers poorly to MELD under this protocol. Temperature scaling is an essential reference for interpreting evidential calibration.
+
+\appendices
+\section{Calibration and supporting benchmarks}
+\input{submission_tables.tex}
+Table~\ref{tab:main} shows that temperature scaling closes much of the raw softmax ECE gap. Pooled TMC minus temperature-scaled softmax negative log-likelihood is $+0.003$ (95\% CI [$-0.005$, $+0.011$]). CMU-MOSEI favors temperature scaling on this score ($+0.014$, 95\% CI [$+0.005$, $+0.023$]), while MELD favors TMC ($-0.021$, 95\% CI [$-0.036$, $-0.006$]). The full result files include Acc-2, UAR, macro-F1, ECE, negative log-likelihood and Brier score for each model and condition.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

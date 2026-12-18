@@ -1,0 +1,77 @@
+{
+  "seed": 42,
+  "best_epoch": 3,
+  "best_validation_mae": 0.582319438457489,
+  "elapsed_seconds": 63.32584309577942,
+  "conditions": {
+    "clean": {
+      "mae": 0.6098230481147766,
+      "pearson": 0.6875914096041946,
+      "acc7": 0.4923803391285684,
+      "acc2_nonnegative": 0.7872934106031337,
+      "weighted_f1_nonnegative": 0.7929779823761046,
+      "acc2_exclude_zero": 0.8134287286736379,
+      "weighted_f1_exclude_zero": 0.8133433341297469
+    },
+    "missing_visual": {
+      "mae": 0.6161520481109619,
+      "pearson": 0.6835430568403708,
+      "acc7": 0.4831508907490878,
+      "acc2_nonnegative": 0.7836445589182228,
+      "weighted_f1_nonnegative": 0.7901740507349123,
+      "acc2_exclude_zero": 0.8112272977435333,
+      "weighted_f1_exclude_zero": 0.8117713989912998
+    },
+    "missing_audio": {
+      "mae": 0.6119961738586426,
+      "pearson": 0.6865921756922944,
+      "acc7": 0.4859411890963726,
+      "acc2_nonnegative": 0.7896544322816055,
+      "weighted_f1_nonnegative": 0.7949193638222369,
+      "acc2_exclude_zero": 0.8131535498073748,
+      "weighted_f1_exclude_zero": 0.8128784401735827
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mae": 0.6884587894680448,
+      "valid_mae": 0.6050432324409485
+    },
+    {
+      "epoch": 2,
+      "train_mae": 0.5943048751517518,
+      "valid_mae": 0.5868359208106995
+    },
+    {
+      "epoch": 3,
+      "train_mae": 0.5516863502051732,
+      "valid_mae": 0.582319438457489
+    },
+    {
+      "epoch": 4,
+      "train_mae": 0.5162663292978141,
+      "valid_mae": 0.586046040058136
+    },
+    {
+      "epoch": 5,
+      "train_mae": 0.48224367338383967,
+      "valid_mae": 0.5895753502845764
+    },
+    {
+      "epoch": 6,
+      "train_mae": 0.45351561034962157,
+      "valid_mae": 0.5867141485214233
+    },
+    {
+      "epoch": 7,
+      "train_mae": 0.42200567513529336,
+      "valid_mae": 0.5990850925445557
+    },
+    {
+      "epoch": 8,
+      "train_mae": 0.3989750802691902,
+      "valid_mae": 0.5980597138404846
+    }
+  ]
+}

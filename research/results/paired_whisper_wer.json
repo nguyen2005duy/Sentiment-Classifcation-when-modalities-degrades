@@ -1,0 +1,3181 @@
+{
+  "skipped": {},
+  "metrics": {
+    "Pooled": {
+      "clean": {
+        "wer": 0.3321518987341772,
+        "delta_from_clean": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "filtered": {
+        "wer": 0.3518987341772152,
+        "delta_from_clean": 0.019746835443037975,
+        "paired_ci": [
+          0.012259604859894921,
+          0.02774282245445363
+        ]
+      },
+      "clean+5dB": {
+        "wer": 0.4379746835443038,
+        "delta_from_clean": 0.10582278481012658,
+        "paired_ci": [
+          0.08088786970304859,
+          0.1338601004761162
+        ]
+      },
+      "filtered+5dB": {
+        "wer": 0.4810126582278481,
+        "delta_from_clean": 0.1488607594936709,
+        "paired_ci": [
+          0.12086637875395748,
+          0.17511888249155927
+        ]
+      }
+    },
+    "CMU-MOSEI": {
+      "clean": {
+        "wer": 0.29373177842565595,
+        "delta_from_clean": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "filtered": {
+        "wer": 0.3141399416909621,
+        "delta_from_clean": 0.02040816326530612,
+        "paired_ci": [
+          0.01173824260648537,
+          0.029877687256159472
+        ]
+      },
+      "clean+5dB": {
+        "wer": 0.38848396501457727,
+        "delta_from_clean": 0.09475218658892129,
+        "paired_ci": [
+          0.07013563346030002,
+          0.12357290992698028
+        ]
+      },
+      "filtered+5dB": {
+        "wer": 0.4369533527696793,
+        "delta_from_clean": 0.14322157434402333,
+        "paired_ci": [
+          0.10938528654625253,
+          0.17955616547730535
+        ]
+      }
+    },
+    "MELD": {
+      "clean": {
+        "wer": 0.41956882255389716,
+        "delta_from_clean": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "filtered": {
+        "wer": 0.43781094527363185,
+        "delta_from_clean": 0.01824212271973466,
+        "paired_ci": [
+          0.004159474872446337,
+          0.034609506032570465
+        ]
+      },
+      "clean+5dB": {
+        "wer": 0.5505804311774462,
+        "delta_from_clean": 0.1310116086235489,
+        "paired_ci": [
+          0.07875474578134803,
+          0.1982080176279573
+        ]
+      },
+      "filtered+5dB": {
+        "wer": 0.5812603648424544,
+        "delta_from_clean": 0.16169154228855723,
+        "paired_ci": [
+          0.1179768992673646,
+          0.20876444904603939
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "MOSEI_000008",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/-6rXp3zJ3kc",
+      "reference_words": 31,
+      "errors": {
+        "clean": 9,
+        "filtered": 9,
+        "clean+5dB": 9,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MOSEI_000017",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/-HeZS2-Prhc",
+      "reference_words": 16,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 8,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MOSEI_000225",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/0YiAKqU36KE",
+      "reference_words": 22,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 8,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MOSEI_000329",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/10219",
+      "reference_words": 4,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MOSEI_000332",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/10219",
+      "reference_words": 14,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_000466",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/111881",
+      "reference_words": 12,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_000674",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/126872",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_000752",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/130366",
+      "reference_words": 5,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_001113",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/1Gp4l-ZTCVk",
+      "reference_words": 16,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_001166",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/1pl2FVdQWj0",
+      "reference_words": 41,
+      "errors": {
+        "clean": 16,
+        "filtered": 17,
+        "clean+5dB": 16,
+        "filtered+5dB": 17
+      }
+    },
+    {
+      "sample_id": "MOSEI_001315",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/208322",
+      "reference_words": 21,
+      "errors": {
+        "clean": 4,
+        "filtered": 3,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_001426",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/213327",
+      "reference_words": 43,
+      "errors": {
+        "clean": 16,
+        "filtered": 16,
+        "clean+5dB": 16,
+        "filtered+5dB": 16
+      }
+    },
+    {
+      "sample_id": "MOSEI_001456",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/215318",
+      "reference_words": 27,
+      "errors": {
+        "clean": 5,
+        "filtered": 9,
+        "clean+5dB": 18,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_001543",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/221137",
+      "reference_words": 8,
+      "errors": {
+        "clean": 5,
+        "filtered": 9,
+        "clean+5dB": 14,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MOSEI_001552",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/221153",
+      "reference_words": 7,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_001556",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/221274",
+      "reference_words": 33,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 11,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MOSEI_001604",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/224370",
+      "reference_words": 8,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_001939",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/237363",
+      "reference_words": 36,
+      "errors": {
+        "clean": 15,
+        "filtered": 17,
+        "clean+5dB": 19,
+        "filtered+5dB": 24
+      }
+    },
+    {
+      "sample_id": "MOSEI_001944",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/237363",
+      "reference_words": 23,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 4,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MOSEI_001988",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/238063",
+      "reference_words": 18,
+      "errors": {
+        "clean": 1,
+        "filtered": 0,
+        "clean+5dB": 5,
+        "filtered+5dB": 11
+      }
+    },
+    {
+      "sample_id": "MOSEI_002220",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/24504",
+      "reference_words": 44,
+      "errors": {
+        "clean": 14,
+        "filtered": 15,
+        "clean+5dB": 17,
+        "filtered+5dB": 27
+      }
+    },
+    {
+      "sample_id": "MOSEI_002261",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/245582",
+      "reference_words": 11,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_002535",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/259470",
+      "reference_words": 33,
+      "errors": {
+        "clean": 14,
+        "filtered": 15,
+        "clean+5dB": 21,
+        "filtered+5dB": 27
+      }
+    },
+    {
+      "sample_id": "MOSEI_002817",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/267466",
+      "reference_words": 13,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 13,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_002832",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/267466",
+      "reference_words": 20,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 11,
+        "filtered+5dB": 17
+      }
+    },
+    {
+      "sample_id": "MOSEI_003039",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/272838",
+      "reference_words": 8,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 7,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_003083",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/273250",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_003244",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/286943",
+      "reference_words": 20,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_003422",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/2W-U94hXuK0",
+      "reference_words": 27,
+      "errors": {
+        "clean": 11,
+        "filtered": 11,
+        "clean+5dB": 15,
+        "filtered+5dB": 18
+      }
+    },
+    {
+      "sample_id": "MOSEI_003595",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/35694",
+      "reference_words": 8,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 5,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_003750",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/3OYY5Tsz_2k",
+      "reference_words": 31,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_003765",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/3UOqbf_B_Yc",
+      "reference_words": 43,
+      "errors": {
+        "clean": 21,
+        "filtered": 22,
+        "clean+5dB": 22,
+        "filtered+5dB": 22
+      }
+    },
+    {
+      "sample_id": "MOSEI_004202",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/53609",
+      "reference_words": 9,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 0,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_004215",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/53766",
+      "reference_words": 56,
+      "errors": {
+        "clean": 49,
+        "filtered": 49,
+        "clean+5dB": 47,
+        "filtered+5dB": 48
+      }
+    },
+    {
+      "sample_id": "MOSEI_004222",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/53766",
+      "reference_words": 47,
+      "errors": {
+        "clean": 15,
+        "filtered": 17,
+        "clean+5dB": 20,
+        "filtered+5dB": 24
+      }
+    },
+    {
+      "sample_id": "MOSEI_004268",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/59673",
+      "reference_words": 26,
+      "errors": {
+        "clean": 5,
+        "filtered": 6,
+        "clean+5dB": 6,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MOSEI_004321",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/5eY4S1F62Z4",
+      "reference_words": 38,
+      "errors": {
+        "clean": 13,
+        "filtered": 13,
+        "clean+5dB": 15,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_004413",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/61531",
+      "reference_words": 13,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 12,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MOSEI_004443",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/69824",
+      "reference_words": 9,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 1,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_004452",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/6EDoVEm16fU",
+      "reference_words": 25,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_004455",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/6EDoVEm16fU",
+      "reference_words": 16,
+      "errors": {
+        "clean": 4,
+        "filtered": 5,
+        "clean+5dB": 12,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_004456",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/6EDoVEm16fU",
+      "reference_words": 32,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_004524",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/6gtfeIqGasE",
+      "reference_words": 5,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_004700",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/7IxmlIwqigw",
+      "reference_words": 18,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 5,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MOSEI_004770",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/7f3ndBCx_JE",
+      "reference_words": 22,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_004971",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/86c2OkQ3_U8",
+      "reference_words": 14,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_004972",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/86c2OkQ3_U8",
+      "reference_words": 16,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 5,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_005131",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/8lfS97s2AKc",
+      "reference_words": 22,
+      "errors": {
+        "clean": 2,
+        "filtered": 6,
+        "clean+5dB": 7,
+        "filtered+5dB": 19
+      }
+    },
+    {
+      "sample_id": "MOSEI_005152",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/8wNr-NQImFg",
+      "reference_words": 19,
+      "errors": {
+        "clean": 22,
+        "filtered": 23,
+        "clean+5dB": 23,
+        "filtered+5dB": 26
+      }
+    },
+    {
+      "sample_id": "MOSEI_005463",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/9Lr4i7bIB6w",
+      "reference_words": 25,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_005481",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/9PzZSheh10U",
+      "reference_words": 9,
+      "errors": {
+        "clean": 1,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_005493",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/9PzZSheh10U",
+      "reference_words": 19,
+      "errors": {
+        "clean": 3,
+        "filtered": 6,
+        "clean+5dB": 9,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MOSEI_005716",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/BTjV5dU_rfY",
+      "reference_words": 23,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_005769",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/C5-cY1nPQ20",
+      "reference_words": 25,
+      "errors": {
+        "clean": 1,
+        "filtered": 2,
+        "clean+5dB": 12,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_006068",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/EO_5o9Gup6g",
+      "reference_words": 11,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_006229",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/F8eQI8E-6q4",
+      "reference_words": 15,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_006247",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/FHDVQkU-nGI",
+      "reference_words": 17,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_006249",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/FHDVQkU-nGI",
+      "reference_words": 15,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MOSEI_006251",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/FHDVQkU-nGI",
+      "reference_words": 7,
+      "errors": {
+        "clean": 0,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_006373",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/GAVpYuhMZAw",
+      "reference_words": 41,
+      "errors": {
+        "clean": 18,
+        "filtered": 18,
+        "clean+5dB": 19,
+        "filtered+5dB": 20
+      }
+    },
+    {
+      "sample_id": "MOSEI_007264",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/MZUr1DfYNNw",
+      "reference_words": 14,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_007419",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/NocexkPXja8",
+      "reference_words": 28,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_007437",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/O-b3DQg0QmA",
+      "reference_words": 28,
+      "errors": {
+        "clean": 5,
+        "filtered": 3,
+        "clean+5dB": 11,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_007479",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/OFia3dWgaoI",
+      "reference_words": 31,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 14,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MOSEI_007516",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/OORklkFql3k",
+      "reference_words": 17,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_007518",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/OORklkFql3k",
+      "reference_words": 20,
+      "errors": {
+        "clean": 0,
+        "filtered": 4,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_007534",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/OWWHjP3pX9o",
+      "reference_words": 21,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 6,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MOSEI_007590",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/OyK86reBnJE",
+      "reference_words": 17,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_007610",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/P0UHzR4CmYg",
+      "reference_words": 15,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 5,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_007806",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/QVyxySAaehE",
+      "reference_words": 32,
+      "errors": {
+        "clean": 13,
+        "filtered": 13,
+        "clean+5dB": 12,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MOSEI_007874",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/R9xTBw3MCWI",
+      "reference_words": 16,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MOSEI_007900",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/RChkXDS8ulE",
+      "reference_words": 44,
+      "errors": {
+        "clean": 20,
+        "filtered": 20,
+        "clean+5dB": 23,
+        "filtered+5dB": 24
+      }
+    },
+    {
+      "sample_id": "MOSEI_007929",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/ROC2YI3tDsk",
+      "reference_words": 31,
+      "errors": {
+        "clean": 13,
+        "filtered": 13,
+        "clean+5dB": 18,
+        "filtered+5dB": 25
+      }
+    },
+    {
+      "sample_id": "MOSEI_007931",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/ROC2YI3tDsk",
+      "reference_words": 49,
+      "errors": {
+        "clean": 26,
+        "filtered": 27,
+        "clean+5dB": 29,
+        "filtered+5dB": 31
+      }
+    },
+    {
+      "sample_id": "MOSEI_007974",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/Rb1uzHNcYcA",
+      "reference_words": 15,
+      "errors": {
+        "clean": 25,
+        "filtered": 24,
+        "clean+5dB": 15,
+        "filtered+5dB": 15
+      }
+    },
+    {
+      "sample_id": "MOSEI_008087",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/SH0OYx3fR7s",
+      "reference_words": 10,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MOSEI_008208",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/SwT0gh0V8fI",
+      "reference_words": 13,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_008345",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/TsfyeZ8hgwE",
+      "reference_words": 28,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 4,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_008362",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/TxRtSItpGMo",
+      "reference_words": 17,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_008368",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/U-KihZeIfKI",
+      "reference_words": 37,
+      "errors": {
+        "clean": 13,
+        "filtered": 13,
+        "clean+5dB": 13,
+        "filtered+5dB": 15
+      }
+    },
+    {
+      "sample_id": "MOSEI_008519",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/V0SvSPkiJUY",
+      "reference_words": 8,
+      "errors": {
+        "clean": 14,
+        "filtered": 14,
+        "clean+5dB": 14,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MOSEI_008557",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/VLQgw-88v4Q",
+      "reference_words": 23,
+      "errors": {
+        "clean": 3,
+        "filtered": 5,
+        "clean+5dB": 7,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MOSEI_008738",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/WQFRctNL8AA",
+      "reference_words": 22,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_008867",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/XLjpZUsFEXo",
+      "reference_words": 42,
+      "errors": {
+        "clean": 12,
+        "filtered": 12,
+        "clean+5dB": 14,
+        "filtered+5dB": 15
+      }
+    },
+    {
+      "sample_id": "MOSEI_008917",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/XrNaL-MTjXg",
+      "reference_words": 48,
+      "errors": {
+        "clean": 21,
+        "filtered": 24,
+        "clean+5dB": 20,
+        "filtered+5dB": 23
+      }
+    },
+    {
+      "sample_id": "MOSEI_009003",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/YUNxD04EvfE",
+      "reference_words": 38,
+      "errors": {
+        "clean": 15,
+        "filtered": 15,
+        "clean+5dB": 18,
+        "filtered+5dB": 18
+      }
+    },
+    {
+      "sample_id": "MOSEI_009116",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/ZS1Nb0OWYNE",
+      "reference_words": 16,
+      "errors": {
+        "clean": 3,
+        "filtered": 4,
+        "clean+5dB": 3,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_009211",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/_0efYOjQYRc",
+      "reference_words": 13,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_009343",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/_on_E-ZWy0I",
+      "reference_words": 13,
+      "errors": {
+        "clean": 3,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_009610",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/bdFCD-3BCRg",
+      "reference_words": 12,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_009618",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/bdFCD-3BCRg",
+      "reference_words": 13,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_009688",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/c5VEvmutmVg",
+      "reference_words": 6,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 3,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_009693",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/c5zxqITn3ZM",
+      "reference_words": 46,
+      "errors": {
+        "clean": 20,
+        "filtered": 20,
+        "clean+5dB": 21,
+        "filtered+5dB": 22
+      }
+    },
+    {
+      "sample_id": "MOSEI_009774",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/cW-aX4dPVfk",
+      "reference_words": 13,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 11
+      }
+    },
+    {
+      "sample_id": "MOSEI_009775",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/cW-aX4dPVfk",
+      "reference_words": 13,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_009777",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/cW-aX4dPVfk",
+      "reference_words": 5,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_009783",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/cW-aX4dPVfk",
+      "reference_words": 16,
+      "errors": {
+        "clean": 0,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_010087",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/eQc5uI7FKCU",
+      "reference_words": 22,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_010088",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/eREud0qYR3s",
+      "reference_words": 21,
+      "errors": {
+        "clean": 0,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_010804",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/j1m6ctAgjsM",
+      "reference_words": 41,
+      "errors": {
+        "clean": 14,
+        "filtered": 14,
+        "clean+5dB": 12,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MOSEI_010809",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/j1m6ctAgjsM",
+      "reference_words": 10,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_010961",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/jscKL5jS-SQ",
+      "reference_words": 13,
+      "errors": {
+        "clean": 15,
+        "filtered": 15,
+        "clean+5dB": 15,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_010977",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/k1BrzX5bc7U",
+      "reference_words": 15,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_011004",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/k8yDywC4gt8",
+      "reference_words": 24,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 7,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_011138",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/kld9r0iFkWM",
+      "reference_words": 16,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MOSEI_011311",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/lkeVfgI0eEk",
+      "reference_words": 17,
+      "errors": {
+        "clean": 21,
+        "filtered": 21,
+        "clean+5dB": 21,
+        "filtered+5dB": 21
+      }
+    },
+    {
+      "sample_id": "MOSEI_011422",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/mRqqH_gx7Q0",
+      "reference_words": 54,
+      "errors": {
+        "clean": 27,
+        "filtered": 27,
+        "clean+5dB": 30,
+        "filtered+5dB": 38
+      }
+    },
+    {
+      "sample_id": "MOSEI_011445",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/mfpR4CN9LZo",
+      "reference_words": 17,
+      "errors": {
+        "clean": 4,
+        "filtered": 3,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_011517",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/mmg_eTDHjkk",
+      "reference_words": 12,
+      "errors": {
+        "clean": 3,
+        "filtered": 4,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MOSEI_011788",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/oQizLbmte0c",
+      "reference_words": 24,
+      "errors": {
+        "clean": 2,
+        "filtered": 4,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_011940",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/p7zuPEZgtY4",
+      "reference_words": 26,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 13,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MOSEI_011998",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/pQpy7RSfWzM",
+      "reference_words": 14,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_012004",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/pSxte-ms0t8",
+      "reference_words": 12,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MOSEI_012097",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/qBanrqkzobg",
+      "reference_words": 28,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_012106",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/qDfSYz0PX9g",
+      "reference_words": 15,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_012223",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/r46amqjpWgg",
+      "reference_words": 14,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MOSEI_012224",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/r46amqjpWgg",
+      "reference_words": 39,
+      "errors": {
+        "clean": 14,
+        "filtered": 14,
+        "clean+5dB": 19,
+        "filtered+5dB": 20
+      }
+    },
+    {
+      "sample_id": "MOSEI_012287",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/rC29Qub0U7A",
+      "reference_words": 15,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 0,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_012338",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/rhQB8e999-Q",
+      "reference_words": 34,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 9,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MOSEI_012442",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/sfaWfZ2-4c0",
+      "reference_words": 28,
+      "errors": {
+        "clean": 8,
+        "filtered": 8,
+        "clean+5dB": 10,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MOSEI_012494",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/tC2KicUHB9Q",
+      "reference_words": 9,
+      "errors": {
+        "clean": 12,
+        "filtered": 12,
+        "clean+5dB": 15,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MOSEI_012889",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/wC_1M7KIv9s",
+      "reference_words": 19,
+      "errors": {
+        "clean": 5,
+        "filtered": 7,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MOSEI_012993",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/wd8VQ5E7o7o",
+      "reference_words": 54,
+      "errors": {
+        "clean": 29,
+        "filtered": 29,
+        "clean+5dB": 34,
+        "filtered+5dB": 36
+      }
+    },
+    {
+      "sample_id": "MOSEI_013079",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/x8UZQkN52o4",
+      "reference_words": 8,
+      "errors": {
+        "clean": 8,
+        "filtered": 8,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_013096",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/xBE9YWYGjtk",
+      "reference_words": 10,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 7,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MOSEI_013099",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/xBE9YWYGjtk",
+      "reference_words": 19,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MOSEI_013259",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/yBtMwyQFXwA",
+      "reference_words": 25,
+      "errors": {
+        "clean": 26,
+        "filtered": 26,
+        "clean+5dB": 26,
+        "filtered+5dB": 26
+      }
+    },
+    {
+      "sample_id": "MOSEI_013384",
+      "dataset": "CMU-MOSEI",
+      "group": "MOSEI/z441aDJvAcU",
+      "reference_words": 16,
+      "errors": {
+        "clean": 0,
+        "filtered": 7,
+        "clean+5dB": 8,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_000006",
+      "dataset": "MELD",
+      "group": "MELD/test/dia0",
+      "reference_words": 24,
+      "errors": {
+        "clean": 8,
+        "filtered": 10,
+        "clean+5dB": 11,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MELD_000505",
+      "dataset": "MELD",
+      "group": "MELD/test/dia103",
+      "reference_words": 22,
+      "errors": {
+        "clean": 9,
+        "filtered": 9,
+        "clean+5dB": 10,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_000556",
+      "dataset": "MELD",
+      "group": "MELD/test/dia106",
+      "reference_words": 13,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_000565",
+      "dataset": "MELD",
+      "group": "MELD/test/dia106",
+      "reference_words": 5,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_000590",
+      "dataset": "MELD",
+      "group": "MELD/test/dia107",
+      "reference_words": 9,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_000599",
+      "dataset": "MELD",
+      "group": "MELD/test/dia108",
+      "reference_words": 1,
+      "errors": {
+        "clean": 10,
+        "filtered": 10,
+        "clean+5dB": 9,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_000752",
+      "dataset": "MELD",
+      "group": "MELD/test/dia112",
+      "reference_words": 9,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_000754",
+      "dataset": "MELD",
+      "group": "MELD/test/dia112",
+      "reference_words": 12,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 6,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_000848",
+      "dataset": "MELD",
+      "group": "MELD/test/dia116",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 2,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_000872",
+      "dataset": "MELD",
+      "group": "MELD/test/dia117",
+      "reference_words": 27,
+      "errors": {
+        "clean": 11,
+        "filtered": 11,
+        "clean+5dB": 14,
+        "filtered+5dB": 15
+      }
+    },
+    {
+      "sample_id": "MELD_000947",
+      "dataset": "MELD",
+      "group": "MELD/test/dia120",
+      "reference_words": 22,
+      "errors": {
+        "clean": 9,
+        "filtered": 9,
+        "clean+5dB": 9,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MELD_000959",
+      "dataset": "MELD",
+      "group": "MELD/test/dia120",
+      "reference_words": 4,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_001017",
+      "dataset": "MELD",
+      "group": "MELD/test/dia123",
+      "reference_words": 11,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_001058",
+      "dataset": "MELD",
+      "group": "MELD/test/dia124",
+      "reference_words": 1,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_001071",
+      "dataset": "MELD",
+      "group": "MELD/test/dia125",
+      "reference_words": 8,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_001081",
+      "dataset": "MELD",
+      "group": "MELD/test/dia125",
+      "reference_words": 11,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 3,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_001125",
+      "dataset": "MELD",
+      "group": "MELD/test/dia127",
+      "reference_words": 5,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_001142",
+      "dataset": "MELD",
+      "group": "MELD/test/dia128",
+      "reference_words": 3,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_001304",
+      "dataset": "MELD",
+      "group": "MELD/test/dia133",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_001331",
+      "dataset": "MELD",
+      "group": "MELD/test/dia136",
+      "reference_words": 7,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_001358",
+      "dataset": "MELD",
+      "group": "MELD/test/dia137",
+      "reference_words": 12,
+      "errors": {
+        "clean": 3,
+        "filtered": 4,
+        "clean+5dB": 9,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_001433",
+      "dataset": "MELD",
+      "group": "MELD/test/dia140",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_001437",
+      "dataset": "MELD",
+      "group": "MELD/test/dia140",
+      "reference_words": 4,
+      "errors": {
+        "clean": 10,
+        "filtered": 10,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_001498",
+      "dataset": "MELD",
+      "group": "MELD/test/dia144",
+      "reference_words": 17,
+      "errors": {
+        "clean": 1,
+        "filtered": 4,
+        "clean+5dB": 5,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_001533",
+      "dataset": "MELD",
+      "group": "MELD/test/dia145",
+      "reference_words": 21,
+      "errors": {
+        "clean": 3,
+        "filtered": 6,
+        "clean+5dB": 6,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_001564",
+      "dataset": "MELD",
+      "group": "MELD/test/dia147",
+      "reference_words": 3,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_001566",
+      "dataset": "MELD",
+      "group": "MELD/test/dia147",
+      "reference_words": 9,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_001608",
+      "dataset": "MELD",
+      "group": "MELD/test/dia14",
+      "reference_words": 6,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 5,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_001618",
+      "dataset": "MELD",
+      "group": "MELD/test/dia14",
+      "reference_words": 1,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_001637",
+      "dataset": "MELD",
+      "group": "MELD/test/dia150",
+      "reference_words": 8,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_001706",
+      "dataset": "MELD",
+      "group": "MELD/test/dia154",
+      "reference_words": 5,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_001707",
+      "dataset": "MELD",
+      "group": "MELD/test/dia154",
+      "reference_words": 23,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_001710",
+      "dataset": "MELD",
+      "group": "MELD/test/dia154",
+      "reference_words": 5,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 3,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_001712",
+      "dataset": "MELD",
+      "group": "MELD/test/dia154",
+      "reference_words": 1,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_001729",
+      "dataset": "MELD",
+      "group": "MELD/test/dia154",
+      "reference_words": 7,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 2,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_001734",
+      "dataset": "MELD",
+      "group": "MELD/test/dia155",
+      "reference_words": 19,
+      "errors": {
+        "clean": 17,
+        "filtered": 17,
+        "clean+5dB": 17,
+        "filtered+5dB": 18
+      }
+    },
+    {
+      "sample_id": "MELD_001741",
+      "dataset": "MELD",
+      "group": "MELD/test/dia155",
+      "reference_words": 3,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_001756",
+      "dataset": "MELD",
+      "group": "MELD/test/dia156",
+      "reference_words": 15,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_001761",
+      "dataset": "MELD",
+      "group": "MELD/test/dia156",
+      "reference_words": 18,
+      "errors": {
+        "clean": 8,
+        "filtered": 8,
+        "clean+5dB": 8,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_001780",
+      "dataset": "MELD",
+      "group": "MELD/test/dia156",
+      "reference_words": 14,
+      "errors": {
+        "clean": 5,
+        "filtered": 3,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_001803",
+      "dataset": "MELD",
+      "group": "MELD/test/dia158",
+      "reference_words": 6,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_001809",
+      "dataset": "MELD",
+      "group": "MELD/test/dia159",
+      "reference_words": 20,
+      "errors": {
+        "clean": 20,
+        "filtered": 20,
+        "clean+5dB": 20,
+        "filtered+5dB": 20
+      }
+    },
+    {
+      "sample_id": "MELD_001972",
+      "dataset": "MELD",
+      "group": "MELD/test/dia165",
+      "reference_words": 15,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 7,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_001998",
+      "dataset": "MELD",
+      "group": "MELD/test/dia167",
+      "reference_words": 24,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 7,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MELD_002022",
+      "dataset": "MELD",
+      "group": "MELD/test/dia167",
+      "reference_words": 5,
+      "errors": {
+        "clean": 2,
+        "filtered": 5,
+        "clean+5dB": 33,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_002026",
+      "dataset": "MELD",
+      "group": "MELD/test/dia167",
+      "reference_words": 10,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 3,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_002043",
+      "dataset": "MELD",
+      "group": "MELD/test/dia168",
+      "reference_words": 16,
+      "errors": {
+        "clean": 2,
+        "filtered": 4,
+        "clean+5dB": 8,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_002073",
+      "dataset": "MELD",
+      "group": "MELD/test/dia169",
+      "reference_words": 19,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 5,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_002080",
+      "dataset": "MELD",
+      "group": "MELD/test/dia169",
+      "reference_words": 10,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002082",
+      "dataset": "MELD",
+      "group": "MELD/test/dia169",
+      "reference_words": 7,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 5,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002146",
+      "dataset": "MELD",
+      "group": "MELD/test/dia171",
+      "reference_words": 15,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_002195",
+      "dataset": "MELD",
+      "group": "MELD/test/dia173",
+      "reference_words": 3,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002217",
+      "dataset": "MELD",
+      "group": "MELD/test/dia174",
+      "reference_words": 8,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002248",
+      "dataset": "MELD",
+      "group": "MELD/test/dia175",
+      "reference_words": 13,
+      "errors": {
+        "clean": 3,
+        "filtered": 4,
+        "clean+5dB": 5,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_002297",
+      "dataset": "MELD",
+      "group": "MELD/test/dia178",
+      "reference_words": 4,
+      "errors": {
+        "clean": 3,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_002329",
+      "dataset": "MELD",
+      "group": "MELD/test/dia17",
+      "reference_words": 9,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_002349",
+      "dataset": "MELD",
+      "group": "MELD/test/dia17",
+      "reference_words": 4,
+      "errors": {
+        "clean": 12,
+        "filtered": 12,
+        "clean+5dB": 12,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MELD_002368",
+      "dataset": "MELD",
+      "group": "MELD/test/dia17",
+      "reference_words": 2,
+      "errors": {
+        "clean": 14,
+        "filtered": 14,
+        "clean+5dB": 13,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MELD_002583",
+      "dataset": "MELD",
+      "group": "MELD/test/dia189",
+      "reference_words": 3,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002634",
+      "dataset": "MELD",
+      "group": "MELD/test/dia191",
+      "reference_words": 21,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 0,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_002664",
+      "dataset": "MELD",
+      "group": "MELD/test/dia192",
+      "reference_words": 21,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 9,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_002713",
+      "dataset": "MELD",
+      "group": "MELD/test/dia195",
+      "reference_words": 26,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_002734",
+      "dataset": "MELD",
+      "group": "MELD/test/dia196",
+      "reference_words": 12,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_002748",
+      "dataset": "MELD",
+      "group": "MELD/test/dia197",
+      "reference_words": 11,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_002769",
+      "dataset": "MELD",
+      "group": "MELD/test/dia198",
+      "reference_words": 26,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 8,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MELD_002789",
+      "dataset": "MELD",
+      "group": "MELD/test/dia199",
+      "reference_words": 6,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 8,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_002795",
+      "dataset": "MELD",
+      "group": "MELD/test/dia199",
+      "reference_words": 12,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 6,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MELD_002908",
+      "dataset": "MELD",
+      "group": "MELD/test/dia202",
+      "reference_words": 3,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_003050",
+      "dataset": "MELD",
+      "group": "MELD/test/dia208",
+      "reference_words": 16,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_003053",
+      "dataset": "MELD",
+      "group": "MELD/test/dia209",
+      "reference_words": 16,
+      "errors": {
+        "clean": 9,
+        "filtered": 8,
+        "clean+5dB": 10,
+        "filtered+5dB": 11
+      }
+    },
+    {
+      "sample_id": "MELD_003159",
+      "dataset": "MELD",
+      "group": "MELD/test/dia213",
+      "reference_words": 21,
+      "errors": {
+        "clean": 7,
+        "filtered": 10,
+        "clean+5dB": 7,
+        "filtered+5dB": 17
+      }
+    },
+    {
+      "sample_id": "MELD_003180",
+      "dataset": "MELD",
+      "group": "MELD/test/dia214",
+      "reference_words": 1,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_003196",
+      "dataset": "MELD",
+      "group": "MELD/test/dia216",
+      "reference_words": 16,
+      "errors": {
+        "clean": 11,
+        "filtered": 10,
+        "clean+5dB": 13,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MELD_003204",
+      "dataset": "MELD",
+      "group": "MELD/test/dia217",
+      "reference_words": 6,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_003213",
+      "dataset": "MELD",
+      "group": "MELD/test/dia217",
+      "reference_words": 8,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_003297",
+      "dataset": "MELD",
+      "group": "MELD/test/dia222",
+      "reference_words": 8,
+      "errors": {
+        "clean": 3,
+        "filtered": 2,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_003327",
+      "dataset": "MELD",
+      "group": "MELD/test/dia223",
+      "reference_words": 24,
+      "errors": {
+        "clean": 9,
+        "filtered": 8,
+        "clean+5dB": 13,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MELD_003366",
+      "dataset": "MELD",
+      "group": "MELD/test/dia225",
+      "reference_words": 14,
+      "errors": {
+        "clean": 9,
+        "filtered": 9,
+        "clean+5dB": 10,
+        "filtered+5dB": 11
+      }
+    },
+    {
+      "sample_id": "MELD_003445",
+      "dataset": "MELD",
+      "group": "MELD/test/dia229",
+      "reference_words": 16,
+      "errors": {
+        "clean": 13,
+        "filtered": 14,
+        "clean+5dB": 13,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MELD_003469",
+      "dataset": "MELD",
+      "group": "MELD/test/dia22",
+      "reference_words": 6,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_003560",
+      "dataset": "MELD",
+      "group": "MELD/test/dia232",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_003569",
+      "dataset": "MELD",
+      "group": "MELD/test/dia233",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_003597",
+      "dataset": "MELD",
+      "group": "MELD/test/dia234",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_003634",
+      "dataset": "MELD",
+      "group": "MELD/test/dia237",
+      "reference_words": 8,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_003642",
+      "dataset": "MELD",
+      "group": "MELD/test/dia237",
+      "reference_words": 6,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_003711",
+      "dataset": "MELD",
+      "group": "MELD/test/dia240",
+      "reference_words": 17,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 6,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_003756",
+      "dataset": "MELD",
+      "group": "MELD/test/dia241",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_003770",
+      "dataset": "MELD",
+      "group": "MELD/test/dia242",
+      "reference_words": 4,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 1,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_003887",
+      "dataset": "MELD",
+      "group": "MELD/test/dia249",
+      "reference_words": 4,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_003905",
+      "dataset": "MELD",
+      "group": "MELD/test/dia24",
+      "reference_words": 7,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_003945",
+      "dataset": "MELD",
+      "group": "MELD/test/dia252",
+      "reference_words": 10,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_003950",
+      "dataset": "MELD",
+      "group": "MELD/test/dia252",
+      "reference_words": 6,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_003970",
+      "dataset": "MELD",
+      "group": "MELD/test/dia252",
+      "reference_words": 7,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_004025",
+      "dataset": "MELD",
+      "group": "MELD/test/dia254",
+      "reference_words": 6,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_004080",
+      "dataset": "MELD",
+      "group": "MELD/test/dia257",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 0
+      }
+    },
+    {
+      "sample_id": "MELD_004110",
+      "dataset": "MELD",
+      "group": "MELD/test/dia259",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_004247",
+      "dataset": "MELD",
+      "group": "MELD/test/dia263",
+      "reference_words": 7,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 7,
+        "filtered+5dB": 7
+      }
+    },
+    {
+      "sample_id": "MELD_004274",
+      "dataset": "MELD",
+      "group": "MELD/test/dia265",
+      "reference_words": 20,
+      "errors": {
+        "clean": 2,
+        "filtered": 6,
+        "clean+5dB": 14,
+        "filtered+5dB": 16
+      }
+    },
+    {
+      "sample_id": "MELD_004510",
+      "dataset": "MELD",
+      "group": "MELD/test/dia278",
+      "reference_words": 13,
+      "errors": {
+        "clean": 7,
+        "filtered": 7,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_004523",
+      "dataset": "MELD",
+      "group": "MELD/test/dia279",
+      "reference_words": 6,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_004968",
+      "dataset": "MELD",
+      "group": "MELD/test/dia30",
+      "reference_words": 2,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 3,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_005381",
+      "dataset": "MELD",
+      "group": "MELD/test/dia33",
+      "reference_words": 8,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_005474",
+      "dataset": "MELD",
+      "group": "MELD/test/dia34",
+      "reference_words": 6,
+      "errors": {
+        "clean": 12,
+        "filtered": 12,
+        "clean+5dB": 14,
+        "filtered+5dB": 14
+      }
+    },
+    {
+      "sample_id": "MELD_005497",
+      "dataset": "MELD",
+      "group": "MELD/test/dia34",
+      "reference_words": 9,
+      "errors": {
+        "clean": 10,
+        "filtered": 8,
+        "clean+5dB": 7,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_005715",
+      "dataset": "MELD",
+      "group": "MELD/test/dia36",
+      "reference_words": 17,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 6,
+        "filtered+5dB": 6
+      }
+    },
+    {
+      "sample_id": "MELD_005828",
+      "dataset": "MELD",
+      "group": "MELD/test/dia37",
+      "reference_words": 2,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_005903",
+      "dataset": "MELD",
+      "group": "MELD/test/dia38",
+      "reference_words": 12,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_006355",
+      "dataset": "MELD",
+      "group": "MELD/test/dia42",
+      "reference_words": 3,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_006722",
+      "dataset": "MELD",
+      "group": "MELD/test/dia45",
+      "reference_words": 5,
+      "errors": {
+        "clean": 5,
+        "filtered": 4,
+        "clean+5dB": 5,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_006834",
+      "dataset": "MELD",
+      "group": "MELD/test/dia46",
+      "reference_words": 8,
+      "errors": {
+        "clean": 8,
+        "filtered": 9,
+        "clean+5dB": 11,
+        "filtered+5dB": 12
+      }
+    },
+    {
+      "sample_id": "MELD_007188",
+      "dataset": "MELD",
+      "group": "MELD/test/dia49",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_007197",
+      "dataset": "MELD",
+      "group": "MELD/test/dia49",
+      "reference_words": 13,
+      "errors": {
+        "clean": 3,
+        "filtered": 2,
+        "clean+5dB": 8,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_007268",
+      "dataset": "MELD",
+      "group": "MELD/test/dia4",
+      "reference_words": 11,
+      "errors": {
+        "clean": 3,
+        "filtered": 3,
+        "clean+5dB": 4,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_007511",
+      "dataset": "MELD",
+      "group": "MELD/test/dia51",
+      "reference_words": 1,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_007953",
+      "dataset": "MELD",
+      "group": "MELD/test/dia54",
+      "reference_words": 1,
+      "errors": {
+        "clean": 4,
+        "filtered": 4,
+        "clean+5dB": 4,
+        "filtered+5dB": 4
+      }
+    },
+    {
+      "sample_id": "MELD_008165",
+      "dataset": "MELD",
+      "group": "MELD/test/dia56",
+      "reference_words": 5,
+      "errors": {
+        "clean": 5,
+        "filtered": 5,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_008187",
+      "dataset": "MELD",
+      "group": "MELD/test/dia56",
+      "reference_words": 4,
+      "errors": {
+        "clean": 2,
+        "filtered": 2,
+        "clean+5dB": 2,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_008395",
+      "dataset": "MELD",
+      "group": "MELD/test/dia58",
+      "reference_words": 12,
+      "errors": {
+        "clean": 10,
+        "filtered": 9,
+        "clean+5dB": 9,
+        "filtered+5dB": 8
+      }
+    },
+    {
+      "sample_id": "MELD_008687",
+      "dataset": "MELD",
+      "group": "MELD/test/dia60",
+      "reference_words": 22,
+      "errors": {
+        "clean": 1,
+        "filtered": 1,
+        "clean+5dB": 2,
+        "filtered+5dB": 2
+      }
+    },
+    {
+      "sample_id": "MELD_009393",
+      "dataset": "MELD",
+      "group": "MELD/test/dia65",
+      "reference_words": 3,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_010121",
+      "dataset": "MELD",
+      "group": "MELD/test/dia71",
+      "reference_words": 20,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 8,
+        "filtered+5dB": 10
+      }
+    },
+    {
+      "sample_id": "MELD_010227",
+      "dataset": "MELD",
+      "group": "MELD/test/dia72",
+      "reference_words": 9,
+      "errors": {
+        "clean": 11,
+        "filtered": 11,
+        "clean+5dB": 10,
+        "filtered+5dB": 9
+      }
+    },
+    {
+      "sample_id": "MELD_010928",
+      "dataset": "MELD",
+      "group": "MELD/test/dia78",
+      "reference_words": 4,
+      "errors": {
+        "clean": 2,
+        "filtered": 3,
+        "clean+5dB": 5,
+        "filtered+5dB": 5
+      }
+    },
+    {
+      "sample_id": "MELD_011873",
+      "dataset": "MELD",
+      "group": "MELD/test/dia85",
+      "reference_words": 3,
+      "errors": {
+        "clean": 0,
+        "filtered": 1,
+        "clean+5dB": 3,
+        "filtered+5dB": 3
+      }
+    },
+    {
+      "sample_id": "MELD_012332",
+      "dataset": "MELD",
+      "group": "MELD/test/dia8",
+      "reference_words": 7,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 0,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_012701",
+      "dataset": "MELD",
+      "group": "MELD/test/dia92",
+      "reference_words": 7,
+      "errors": {
+        "clean": 0,
+        "filtered": 0,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    },
+    {
+      "sample_id": "MELD_013421",
+      "dataset": "MELD",
+      "group": "MELD/test/dia97",
+      "reference_words": 2,
+      "errors": {
+        "clean": 10,
+        "filtered": 9,
+        "clean+5dB": 9,
+        "filtered+5dB": 13
+      }
+    },
+    {
+      "sample_id": "MELD_013705",
+      "dataset": "MELD",
+      "group": "MELD/test/dia9",
+      "reference_words": 5,
+      "errors": {
+        "clean": 6,
+        "filtered": 6,
+        "clean+5dB": 1,
+        "filtered+5dB": 1
+      }
+    }
+  ]
+}

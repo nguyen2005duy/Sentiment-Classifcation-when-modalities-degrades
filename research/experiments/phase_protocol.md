@@ -1,0 +1,5 @@
+# Is the acoustic direction sensitive to temporal structure?
+
+Freeze classifiers and all projections. On the 384 paired clips use the first white-noise draw and the existing competing speech at 5 dB. Form a surrogate using the competing-speech interference Fourier magnitudes and random phase. Preserve the original DC value and Nyquist bin, where present. Apply the surrogate to the same unperturbed speech. This keeps the interference power spectrum and RMS fixed to numerical precision. The operation changes temporal structure and higher-order statistics, so it cannot by itself identify intelligibility, semantics or a particular temporal cue. No transcription is changed.
+
+Primary diagnostic is the class-balanced shift in positive decisions for surrogate minus white, and speech minus surrogate. Compute the same contrasts for mean positive probability and projection along the training direction. Report the paired baseline and the existing corrections. Retain complete clips and use paired source and seed intervals. This is a post hoc mechanism test on the same clips. No label or test observation enters any model fit.

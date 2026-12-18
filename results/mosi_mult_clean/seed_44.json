@@ -1,0 +1,87 @@
+{
+  "seed": 44,
+  "best_epoch": 5,
+  "best_validation_mae": 0.843390703201294,
+  "elapsed_seconds": 32.12536001205444,
+  "conditions": {
+    "clean": {
+      "mae": 0.9561664462089539,
+      "pearson": 0.6701552653100281,
+      "acc7": 0.36005830903790087,
+      "acc2_nonnegative": 0.7784256559766763,
+      "weighted_f1_nonnegative": 0.7786138496971492,
+      "acc2_exclude_zero": 0.7911585365853658,
+      "weighted_f1_exclude_zero": 0.7919968100306335
+    },
+    "missing_visual": {
+      "mae": 0.9538319110870361,
+      "pearson": 0.6694769402248063,
+      "acc7": 0.36005830903790087,
+      "acc2_nonnegative": 0.7740524781341108,
+      "weighted_f1_nonnegative": 0.7744234825961194,
+      "acc2_exclude_zero": 0.7835365853658537,
+      "weighted_f1_exclude_zero": 0.7845440559408421
+    },
+    "missing_audio": {
+      "mae": 0.9493685960769653,
+      "pearson": 0.6626831309516211,
+      "acc7": 0.36588921282798836,
+      "acc2_nonnegative": 0.7740524781341108,
+      "weighted_f1_nonnegative": 0.7740869365204506,
+      "acc2_exclude_zero": 0.788109756097561,
+      "weighted_f1_exclude_zero": 0.7888333993080636
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mae": 1.0128025020041116,
+      "valid_mae": 0.9518308639526367
+    },
+    {
+      "epoch": 2,
+      "train_mae": 0.804035823519637,
+      "valid_mae": 0.9466732740402222
+    },
+    {
+      "epoch": 3,
+      "train_mae": 0.7284895748626895,
+      "valid_mae": 0.8999825716018677
+    },
+    {
+      "epoch": 4,
+      "train_mae": 0.7004726558196835,
+      "valid_mae": 0.8886114358901978
+    },
+    {
+      "epoch": 5,
+      "train_mae": 0.6389021291965391,
+      "valid_mae": 0.843390703201294
+    },
+    {
+      "epoch": 6,
+      "train_mae": 0.6343171211277566,
+      "valid_mae": 0.8717861771583557
+    },
+    {
+      "epoch": 7,
+      "train_mae": 0.6018179858603129,
+      "valid_mae": 0.8520486950874329
+    },
+    {
+      "epoch": 8,
+      "train_mae": 0.5660993115204137,
+      "valid_mae": 0.8739540576934814
+    },
+    {
+      "epoch": 9,
+      "train_mae": 0.5490433137591292,
+      "valid_mae": 0.8699844479560852
+    },
+    {
+      "epoch": 10,
+      "train_mae": 0.5346702010166354,
+      "valid_mae": 0.907485842704773
+    }
+  ]
+}
