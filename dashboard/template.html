@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân loại cảm xúc đa phương thức · UET</title>
+<style>
+:root{--ink:#142c46;--soft:#546a81;--line:#d9e2ea;--blue:#2459ce;--teal:#00796f;--purple:#8157bd;--paper:#f3f6fa;--tint:#e5f4ef;--rust:#ae4426}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}button,select,summary{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e9932c;outline-offset:3px}
+button:hover{filter:brightness(.94)}[hidden]{display:none!important}
+.wrap{width:min(1440px,94%);margin:auto}header{background:#112a45;color:white}header .wrap,.brand,nav,.line,.legend,.switch,.head,.mini,.foot{display:flex;align-items:center}
+header .wrap,.line,.switch,.head,.foot{justify-content:space-between;gap:14px}
+.brand{gap:12px;font-weight:700;font-size:18px;letter-spacing:-.4px}
+.brand svg{width:38px;height:38px}nav{gap:22px}nav button{border-bottom:3px solid transparent;color:#cbd8ea;font-weight:600;padding:20px 3px 17px}
+nav button[aria-pressed=true]{color:white;border-color:#46dec4}nav button:hover{color:white}
+.source{color:#d7e4f3;font-size:14px;border:1px solid #567085;padding:6px 13px;border-radius:7px}
+.head{margin:22px 0 20px}.head p,p{margin:0}.head p{margin-top:5px;color:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.22}h1{font-size:clamp(25px,2.1vw,36px);letter-spacing:-.9px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:15px}
+.reset{display:flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);border-radius:8px;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 14px}
+.layout{display:grid;grid-template-columns:clamp(280px,23vw,330px) minmax(0,1fr);gap:20px;align-items:start}
+.box{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 3px 7px #193d6604}
+aside{padding:20px}aside h2{margin-bottom:18px}
+label, .label{display:block;font-weight:600;margin:16px 0 7px;font-size:14px}
+.seg{display:flex;padding:4px;background:#eef2f7;border-radius:9px;gap:3px}.seg button{flex:1;color:var(--soft);font-weight:600;font-size:14px;padding:7px 3px;border-radius:6px}
+.seg button[aria-pressed=true]{color:#193e70;background:white;box-shadow:0 1px 4px #112a4525}
+select{width:100%;background:white;border:1px solid #cad6e2;border-radius:8px;padding:10px 8px}
+.divider{border-top:1px solid var(--line);margin:19px 0 15px}
+small,.sub,.foot{color:var(--soft);font-size:13px}small{display:block;margin-top:4px}
+.switch{width:100%;text-align:left;padding:12px 0;gap:10px}
+.switch b{font-size:15px}.switch small{margin-top:1px}.switch i{width:39px;height:23px;background:#b8c4d2;border-radius:20px;flex-shrink:0;padding:3px}
+.switch i:after{display:block;content:"";width:17px;height:17px;border-radius:50%;background:white;transition:transform .15s}
+.switch[aria-checked=true] i{background:var(--teal)}.switch[aria-checked=true] i:after{transform:translateX(16px)}
+.switch[aria-checked=true] b{color:var(--teal)}
+.quick{display:flex;gap:8px;margin-top:11px}.quick button{border:1px solid #c1d7de;color:#126963;font-weight:600;flex:1;font-size:14px;padding:9px 2px;border-radius:8px}
+.quick button:hover,.quick button[aria-pressed=true]{background:var(--tint);border-color:#89c5bb}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:17px 18px;min-width:0}.stat h3{color:var(--soft);font-size:14px}.value{font-size:clamp(25px,2.25vw,36px);font-weight:700;letter-spacing:-1px;line-height:1.35;margin:4px 0}
+.stat.primary{background:#14375a;color:white;border-color:#14375a}.primary h3,.primary small{color:#dce8f7}
+.stat small{margin:0}.bad{color:var(--rust)}.good{color:var(--teal)}.primary .bad{color:#ffc298}.primary .good{color:#79edd3}
+.chart{padding:19px 22px}.chart .line{margin-bottom:11px}.chart select{width:auto;font-size:14px;padding:7px 10px}
+.legend{flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--soft);margin:6px 0 12px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.row{display:grid;grid-template-columns:154px minmax(60px,1fr) 80px 84px;gap:14px;align-items:center;text-align:left;width:100%;padding:7px 10px;border-radius:6px;min-height:35px;font-size:14px}
+.row span:nth-last-child(-n+2){text-align:right;white-space:nowrap}
+.axis{font-size:12px;color:var(--soft);min-height:22px;padding-block:1px}
+.scale{display:flex;justify-content:space-between}
+.row.selected{background:#e9f6f3;font-weight:700}.row:hover:not(.axis){background:#eaf0f8}
+.row b{display:inline-block;width:37px;font-size:13px;color:var(--soft)}
+.track{height:13px;border-radius:3px;background:#eff3f8;position:relative}
+.bar{height:100%;border-radius:3px;animation:grow .25s ease-out;transform-origin:left}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),#18365415 calc(25% - 1px),#18365415 25%)}
+@keyframes grow{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.insight{border-left:3px solid var(--teal);background:#f1f8f7;padding:11px 14px;font-size:14px;margin-top:14px;border-radius:0 7px 7px 0}
+.foot{padding:16px 1px 20px;flex-wrap:wrap}.foot button{color:#18578b;font-weight:600}
+.noise .metrics{grid-template-columns:repeat(3,1fr)}
+.group{display:block;border-top:1px solid var(--line);padding:15px 10px;width:100%;text-align:left}
+.group:hover{background:#f6f9fe}.group .line{margin-bottom:6px}
+.mini{gap:14px;margin:8px 0;font-size:14px}.mini>span{width:86px}.mini strong{width:70px;text-align:right}.mini .track{flex:1;height:19px}
+.chip{font-size:13px;color:var(--teal);font-weight:600}
+dialog{width:min(570px,94%);border:none;color:var(--ink);border-radius:16px;padding:24px;line-height:1.55}dialog::backdrop{background:#10294280}dialog p{margin-top:12px}dialog code{overflow-wrap:anywhere}dialog button{font-size:24px;padding:0 6px}summary{cursor:pointer}details{margin-top:13px}details p{margin-top:9px}
+@media(min-width:1300px) and (min-height:850px){.row:not(.axis){padding-block:10px;font-size:16px}.chart{padding:24px 26px}.stat{padding:21px}.switch{padding-block:16px}.group{padding:22px 12px}}
+@media(max-height:800px) and (min-width:961px){.head{margin:14px 0}aside{padding:16px}.switch{padding:8px 0}.stat{padding:12px 14px}.metrics{margin-bottom:12px}.chart{padding:14px 17px}.row:not(.axis){padding-block:5px;min-height:31px}.legend{margin:4px 0 8px}.insight{margin-top:9px}.foot{padding-top:11px}.group{padding:10px}.divider{margin:13px 0}.mini{margin:6px 0}}
+@media(max-width:1100px){.wrap{width:96%}.layout{gap:12px}.row{grid-template-columns:138px 1fr 64px 64px;gap:8px}.stat{padding:12px}.metrics{gap:8px}.chart{padding:15px}.brand{font-size:16px}nav{gap:10px}}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.wrap{width:94%}header .wrap{flex-wrap:wrap;padding-top:11px;gap:4px}nav{order:3;width:100%;justify-content:center}nav button{padding:10px 0}.head{align-items:start}aside{padding:16px}.switch{padding:6px 0}.foot{gap:7px}.head p{font-size:14px}}
+@media(max-width:620px){.metrics,.noise .metrics{grid-template-columns:repeat(2,1fr)}.noise .stat:last-child{grid-column:1/-1}.head{flex-wrap:wrap;gap:8px}.chart .line{flex-wrap:wrap;gap:6px}.row{grid-template-columns:38px minmax(30px,1fr) 61px 54px;gap:5px;font-size:13px;padding-inline:4px}.row .detail{display:none}.axis{font-size:10px}.mini{gap:6px}.mini>span{width:73px}.group{padding-inline:0}.legend{gap:7px}.brand{font-size:14px}.source{font-size:12px;padding:6px}.brand svg{width:27px}nav button{font-size:14px}.stat{padding:12px}.value{font-size:26px}.chart h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#5be4cd" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17v6M12 10v20M20 4v32M28 13v14M36 17v6"/></svg>Phân loại cảm xúc</div>
+<nav aria-label="Thí nghiệm"><button id="tab-f" data-do="tab:f">Suy giảm đầu vào</button><button id="tab-n" data-do="tab:n">Nhiễu tiếng nói</button></nav>
+<button class="source" data-do="source">Nguồn dữ liệu</button>
+</div></header>
+<main class="wrap">
+<div class="head"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="reset" data-do="reset"><span aria-hidden="true">↺</span> Đặt lại</button></div>
+<div class="layout"><aside class="box" id="controls"></aside><section id="result" aria-label="Kết quả thực nghiệm"></section></div>
+<div class="foot"><span>Nguyễn Mạnh Cường · 23021487 · K68I-CS1</span><span>Kết quả thực nghiệm đã lưu · UET</span><button data-do="export">Tải bảng CSV ↓</button></div>
+</main>
+<dialog id="info"><div class="line"><h2>Nguồn và cách tính</h2><button aria-label="Đóng" data-do="close">×</button></div>
+<p>Dashboard đọc các kết quả tổng hợp trong <code>research/results/</code>. Mỗi lựa chọn hiển thị một cấu hình đã đo. Không có video mới được đưa vào mô hình.</p>
+<p><b>Suy giảm đầu vào</b> · <code>factorial_metrics.csv</code>. Trung bình chỉ số theo ba hạt giống 42–44 cho từng mô hình, hoặc chín lần chạy khi chọn cả ba. Mô hình hợp nhất được huấn luyện trên CMU-MOSEI. MELD dùng để đánh giá chuyển miền.</p>
+<p>UAR là trung bình độ thu hồi hai lớp. Accuracy là tỷ lệ dự đoán đúng. Macro-F1 là trung bình F1 của hai lớp. ECE đo sai số hiệu chỉnh xác suất. ECE thấp hơn là tốt hơn. Chênh lệch được tính trước khi làm tròn.</p>
+<p><b>Nhiễu tiếng nói</b> · <code>crossed_patterns.csv</code> và <code>crossed_effects.csv</code>. Với mỗi nguồn, giữ nguyên phát ngôn và đổi nền giữa nhiễu trắng và tiếng nói cạnh tranh ở 5 dB. Tính tỷ lệ đổi nhãn từ 16 mẫu quyết định rồi lấy trung bình cân bằng hai lớp, sáu hạt giống 42–47. Chỉ dùng giải mã tham lam.</p>
+<p>Khoảng tin cậy 98,75% lấy từ bảng đã lưu cho bốn so sánh chính với mặt che và trung bình hai mô hình. Báo cáo đồ án, Bảng 4.5, 4.6 và 4.8.</p></dialog>
+<script>const RESULTS=/*DATA*/;
+/*APP*/</script>
+</body></html>

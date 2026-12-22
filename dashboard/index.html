@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân loại cảm xúc đa phương thức · UET</title>
+<style>
+:root{--ink:#142c46;--soft:#546a81;--line:#d9e2ea;--blue:#2459ce;--teal:#00796f;--purple:#8157bd;--paper:#f3f6fa;--tint:#e5f4ef;--rust:#ae4426}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}button,select,summary{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e9932c;outline-offset:3px}
+button:hover{filter:brightness(.94)}[hidden]{display:none!important}
+.wrap{width:min(1440px,94%);margin:auto}header{background:#112a45;color:white}header .wrap,.brand,nav,.line,.legend,.switch,.head,.mini,.foot{display:flex;align-items:center}
+header .wrap,.line,.switch,.head,.foot{justify-content:space-between;gap:14px}
+.brand{gap:12px;font-weight:700;font-size:18px;letter-spacing:-.4px}
+.brand svg{width:38px;height:38px}nav{gap:22px}nav button{border-bottom:3px solid transparent;color:#cbd8ea;font-weight:600;padding:20px 3px 17px}
+nav button[aria-pressed=true]{color:white;border-color:#46dec4}nav button:hover{color:white}
+.source{color:#d7e4f3;font-size:14px;border:1px solid #567085;padding:6px 13px;border-radius:7px}
+.head{margin:22px 0 20px}.head p,p{margin:0}.head p{margin-top:5px;color:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.22}h1{font-size:clamp(25px,2.1vw,36px);letter-spacing:-.9px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:15px}
+.reset{display:flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);border-radius:8px;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 14px}
+.layout{display:grid;grid-template-columns:clamp(280px,23vw,330px) minmax(0,1fr);gap:20px;align-items:start}
+.box{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 3px 7px #193d6604}
+aside{padding:20px}aside h2{margin-bottom:18px}
+label, .label{display:block;font-weight:600;margin:16px 0 7px;font-size:14px}
+.seg{display:flex;padding:4px;background:#eef2f7;border-radius:9px;gap:3px}.seg button{flex:1;color:var(--soft);font-weight:600;font-size:14px;padding:7px 3px;border-radius:6px}
+.seg button[aria-pressed=true]{color:#193e70;background:white;box-shadow:0 1px 4px #112a4525}
+select{width:100%;background:white;border:1px solid #cad6e2;border-radius:8px;padding:10px 8px}
+.divider{border-top:1px solid var(--line);margin:19px 0 15px}
+small,.sub,.foot{color:var(--soft);font-size:13px}small{display:block;margin-top:4px}
+.switch{width:100%;text-align:left;padding:12px 0;gap:10px}
+.switch b{font-size:15px}.switch small{margin-top:1px}.switch i{width:39px;height:23px;background:#b8c4d2;border-radius:20px;flex-shrink:0;padding:3px}
+.switch i:after{display:block;content:"";width:17px;height:17px;border-radius:50%;background:white;transition:transform .15s}
+.switch[aria-checked=true] i{background:var(--teal)}.switch[aria-checked=true] i:after{transform:translateX(16px)}
+.switch[aria-checked=true] b{color:var(--teal)}
+.quick{display:flex;gap:8px;margin-top:11px}.quick button{border:1px solid #c1d7de;color:#126963;font-weight:600;flex:1;font-size:14px;padding:9px 2px;border-radius:8px}
+.quick button:hover,.quick button[aria-pressed=true]{background:var(--tint);border-color:#89c5bb}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:17px 18px;min-width:0}.stat h3{color:var(--soft);font-size:14px}.value{font-size:clamp(25px,2.25vw,36px);font-weight:700;letter-spacing:-1px;line-height:1.35;margin:4px 0}
+.stat.primary{background:#14375a;color:white;border-color:#14375a}.primary h3,.primary small{color:#dce8f7}
+.stat small{margin:0}.bad{color:var(--rust)}.good{color:var(--teal)}.primary .bad{color:#ffc298}.primary .good{color:#79edd3}
+.chart{padding:19px 22px}.chart .line{margin-bottom:11px}.chart select{width:auto;font-size:14px;padding:7px 10px}
+.legend{flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--soft);margin:6px 0 12px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.row{display:grid;grid-template-columns:154px minmax(60px,1fr) 80px 84px;gap:14px;align-items:center;text-align:left;width:100%;padding:7px 10px;border-radius:6px;min-height:35px;font-size:14px}
+.row span:nth-last-child(-n+2){text-align:right;white-space:nowrap}
+.axis{font-size:12px;color:var(--soft);min-height:22px;padding-block:1px}
+.scale{display:flex;justify-content:space-between}
+.row.selected{background:#e9f6f3;font-weight:700}.row:hover:not(.axis){background:#eaf0f8}
+.row b{display:inline-block;width:37px;font-size:13px;color:var(--soft)}
+.track{height:13px;border-radius:3px;background:#eff3f8;position:relative}
+.bar{height:100%;border-radius:3px;animation:grow .25s ease-out;transform-origin:left}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),#18365415 calc(25% - 1px),#18365415 25%)}
+@keyframes grow{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.insight{border-left:3px solid var(--teal);background:#f1f8f7;padding:11px 14px;font-size:14px;margin-top:14px;border-radius:0 7px 7px 0}
+.foot{padding:16px 1px 20px;flex-wrap:wrap}.foot button{color:#18578b;font-weight:600}
+.noise .metrics{grid-template-columns:repeat(3,1fr)}
+.group{display:block;border-top:1px solid var(--line);padding:15px 10px;width:100%;text-align:left}
+.group:hover{background:#f6f9fe}.group .line{margin-bottom:6px}
+.mini{gap:14px;margin:8px 0;font-size:14px}.mini>span{width:86px}.mini strong{width:70px;text-align:right}.mini .track{flex:1;height:19px}
+.chip{font-size:13px;color:var(--teal);font-weight:600}
+dialog{width:min(570px,94%);border:none;color:var(--ink);border-radius:16px;padding:24px;line-height:1.55}dialog::backdrop{background:#10294280}dialog p{margin-top:12px}dialog code{overflow-wrap:anywhere}dialog button{font-size:24px;padding:0 6px}summary{cursor:pointer}details{margin-top:13px}details p{margin-top:9px}
+@media(min-width:1300px) and (min-height:850px){.row:not(.axis){padding-block:10px;font-size:16px}.chart{padding:24px 26px}.stat{padding:21px}.switch{padding-block:16px}.group{padding:22px 12px}}
+@media(max-height:800px) and (min-width:961px){.head{margin:14px 0}aside{padding:16px}.switch{padding:8px 0}.stat{padding:12px 14px}.metrics{margin-bottom:12px}.chart{padding:14px 17px}.row:not(.axis){padding-block:5px;min-height:31px}.legend{margin:4px 0 8px}.insight{margin-top:9px}.foot{padding-top:11px}.group{padding:10px}.divider{margin:13px 0}.mini{margin:6px 0}}
+@media(max-width:1100px){.wrap{width:96%}.layout{gap:12px}.row{grid-template-columns:138px 1fr 64px 64px;gap:8px}.stat{padding:12px}.metrics{gap:8px}.chart{padding:15px}.brand{font-size:16px}nav{gap:10px}}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.wrap{width:94%}header .wrap{flex-wrap:wrap;padding-top:11px;gap:4px}nav{order:3;width:100%;justify-content:center}nav button{padding:10px 0}.head{align-items:start}aside{padding:16px}.switch{padding:6px 0}.foot{gap:7px}.head p{font-size:14px}}
+@media(max-width:620px){.metrics,.noise .metrics{grid-template-columns:repeat(2,1fr)}.noise .stat:last-child{grid-column:1/-1}.head{flex-wrap:wrap;gap:8px}.chart .line{flex-wrap:wrap;gap:6px}.row{grid-template-columns:38px minmax(30px,1fr) 61px 54px;gap:5px;font-size:13px;padding-inline:4px}.row .detail{display:none}.axis{font-size:10px}.mini{gap:6px}.mini>span{width:73px}.group{padding-inline:0}.legend{gap:7px}.brand{font-size:14px}.source{font-size:12px;padding:6px}.brand svg{width:27px}nav button{font-size:14px}.stat{padding:12px}.value{font-size:26px}.chart h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#5be4cd" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M4 17v6M12 10v20M20 4v32M28 13v14M36 17v6"/></svg>Phân loại cảm xúc</div>
+<nav aria-label="Thí nghiệm"><button id="tab-f" data-do="tab:f">Suy giảm đầu vào</button><button id="tab-n" data-do="tab:n">Nhiễu tiếng nói</button></nav>
+<button class="source" data-do="source">Nguồn dữ liệu</button>
+</div></header>
+<main class="wrap">
+<div class="head"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="reset" data-do="reset"><span aria-hidden="true">↺</span> Đặt lại</button></div>
+<div class="layout"><aside class="box" id="controls"></aside><section id="result" aria-label="Kết quả thực nghiệm"></section></div>
+<div class="foot"><span>Nguyễn Mạnh Cường · 23021487 · K68I-CS1</span><span>Kết quả thực nghiệm đã lưu · UET</span><button data-do="export">Tải bảng CSV ↓</button></div>
+</main>
+<dialog id="info"><div class="line"><h2>Nguồn và cách tính</h2><button aria-label="Đóng" data-do="close">×</button></div>
+<p>Dashboard đọc các kết quả tổng hợp trong <code>research/results/</code>. Mỗi lựa chọn hiển thị một cấu hình đã đo. Không có video mới được đưa vào mô hình.</p>
+<p><b>Suy giảm đầu vào</b> · <code>factorial_metrics.csv</code>. Trung bình chỉ số theo ba hạt giống 42–44 cho từng mô hình, hoặc chín lần chạy khi chọn cả ba. Mô hình hợp nhất được huấn luyện trên CMU-MOSEI. MELD dùng để đánh giá chuyển miền.</p>
+<p>UAR là trung bình độ thu hồi hai lớp. Accuracy là tỷ lệ dự đoán đúng. Macro-F1 là trung bình F1 của hai lớp. ECE đo sai số hiệu chỉnh xác suất. ECE thấp hơn là tốt hơn. Chênh lệch được tính trước khi làm tròn.</p>
+<p><b>Nhiễu tiếng nói</b> · <code>crossed_patterns.csv</code> và <code>crossed_effects.csv</code>. Với mỗi nguồn, giữ nguyên phát ngôn và đổi nền giữa nhiễu trắng và tiếng nói cạnh tranh ở 5 dB. Tính tỷ lệ đổi nhãn từ 16 mẫu quyết định rồi lấy trung bình cân bằng hai lớp, sáu hạt giống 42–47. Chỉ dùng giải mã tham lam.</p>
+<p>Khoảng tin cậy 98,75% lấy từ bảng đã lưu cho bốn so sánh chính với mặt che và trung bình hai mô hình. Báo cáo đồ án, Bảng 4.5, 4.6 và 4.8.</p></dialog>
+<script>const RESULTS={"factorial": {"CMU-MOSEI": {"all": {"C": {"uar": 87.14853688989646, "acc2": 88.0985805646545, "macro_f1": 85.72692720870427, "ece": 3.4898948131432954, "flips": 0.0}, "V": {"uar": 86.72487499106863, "acc2": 87.49545052773878, "macro_f1": 85.08999999038885, "ece": 3.505808998243873, "flips": 3.2548224405968904}, "A": {"uar": 87.15670531074514, "acc2": 88.17657151770395, "macro_f1": 85.79659500227223, "ece": 3.2787269018235996, "flips": 1.6170124265585193}, "T": {"uar": 84.56740672922865, "acc2": 86.1280091509385, "macro_f1": 83.3254101989856, "ece": 3.927913559944031, "flips": 7.0139863775802}, "VA": {"uar": 86.76760025237938, "acc2": 87.61503665574793, "macro_f1": 85.20455092552682, "ece": 3.4399062495815995, "flips": 3.7487651432433835}, "VT": {"uar": 84.13821646254698, "acc2": 85.38449539853377, "macro_f1": 82.5847773407234, "ece": 4.126922768958427, "flips": 8.78698071023761}, "AT": {"uar": 84.62144909844612, "acc2": 86.20600010398793, "macro_f1": 83.4051434446295, "ece": 3.9274034807922895, "flips": 7.518327873966619}, "VAT": {"uar": 84.08706240818852, "acc2": 85.50928092341289, "macro_f1": 82.6698841338223, "ece": 3.961737500036376, "flips": 8.974158997556284}}, "Softmax": {"C": {"uar": 87.37374067655597, "acc2": 88.33255342380284, "macro_f1": 85.98973296164004, "ece": 4.390913553011806, "flips": 0.0}, "V": {"uar": 87.00381838857463, "acc2": 87.72422399001715, "macro_f1": 85.35991126361534, "ece": 4.238671202905798, "flips": 3.571985649664639}, "A": {"uar": 87.20612758722166, "acc2": 88.36374980502262, "macro_f1": 85.97289683450269, "ece": 4.1722848967259285, "flips": 1.7158009670878178}, "T": {"uar": 84.58755227123275, "acc2": 86.14880673841834, "macro_f1": 83.34520189146947, "ece": 5.832477742546045, "flips": 7.019185774450164}, "VA": {"uar": 86.99346405228758, "acc2": 87.83341132428639, "macro_f1": 85.45391369425482, "ece": 4.161105386888417, "flips": 4.086725939790984}, "VT": {"uar": 84.33606905797339, "acc2": 85.58727187646234, "macro_f1": 82.80734380419689, "ece": 5.8856872923938335, "flips": 9.078146934955544}, "AT": {"uar": 84.63322034390929, "acc2": 86.28919045390735, "macro_f1": 83.47437618899147, "ece": 5.8378121602221, "flips": 7.752300733114959}, "VAT": {"uar": 84.06919966430152, "acc2": 85.52487911402277, "macro_f1": 82.67674574604993, "ece": 5.7413419645562636, "flips": 9.265325222274216}}, "TMC": {"C": {"uar": 87.06318324995368, "acc2": 88.0829823740446, "macro_f1": 85.6907215338657, "ece": 2.5559398224639773, "flips": 0.0}, "V": {"uar": 86.6893008824801, "acc2": 87.56824208391826, "macro_f1": 85.14253413137035, "ece": 2.6188144909203137, "flips": 2.885665262829512}, "A": {"uar": 87.29564718234894, "acc2": 88.14537513648418, "macro_f1": 85.80447771988484, "ece": 2.565696460374003, "flips": 1.4662299173295896}, "T": {"uar": 84.70644548351117, "acc2": 86.32038683512712, "macro_f1": 83.52931882556848, "ece": 1.4541298044097906, "flips": 7.159569489939168}, "VA": {"uar": 86.71533204721578, "acc2": 87.63063484635782, "macro_f1": 85.20411299695965, "ece": 2.5889834233071127, "flips": 3.2912182186866326}, "VT": {"uar": 84.12476793570866, "acc2": 85.43128997036344, "macro_f1": 82.61853405924955, "ece": 1.418265526946631, "flips": 8.454219310559976}, "AT": {"uar": 84.72958833338782, "acc2": 86.18000311963812, "macro_f1": 83.41873149873746, "ece": 1.749356186086833, "flips": 7.487131492746841}, "VAT": {"uar": 84.18961877876961, "acc2": 85.52487911402278, "macro_f1": 82.71337974692793, "ece": 1.402276930097224, "flips": 8.73498674153798}}, "EF-TMC": {"C": {"uar": 87.00868674317977, "acc2": 87.88020589611605, "macro_f1": 85.50032713060705, "ece": 3.5228310639541025, "flips": 0.0}, "V": {"uar": 86.48150570215117, "acc2": 87.19388550928092, "macro_f1": 84.76755457618084, "ece": 3.6599413009055075, "flips": 3.3068164092965215}, "A": {"uar": 86.96834116266481, "acc2": 88.02058961160505, "macro_f1": 85.61241045242916, "ece": 3.098199348370866, "flips": 1.6690063952581502}, "T": {"uar": 84.40822243294205, "acc2": 85.91483387927, "macro_f1": 83.10170987991881, "ece": 4.497133132876258, "flips": 6.863203868351271}, "VA": {"uar": 86.59400465763478, "acc2": 87.38106379659959, "macro_f1": 84.95562608536599, "ece": 3.569629938549267, "flips": 3.8683512712525348}, "VT": {"uar": 83.95381239395888, "acc2": 85.13492434877554, "macro_f1": 82.3284541587238, "ece": 5.076815487534817, "flips": 8.828575885197317}, "AT": {"uar": 84.50153861804125, "acc2": 86.14880673841834, "macro_f1": 83.32232264615959, "ece": 4.195042096067937, "flips": 7.3155513960380585}, "VAT": {"uar": 84.00236878149444, "acc2": 85.47808454219312, "macro_f1": 82.619526908489, "ece": 4.741593605455641, "flips": 8.922165028856654}}}, "MELD": {"all": {"C": {"uar": 75.84897165048842, "acc2": 75.4859004606224, "macro_f1": 74.77833290089028, "ece": 8.534687920214553, "flips": 0.0}, "V": {"uar": 74.18588193552617, "acc2": 74.42983934389395, "macro_f1": 73.48717424876693, "ece": 9.342862126425725, "flips": 5.4151218964161325}, "A": {"uar": 75.53967620391903, "acc2": 75.27244129873047, "macro_f1": 74.53152048441898, "ece": 8.917268490927926, "flips": 3.359173126614987}, "T": {"uar": 70.3940479909294, "acc2": 71.0819009100101, "macro_f1": 69.89815202757802, "ece": 11.437938774774455, "flips": 17.301426805976856}, "VA": {"uar": 73.79502042044128, "acc2": 74.11526794742164, "macro_f1": 73.14255156448093, "ece": 9.821898112764735, "flips": 7.032917649702281}, "VT": {"uar": 68.1009423484086, "acc2": 69.59892146949781, "macro_f1": 67.94852172394954, "ece": 12.213953839649097, "flips": 19.638242894056848}, "AT": {"uar": 70.20235326784908, "acc2": 70.87967644084934, "macro_f1": 69.70329280851219, "ece": 11.66444596126232, "flips": 18.155263453544546}, "VAT": {"uar": 68.00125048688966, "acc2": 69.47533984945512, "macro_f1": 67.84547324260551, "ece": 12.580736312768712, "flips": 20.72800808897877}}, "Softmax": {"C": {"uar": 75.71363078916617, "acc2": 75.39602291877317, "macro_f1": 74.66546472084532, "ece": 11.335958651432414, "flips": 0.0}, "V": {"uar": 73.8708739717469, "acc2": 74.21638018200201, "macro_f1": 73.22699922713346, "ece": 12.343488934468372, "flips": 6.370070778564206}, "A": {"uar": 75.62085661726424, "acc2": 75.42972699696662, "macro_f1": 74.65579141886984, "ece": 11.394055620122124, "flips": 3.673744523087293}, "T": {"uar": 70.3312103016209, "acc2": 71.0819009100101, "macro_f1": 69.85850249281606, "ece": 13.6908354986626, "flips": 17.323896191439164}, "VA": {"uar": 73.51742100817974, "acc2": 73.77822716548702, "macro_f1": 72.82640039610736, "ece": 12.670411961545517, "flips": 8.223795079204583}, "VT": {"uar": 68.24968472689828, "acc2": 69.73373778227166, "macro_f1": 68.09525061804233, "ece": 14.463752741198126, "flips": 20.155038759689923}, "AT": {"uar": 70.32115916374534, "acc2": 71.04819683181664, "macro_f1": 69.85193544552365, "ece": 13.772078226582545, "flips": 17.69464105156724}, "VAT": {"uar": 67.65037659227379, "acc2": 69.16076845298281, "macro_f1": 67.50678575733572, "ece": 14.91465853608173, "flips": 21.199865183687226}}, "TMC": {"C": {"uar": 75.87676292619717, "acc2": 75.59824738793394, "macro_f1": 74.86736908808285, "ece": 3.5801061806069665, "flips": 0.0}, "V": {"uar": 74.64748707091042, "acc2": 74.9241658240647, "macro_f1": 73.9790575666914, "ece": 3.952631015829016, "flips": 3.640040444893832}, "A": {"uar": 75.41636296322007, "acc2": 75.26120660599933, "macro_f1": 74.48569888094417, "ece": 4.3200896109319675, "flips": 2.224469160768453}, "T": {"uar": 70.40865468050399, "acc2": 71.28412537917089, "macro_f1": 70.01176576634592, "ece": 6.897568580153658, "flips": 18.335018537243005}, "VA": {"uar": 74.24558617657607, "acc2": 74.55342096393663, "macro_f1": 73.59262216273636, "ece": 4.41835673119751, "flips": 4.482642399730367}, "VT": {"uar": 67.83361100505594, "acc2": 69.43040107853051, "macro_f1": 67.73147211371607, "ece": 7.751385806825854, "flips": 19.514661274014156}, "AT": {"uar": 70.20531799197066, "acc2": 70.94708459723627, "macro_f1": 69.7346738497673, "ece": 7.186758001926655, "flips": 18.739467475564542}, "VAT": {"uar": 68.27687341640346, "acc2": 69.76744186046511, "macro_f1": 68.13791914327454, "ece": 7.897235548050266, "flips": 20.256150994270307}}, "EF-TMC": {"C": {"uar": 75.95652123610196, "acc2": 75.46343107516009, "macro_f1": 74.80216489374266, "ece": 10.68799892860428, "flips": 0.0}, "V": {"uar": 74.03928476392119, "acc2": 74.1489720256151, "macro_f1": 73.25546595247596, "ece": 11.732466428979786, "flips": 6.235254465790361}, "A": {"uar": 75.58180903127277, "acc2": 75.12639029322547, "macro_f1": 74.4530711534429, "ece": 11.03766024172969, "flips": 4.179305695989215}, "T": {"uar": 70.44227899066328, "acc2": 70.87967644084934, "macro_f1": 69.82418782357209, "ece": 13.725412245507107, "flips": 16.245365689248402}, "VA": {"uar": 73.62205407656798, "acc2": 74.01415571284126, "macro_f1": 73.00863213459907, "ece": 12.376925645551177, "flips": 8.39231547017189}, "VT": {"uar": 68.21953131327156, "acc2": 69.63262554769128, "macro_f1": 68.01884244009022, "ece": 14.426722970923308, "flips": 19.245028648466462}, "AT": {"uar": 70.08058264783126, "acc2": 70.64374789349512, "macro_f1": 69.5232691302456, "ece": 14.03450165527776, "flips": 18.031681833501853}, "VAT": {"uar": 68.07650145199172, "acc2": 69.49780923491743, "macro_f1": 67.89171482720624, "ece": 14.93031485417414, "flips": 20.72800808897877}}}}, "crossed": {"beam/CMU-MOSEI/mask/all": {"text": 17.260295926676715, "audio": 6.412863627700678, "difference": 10.847432298976038, "n": 439, "ci": [6.408116900215096, 15.808255882457553]}, "beam/CMU-MOSEI/mask/TMC": {"text": 17.297330076060778, "audio": 5.289169568757905, "difference": 12.008160507302872, "n": 439}, "beam/CMU-MOSEI/mask/Softmax": {"text": 17.223261777292652, "audio": 7.53655768664345, "difference": 9.686704090649203, "n": 439}, "beam/CMU-MOSEI/visible/all": {"text": 17.66669698702289, "audio": 6.53306218271913, "difference": 11.133634804303759, "n": 439}, "beam/CMU-MOSEI/visible/TMC": {"text": 18.00281979312854, "audio": 6.151242268309164, "difference": 11.851577524819376, "n": 439}, "beam/CMU-MOSEI/visible/Softmax": {"text": 17.330574180917235, "audio": 6.914882097129095, "difference": 10.41569208378814, "n": 439}, "beam/CMU-MOSEI/absent/all": {"text": 18.186366235251313, "audio": 6.388499055737478, "difference": 11.797867179513835, "n": 439}, "beam/CMU-MOSEI/absent/TMC": {"text": 18.18073531195315, "audio": 4.281450872359963, "difference": 13.899284439593186, "n": 439}, "beam/CMU-MOSEI/absent/Softmax": {"text": 18.191997158549473, "audio": 8.495547239114993, "difference": 9.69644991943448, "n": 439}, "beam/MELD/mask/all": {"text": 19.967228464419478, "audio": 7.175029058504456, "difference": 12.79219940591502, "n": 147, "ci": [5.636439652363131, 20.615863699253644]}, "beam/MELD/mask/TMC": {"text": 20.338531576908174, "audio": 5.557438977140643, "difference": 14.78109259976753, "n": 147}, "beam/MELD/mask/Softmax": {"text": 19.595925351930777, "audio": 8.792619139868268, "difference": 10.803306212062509, "n": 147}, "beam/MELD/visible/all": {"text": 19.133007232338887, "audio": 6.131748030479143, "difference": 13.001259201859744, "n": 147}, "beam/MELD/visible/TMC": {"text": 20.206961126178484, "audio": 4.2021826165568905, "difference": 16.004778509621595, "n": 147}, "beam/MELD/visible/Softmax": {"text": 18.05905333849929, "audio": 8.061313444401396, "difference": 9.997739894097894, "n": 147}, "beam/MELD/absent/all": {"text": 18.12322420250549, "audio": 6.9421574325196955, "difference": 11.181066769985794, "n": 147}, "beam/MELD/absent/TMC": {"text": 18.402912307891, "audio": 4.370883378535451, "difference": 14.03202892935555, "n": 147}, "beam/MELD/absent/Softmax": {"text": 17.84353609711998, "audio": 9.51343148650394, "difference": 8.33010461061604, "n": 147}, "holdout/CMU-MOSEI/mask/all": {"text": 13.422492937853107, "audio": 5.883651129943503, "difference": 7.538841807909605, "n": 241, "ci": [1.9678056761744476, 13.649866084681845]}, "holdout/CMU-MOSEI/mask/TMC": {"text": 13.382400541431261, "audio": 5.335231285310734, "difference": 8.047169256120526, "n": 241}, "holdout/CMU-MOSEI/mask/Softmax": {"text": 13.462585334274953, "audio": 6.432070974576271, "difference": 7.0305143596986825, "n": 241}, "holdout/CMU-MOSEI/visible/all": {"text": 14.17266213512241, "audio": 6.288805025894539, "difference": 7.883857109227871, "n": 241}, "holdout/CMU-MOSEI/visible/TMC": {"text": 14.040430790960452, "audio": 6.001353578154426, "difference": 8.039077212806026, "n": 241}, "holdout/CMU-MOSEI/visible/Softmax": {"text": 14.304893479284368, "audio": 6.576256473634651, "difference": 7.728637005649717, "n": 241}, "holdout/CMU-MOSEI/absent/all": {"text": 14.790232168079097, "audio": 6.7014992349340865, "difference": 8.08873293314501, "n": 241}, "holdout/CMU-MOSEI/absent/TMC": {"text": 14.728622292843692, "audio": 4.59002766007533, "difference": 10.138594632768363, "n": 241}, "holdout/CMU-MOSEI/absent/Softmax": {"text": 14.851842043314502, "audio": 8.812970809792844, "difference": 6.0388712335216574, "n": 241}, "holdout/MELD/mask/all": {"text": 22.44272828863346, "audio": 7.67580619412516, "difference": 14.7669220945083, "n": 101, "ci": [5.730552682528786, 24.639346733096737]}, "holdout/MELD/mask/TMC": {"text": 23.349696679438058, "audio": 5.701229246487867, "difference": 17.64846743295019, "n": 101}, "holdout/MELD/mask/Softmax": {"text": 21.535759897828864, "audio": 9.650383141762452, "difference": 11.885376756066412, "n": 101}, "holdout/MELD/visible/all": {"text": 20.24365421455939, "audio": 6.298890485312899, "difference": 13.944763729246489, "n": 101}, "holdout/MELD/visible/TMC": {"text": 20.77346743295019, "audio": 5.822956577266922, "difference": 14.95051085568327, "n": 101}, "holdout/MELD/visible/Softmax": {"text": 19.71384099616858, "audio": 6.774824393358876, "difference": 12.939016602809705, "n": 101}, "holdout/MELD/absent/all": {"text": 26.375917943805874, "audio": 8.781329821200512, "difference": 17.594588122605362, "n": 101}, "holdout/MELD/absent/TMC": {"text": 27.701947637292466, "audio": 5.787037037037037, "difference": 21.91491060025543, "n": 101}, "holdout/MELD/absent/Softmax": {"text": 25.049888250319285, "audio": 11.775622605363985, "difference": 13.2742656449553, "n": 101}}};
+'use strict';
+const $ = id => document.getElementById(id);
+const names = {C:'Sạch',V:'Che mặt',A:'Lọc tiếng',T:'Thay lời',VA:'Mặt + tiếng',VT:'Mặt + lời',AT:'Tiếng + lời',VAT:'Cả ba'};
+const metrics = {uar:'UAR',acc2:'Accuracy',macro_f1:'Macro-F1',ece:'ECE'};
+const sets = {'CMU-MOSEI':'MOSEI',MELD:'MELD'};
+const faces = {mask:'Che mặt · S1',visible:'Mặt gốc',absent:'Bỏ nhánh hình ảnh'};
+const splits = {beam:'Kiểm thử',holdout:'Xác thực'};
+const fmt = n => n.toFixed(2).replace('.',',');
+const pct = n => fmt(n)+'%';
+const sign = n => (n>=0.005?'+':n<=-0.005?'−':'')+fmt(Math.abs(n));
+const deltaClass = (d,m) => Math.abs(d)<0.005?'':(m==='ece' ? d<0 : d>0)?'good':'bad';
+const options = (id,label,list,val) => '<label for="'+id+'">'+label+'</label><select id="'+id+'">'+
+  Object.entries(list).map(([v,t])=>'<option value="'+v+'" '+(v===val?'selected':'')+'>'+t+'</option>').join('')+'</select>';
+const segments = (key,title,items,val) => '<div class="label">'+title+'</div><div class="seg" role="group" aria-label="'+title+'">'+
+  Object.entries(items).map(([v,t])=>'<button id="'+key+v+'" data-do="'+key+':'+v+'" aria-pressed="'+(v===val)+'">'+t+'</button>').join('')+'</div>';
+const dot = (color,label) => '<span><i class="dot" style="background:'+color+'"></i>'+label+'</span>';
+const bar = (n,max,color) => '<div class="track"><div class="bar" style="background:'+color+';width:'+(100*n/max)+'%"></div></div>';
+const card = (title,value,detail,type='') => '<div class="box stat '+type+'"><h3>'+title+'</h3><div class="value">'+value+'</div><small>'+detail+'</small></div>';
+const defaults = () => ({ds:'MELD',model:'all',condition:'VAT',metric:'uar',split:'beam',view:'mask',arch:'all'});
+let state = defaults(), tab = 'f';
+function toggle(code,letter){
+  return ['V','A','T'].filter(x=>code.includes(x)!==(letter===x)).join('')||'C';
+}
+function controls(){
+  const s=state;
+  let html='<h2>Thiết lập thí nghiệm</h2>'+segments('ds','Bộ dữ liệu',sets,s.ds);
+  if(tab==='f'){
+    html+=options('model','Mô hình',{all:'Trung bình 3 mô hình',Softmax:'Softmax',TMC:'TMC','EF-TMC':'EF-TMC'},s.model)+
+      '<small>'+(s.model==='all'?'3 mô hình × 3 lần khởi tạo':'Trung bình 3 lần khởi tạo')+'</small>'+
+      '<div class="divider"></div><h3>Đầu vào suy giảm</h3>';
+    for(const [code,title,sub] of [['V','Hình ảnh','Che mặt bằng khẩu trang S1'],['A','Âm thanh','Lọc thông thấp 3,2 kHz'],['T','Văn bản','Whisper từ tiếng đã lọc']]){
+      html+='<button class="switch" role="switch" id="sw'+code+'" data-do="toggle:'+code+'" aria-checked="'+s.condition.includes(code)+'"><span><b>'+title+'</b><small>'+sub+'</small></span><i></i></button>';
+    }
+    html+='<div class="quick">'+['C','VAT'].map(c=>'<button id="preset'+c+'" data-do="condition:'+c+'" aria-pressed="'+(c===s.condition)+'">'+(c==='C'?'Dữ liệu sạch':'Bật cả ba')+'</button>').join('')+'</div>';
+  }else{
+    html+=segments('split','Tập đánh giá',splits,s.split)+options('view','Hình ảnh',faces,s.view)+
+      options('arch','Mô hình',{all:'Trung bình 2 mô hình',TMC:'TMC',Softmax:'Softmax'},s.arch)+
+      '<small>'+(s.arch==='all'?'2 mô hình × 6 lần khởi tạo':'Trung bình 6 lần khởi tạo')+'</small>'+
+      '<div class="divider"></div><h3>Đổi nền âm ở 5 dB</h3><small>Giữ nguyên câu nói, thay nhiễu trắng bằng tiếng nói cạnh tranh ở từng đường xử lý.</small>'+
+      '<details><summary>Cách đọc kết quả</summary><small>Văn bản: chỉ đổi đầu vào Whisper. Âm thanh: chỉ đổi đầu vào HuBERT. Mỗi nguồn dùng một phát ngôn. Hai lớp có trọng số bằng nhau.</small></details>';
+  }
+  $('controls').innerHTML=html;
+}
+function factorialPanel(){
+  const {ds,model,condition:c,metric:m}=state;
+  const rows=RESULTS.factorial[ds][model],active=rows[c],clean=rows.C;
+  const max=m==='ece'?Math.max(5,Math.ceil(Math.max(...Object.values(rows).map(r=>r.ece))/4)*4):100;
+  const count=ds==='MELD'?'989':'2.137';
+  $('title').textContent='Ảnh hưởng của suy giảm đầu vào';
+  $('subtitle').textContent=ds+' · '+count+' đoạn kiểm thử · '+(model==='all'?'Trung bình 3 mô hình':model)+' · '+c+' — '+names[c];
+  let html='<div class="metrics" aria-live="polite">';
+  for(const [key,title] of Object.entries(metrics)){
+    const d=active[key]-clean[key];
+    const detail=c==='C'?'Mốc dữ liệu sạch':'<b class="'+deltaClass(d,key)+'">'+sign(d)+'</b> điểm % so với C';
+    html+=card(title,pct(active[key]),detail,key===m?'primary':'');
+  }
+  html+='</div><div class="box chart"><div class="line"><h2>So sánh 8 điều kiện</h2>'+
+    options('metric','Chỉ số biểu đồ',metrics,m).replace(/<label[^>]*>.*?<\/label>/,'').replace('<select','<select aria-label="Chỉ số biểu đồ"')+
+    '</div><div class="legend">'+dot('var(--blue)','Mốc sạch')+dot('var(--teal)','Đang chọn')+'<span>'+ (m==='ece'?'ECE thấp hơn là tốt hơn':'Giá trị cao hơn là tốt hơn')+'</span></div>'+
+    '<div class="row axis"><span>Điều kiện</span><div class="scale">'+[0,1,2,3,4].map(i=>'<span>'+String(max*i/4).replace('.',',')+'</span>').join('')+'</div><span>'+metrics[m]+'</span><span>Δ điểm %</span></div>';
+  for(const [code,label] of Object.entries(names)){
+    const v=rows[code][m],d=v-clean[m],current=code===c;
+    const color=code==='C'?'var(--blue)':current?'var(--teal)':'#acbfd9';
+    html+='<button id="row'+code+'" class="row '+(current?'selected':'')+'" data-do="condition:'+code+'" aria-pressed="'+current+'"><span><b>'+code+'</b><span class="detail">'+label+'</span></span>'+
+      bar(v,max,color)+'<span>'+pct(v)+'</span><span class="'+deltaClass(d,m)+'">'+(code==='C'?'—':sign(d))+'</span></button>';
+  }
+  const change=active[m]-clean[m];
+  let summary=c==='C'?'Đây là mốc so sánh. Bật từng đầu vào hoặc chọn một hàng trên biểu đồ.':
+    '<b>'+metrics[m]+' '+(Math.abs(change)<.005?'gần như không đổi':(change<0?'giảm ':'tăng ')+fmt(Math.abs(change))+' điểm phần trăm')+'</b> so với mốc sạch. '+pct(active.flips)+' dự đoán đổi nhãn.';
+  return html+'<div class="insight" aria-live="polite">'+summary+'</div></div>';
+}
+function noiseRow(ds){
+  return RESULTS.crossed[[state.split,ds,state.view,state.arch].join('/')];
+}
+function noisePanel(){
+  const {ds,arch,split,view}=state,r=noiseRow(ds);
+  $('title').textContent='Đường nào làm dự đoán đổi nhãn nhiều hơn?';
+  $('subtitle').textContent=ds+' · '+splits[split]+' · '+r.n+' nguồn · '+faces[view]+' · '+(arch==='all'?'TMC và Softmax':arch);
+  let html='<div class="metrics" aria-live="polite">'+card('Qua văn bản',pct(r.text),'Đổi nền ở Whisper')+
+    card('Qua âm thanh',pct(r.audio),'Đổi nền ở HuBERT')+card('Chênh lệch',sign(r.difference),'Điểm phần trăm','primary')+'</div>';
+  html+='<div class="box chart"><div class="line"><h2>Tỷ lệ đổi nhãn theo bộ dữ liệu</h2><span class="sub">Thang đo 0–30%</span></div><div class="legend">'+dot('var(--blue)','Văn bản')+dot('var(--purple)','Âm thanh trực tiếp')+'</div>';
+  for(const dataset of Object.keys(sets)){
+    const q=noiseRow(dataset);
+    html+='<button class="group" id="group'+dataset+'" aria-pressed="'+(ds===dataset)+'" data-do="ds:'+dataset+'"><div class="line"><strong>'+dataset+' · '+q.n+' nguồn</strong><span class="chip">'+(ds===dataset?'✓ ':'')+sign(q.difference)+' điểm %</span></div>';
+    for(const [k,title,color] of [['text','Văn bản','var(--blue)'],['audio','Âm thanh','var(--purple)']]){
+      html+='<div class="mini"><span>'+title+'</span>'+bar(q[k],30,color)+'<strong>'+pct(q[k])+'</strong></div>';
+    }
+    html+='</button>';
+  }
+  const ci=r.ci?'Khoảng tin cậy 98,75% của chênh lệch trên '+sets[ds]+' là <b>'+fmt(r.ci[0])+' đến '+fmt(r.ci[1])+' điểm phần trăm</b>. ':'';
+  return html+'<div class="insight">'+ci+'Đổi nhãn có thể sửa lỗi cũ hoặc tạo lỗi mới.</div></div>';
+}
+function render(){
+  const focusId=document.activeElement?.id;
+  for(const k of ['f','n']) $('tab-'+k).setAttribute('aria-pressed',tab===k);
+  controls();
+  $('result').className=tab==='n'?'noise':'';
+  $('result').innerHTML=tab==='f'?factorialPanel():noisePanel();
+  if(focusId) $(focusId)?.focus({preventScroll:true});
+}
+function csvRows(){
+  const {ds,model,split,view,arch}=state;
+  if(tab==='f')return [['dataset','model','condition','uar_pct','accuracy_pct','macro_f1_pct','ece_pct','flips_pct','uar_delta_pp'],
+    ...Object.entries(RESULTS.factorial[ds][model]).map(([code,r])=>[ds,model,code,r.uar,r.acc2,r.macro_f1,r.ece,r.flips,r.uar-RESULTS.factorial[ds][model].C.uar])];
+  return [['dataset','split','view','model','n','text_pct','audio_pct','gap_pp'],...Object.keys(sets).map(k=>{
+    const r=noiseRow(k);return [k,split==='beam'?'test':'validation',view,arch,r.n,r.text,r.audio,r.difference];
+  })];
+}
+function download(){
+  const csv=csvRows().map(row=>row.join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  a.download=tab==='f'?state.ds+'-'+state.model+'.csv':'noise-'+state.split+'-'+state.view+'-'+state.arch+'.csv';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function act(action){
+  const [key,v]=action.split(':');
+  if(key==='tab')tab=v;
+  else if(key==='reset')state=defaults();
+  else if(key==='toggle')state.condition=toggle(state.condition,v);
+  else if(key==='source')return $('info').showModal();
+  else if(key==='close')return $('info').close();
+  else if(key==='export')return download();
+  else if(Object.hasOwn(state,key))state[key]=v;
+  render();
+}
+document.addEventListener('click',e=>{const el=e.target.closest('button[data-do]');if(el)act(el.dataset.do)});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')act(e.target.id+':'+e.target.value)});
+render();
+</script>
+</body></html>
