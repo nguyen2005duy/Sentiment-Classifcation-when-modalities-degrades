@@ -1,0 +1,224 @@
+\chapter{Thực nghiệm và đánh giá}
+\label{chap:experiment}
+
+\section{Câu hỏi nghiên cứu}
+
+Hệ thống thực nghiệm của khóa luận được tổ chức xuyên suốt năm giai đoạn nhằm trả lời định lượng năm câu hỏi nghiên cứu cốt lõi. Câu hỏi thứ nhất (\textbf{RQ1}) kiểm định liệu huấn luyện tăng cường khẩu trang kết hợp ràng buộc nhất quán cặp đôi, loại bỏ phương thức và luồng nửa mặt trên có loại bỏ được suy giảm do che mặt trên bài toán cảm xúc 7 lớp và sắc thái nhị phân mà không làm hại dữ liệu sạch hay không. Câu hỏi thứ hai (\textbf{RQ2}) so sánh tầm quan trọng giữa độ phức tạp kiến trúc (sáu mô hình xu hướng 2024--2026 và VLM nền tảng) với mục tiêu huấn luyện (chưng cất tri thức sạch và đa nhiệm) cùng đóng góp riêng của vi biểu cảm nửa mặt trên.
+
+Câu hỏi thứ ba (\textbf{RQ3}) đánh giá liệu hợp nhất bằng chứng cân bằng lớp (\texttt{TMC}, \texttt{EF-TMC}) có cải thiện khả năng kháng nhiễu ngoài phân phối (OOD) và hiệu chuẩn xác suất khi đặt cạnh cả Softmax tiêu chuẩn lẫn đối chứng công bằng Temperature-Scaled Softmax hay không. Câu hỏi thứ tư (\textbf{RQ4}) đo lường chính xác phần giá trị gia tăng của video bị che khi âm thanh và bản dịch Whisper đã suy giảm trong bối cảnh chuyển miền ngoại lai từ CMU-MOSEI sang MELD. Cuối cùng, câu hỏi thứ năm (\textbf{RQ5}) xác định đường lan truyền nào (âm học trực tiếp hay văn bản ASR) gây đảo quyết định sắc thái nhiều hơn dưới cùng một nhiễu sóng âm, đồng thời kiểm chứng xem các chiến lược huấn luyện thay thế hay giải mã bản dịch thứ hai có khắc phục được vấn đề đó trên tập kiểm định tách biệt nguồn hay không.
+
+\section{Dữ liệu, phân tách cài đặt và thiết lập thực nghiệm}
+
+Các thực nghiệm được tiến hành trên môi trường Python 3.13 và PyTorch CUDA (GPU NVIDIA RTX 4090 24~GB VRAM cho trích xuất đặc trưng sâu, huấn luyện 6 pha, đối chuẩn xu hướng 2024--2026 và hợp nhất bằng chứng; kết hợp CPU đa luồng cho giải mã Whisper INT8, xử lý video và bootstrap cụm thống kê). Nhằm bảo đảm tính minh bạch về đóng góp kỹ thuật, khóa luận phân tách rõ phần mã nguồn tái sử dụng và phần tự cài đặt: các phần \emph{tái sử dụng} bao gồm kiến trúc lõi \texttt{LMF}/\texttt{TFN}/\texttt{MulT} từ thư viện MMSA, mô-đun \texttt{Attention} từ MERTools (chỉ vá một dòng cấp phát tensor không trên CPU), các trọng số tiền huấn luyện đông lạnh từ HuggingFace (\texttt{RoBERTa-Large}, \texttt{Twitter-RoBERTa}, \texttt{MiniLM}, \texttt{HuBERT-Large-ER}, \texttt{wav2vec2}, \texttt{FER-ViT}, \texttt{CLIP}, \texttt{SigLIP}, \texttt{Whisper}) và bộ dò mặt YuNet/MediaPipe.
+
+Toàn bộ các thành phần cốt lõi còn lại đều được \emph{tự thiết kế và cài đặt} hoàn chỉnh trong kho mã nguồn (\texttt{src/}, \texttt{scripts/}, \texttt{experiments/} và \texttt{research/experiments/}), bao gồm: bộ tổng hợp dữ liệu \texttt{Unified v1/v2} kèm kiểm toán trùng lặp MER2023--MER2024 và quét hướng đầu 478 điểm mốc; trình tạo che khuất cặp đôi theo điểm mốc (\texttt{S1}--\texttt{S3}, \texttt{Dark}, \texttt{Erase}, che mắt--miệng đồng diện tích) và mô phỏng lọc 3,2~kHz/nhiễu nền; pipeline trích xuất luồng vi biểu cảm nửa mặt trên và luồng quang học 4-ROI; toàn bộ khung huấn luyện đa nhiệm \texttt{M1}--\texttt{M6}, 6 kiến trúc xu hướng 2024--2026, bán giám sát Noisy-Student, tinh chỉnh Dual-Stream Masked FER-ViT, và kiến trúc hợp nhất bằng chứng \texttt{TMC}/\texttt{EF-TMC} với suy giảm OOD phân vị 95 và cân bằng lớp; cùng hệ thống hơn 400 kịch bản kiểm định chẩn đoán chéo, giải mã lặp lại và bootstrap cụm nguồn (2.000 đến 16.000 lần lấy mẫu lại, hiệu chỉnh Bonferroni khi kiểm định đa giả thuyết).
+
+\section{Các phương pháp đối sánh và độ đo đánh giá}
+
+Khóa luận xây dựng chuỗi đối sánh tăng dần theo đúng từng bài toán. Ở Giai đoạn~1 (hồi quy CMU-MOSI 1.284/229/686 và CMU-MOSEI), các đối sánh gồm \texttt{LMF}, \texttt{TFN}, \texttt{MulT} và \texttt{MER\_ATTENTION} dưới hai chế độ huấn luyện sạch và tăng cường che mặt. Ở Giai đoạn~2 (cảm xúc 7 lớp trên 30.581 clip gần chính diện Unified v2: 21.600 train / 2.545 val / 6.436 test), hệ thống đối sánh từ đặc trưng nhẹ đến đặc trưng sâu kết hợp \texttt{upper-224}, nhất quán cặp đôi, Clean-Teacher KD và Modality Dropout (\texttt{A0} đến \texttt{C3}). Ở Giai đoạn~3 (sắc thái nhị phân trên 12.063 clip: 7.660 train / 1.277 val / 3.126 test, đánh giá trên 3 đến 5 hạt giống ngẫu nhiên), khóa luận đối sánh sáu cấu hình huấn luyện (\texttt{M1}--\texttt{M6}), sáu kiến trúc xu hướng 2024--2026 (\texttt{T1\_PromptMER}, \texttt{T2\_SparseMoE}, \texttt{T3\_DQF\_QFormer}, \texttt{T4\_LatentFlowRecon}, \texttt{T5\_InfoNCE\_SupCon}, \texttt{T6\_Hybrid}), hai mô hình VLM nền tảng (\texttt{CLIP-ViT-L/14}, \texttt{SigLIP-Base}), bán giám sát \texttt{Noisy-Student}, cùng nhóm hợp nhất bằng chứng (\texttt{TMC}, \texttt{EF-TMC}, \texttt{ENS\_EVIDENTIAL\_HYBRID}). Ở Giai đoạn~4 và~5, hệ thống bổ sung đối chứng hiệu chuẩn \texttt{Temperature-Scaled Softmax} (khớp nhiệt độ trên 1.182 clip tách biệt nguồn của MOSEI, MELD hoàn toàn ngoại lai) và kiểm nghiệm hơn 200 lần chạy các biến thể huấn luyện (Vulnerability Mining, Balanced 7-Pattern Schedule, ASR Augmentation, Directional Consistency, Linear Filter) cùng các cơ chế giải mã lần hai (320~ms Shift, Beam Search, Selective Decoding, Lexical Rules).
+
+Về độ đo, bài toán hồi quy báo cáo MAE và hệ số tương quan Pearson $r$; bài toán phân loại cảm xúc 7 lớp và sắc thái nhị phân ưu tiên UAR và Macro-F1 song hành cùng Accuracy/Acc-2 và khoảng cách suy giảm $\Delta_{\mathrm{gap}}$; chất lượng xác suất báo cáo ECE (10 khoảng), NLL và điểm Brier; còn thí nghiệm chẩn đoán chéo báo cáo tỷ lệ đảo quyết định (\emph{Switches}), \emph{Harm}, \emph{Fixes}, độ chênh lệch ảnh hưởng tọa độ $D = I_T - I_A$ kèm khoảng tin cậy bootstrap cụm nguồn 95\% hoặc 98,75\% (hiệu chỉnh Bonferroni cho 4 so sánh chính).
+
+\section{Kết quả thực nghiệm}
+
+\subsection{Giai đoạn 1 và 2: Nền tảng chính thức và phân loại cảm xúc 7 lớp kháng khẩu trang}
+
+Trên tập chia chính thức CMU-MOSI với che mặt cặp đôi mức pixel (3 hạt giống, bootstrap cụm 2.000 lần theo 31 video test), Bảng~\ref{tab:phase1_mosi} cho thấy một phát hiện cảnh báo rất rõ ràng. Mô hình \texttt{MER\_ATTENTION} huấn luyện sạch khai thác mạnh kênh thị giác nên sai số MAE tăng vọt từ 1,001 lên 1,393 khi che nửa mặt dưới (mức suy giảm $+0{,}391$, 95\% CI $[+0{,}216,\, +0{,}567]$); việc bổ sung huấn luyện tăng cường khẩu trang kéo MAE về 0,981 (giảm $0{,}412$ MAE, 95\% CI $[-0{,}607,\, -0{,}209]$) và triệt tiêu hoàn toàn khoảng cách suy giảm. Trái lại, \texttt{LMF} và \texttt{TFN} gần như bất biến ngay cả khi xóa trắng toàn bộ kênh thị giác (\texttt{Missing Visual}), chứng tỏ độ tụt gần bằng 0 ở các mô hình thiên văn bản chỉ phản ánh sự phụ thuộc thị giác yếu chứ không phải khả năng nhận diện khuôn mặt đeo khẩu trang.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả hồi quy sắc thái CMU-MOSI (MAE $\downarrow$, trung bình $\pm$ độ lệch chuẩn 3 seeds) dưới che mặt cặp đôi mức pixel.}
+\label{tab:phase1_mosi}
+\small
+\begin{tabular}{lccccr}
+\toprule
+\textbf{Mô hình / Huấn luyện} & \textbf{Clean} & \textbf{Lower-Face} & \textbf{Upper Ctrl} & \textbf{Missing V} & \textbf{Lower $-$ Clean [95\% CI]} \\
+\midrule
+\texttt{LMF} / clean & $1{,}037 \pm 0{,}023$ & $1{,}022 \pm 0{,}023$ & $1{,}002 \pm 0{,}013$ & $1{,}035 \pm 0{,}032$ & $-0{,}015$ $[-0{,}072,\,+0{,}042]$ \\
+\texttt{LMF} / augmented & $1{,}031 \pm 0{,}017$ & $1{,}032 \pm 0{,}015$ & $1{,}031 \pm 0{,}015$ & $1{,}028 \pm 0{,}017$ & $+0{,}001$ $[-0{,}004,\,+0{,}006]$ \\
+\texttt{TFN} / clean & $1{,}034 \pm 0{,}028$ & $1{,}032 \pm 0{,}057$ & $0{,}985 \pm 0{,}012$ & $1{,}040 \pm 0{,}021$ & $-0{,}002$ $[-0{,}077,\,+0{,}070]$ \\
+\texttt{MER\_ATTENTION} / clean & $1{,}001 \pm 0{,}034$ & $1{,}393 \pm 0{,}231$ & $0{,}971 \pm 0{,}058$ & $0{,}966 \pm 0{,}011$ & $+0{,}391$ $[+0{,}216,\,+0{,}567]$ \\
+\texttt{MER\_ATTENTION} / aug & \textbf{0,987 $\pm$ 0,015} & \textbf{0,981 $\pm$ 0,018} & \textbf{0,981 $\pm$ 0,014} & \textbf{0,981 $\pm$ 0,013} & \textbf{$-$0,006} $[-0{,}012,\,-0{,}000]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chuyển sang bài toán phân loại cảm xúc 7 lớp trên toàn bộ 30.581 clip gần chính diện của Unified v2 (Bảng~\ref{tab:7class}), huấn luyện sạch với đặc trưng nhẹ chịu suy giảm mạnh từ 0,450 xuống 0,396 ở \texttt{S1} và 0,368 ở \texttt{S2}. Khi nâng cấp lên đặc trưng sâu (\texttt{MiniLM} + GPU \texttt{wav2vec2-base} + luồng nửa mặt trên 224~px + metadata độ tin cậy) kết hợp chưng cất tri thức sạch và loại bỏ phương thức ngẫu nhiên, mô hình \texttt{C3\_kd\_moddrop\_meta} nâng độ chính xác \texttt{S1} lên 0,5196 và \texttt{S3} lên 0,5185 (UAR đạt 0,4126 trên \texttt{S1}), thu hẹp khoảng cách Clean$\to$S1 xuống chỉ còn $+0{,}0018$ đồng thời duy trì độ chính xác 0,5227 trên đối chứng xóa ngẫu nhiên đồng diện tích \texttt{Erase}. Phép thăm dò đơn kênh trên 11.861 clip bổ sung bằng chứng giải thích: vùng nửa mặt dưới giàu thông tin cảm xúc nhất (\texttt{lower96}: 0,3551 so với \texttt{upper96}: 0,3484 và \texttt{full96}: 0,3349), nên việc cấp riêng luồng nửa mặt trên 224~px và cổng độ tin cậy hiệu chuẩn trên cả hai góc nhìn sạch--che mang lại cải thiện ổn định $+1{,}0$ đến $+2{,}2$ điểm.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả phân loại cảm xúc 7 lớp trên 30.581 clip gần chính diện Unified v2 (trung bình 3 seeds).}
+\label{tab:7class}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Cấu hình mô hình} & \textbf{Clean} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{Erase} & \textbf{Gap} & \textbf{Clean / S1 UAR} \\
+\midrule
+Light --- \texttt{A} (clean-only) & 0,4500 & 0,3960 & 0,3680 & 0,3900 & 0,4040 & $+0{,}0540$ & 0,298 / 0,243 \\
+Deep --- \texttt{A0\_clean\_full} & 0,5053 & 0,4760 & 0,4802 & 0,4777 & 0,4902 & $+0{,}0293$ & 0,4041 / 0,3878 \\
+Deep --- \texttt{B1\_aug\_full\_up} & 0,5128 & 0,5069 & 0,5056 & 0,5064 & 0,5154 & $+0{,}0059$ & 0,4086 / 0,4075 \\
+Deep --- \texttt{C2\_kd\_full\_up} & \textbf{0,5245} & 0,5162 & \textbf{0,5194} & 0,5175 & \textbf{0,5238} & $+0{,}0083$ & \textbf{0,4177} / 0,4075 \\
+Deep --- \texttt{C3\_kd\_moddrop\_meta} & 0,5213 & \textbf{0,5196} & 0,5169 & \textbf{0,5185} & 0,5227 & \textbf{$+$0,0018} & 0,4153 / \textbf{0,4126} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Giai đoạn 3: Sắc thái nhị phân GPU, xu hướng 2024--2026 và hợp nhất bằng chứng}
+
+Trên tập sắc thái nhị phân 12.063 clip (3.126 clip kiểm thử), thực nghiệm đối sánh sáu cấu hình huấn luyện khẳng định vai trò sống còn của loại bỏ phương thức ngẫu nhiên. Nếu thiếu Modality Dropout, hai mô hình \texttt{M1\_clean\_only} và \texttt{M2\_mask\_aug\_cons} phân bổ 87--98\% trọng số cổng cho văn bản và sụp đổ hoàn toàn về 0,500 UAR (ngẫu nhiên thuần túy) khi kiểm thử ở chế độ \texttt{AV\_no\_text} hoặc \texttt{V\_only}. Khi áp dụng Modality Dropout kết hợp Clean-Teacher KD và đa nhiệm (\texttt{M6\_multitask\_xmodal} và tổ hợp \texttt{ENS\_FINAL\_P6}), hiệu năng \texttt{AV\_no\_text} tăng vọt $+16{,}8$ điểm UAR (lên 0,6686) và \texttt{V\_only} đạt 0,6294 UAR tổng hợp (0,6633 trên CMU-MOSEI đơn người nói).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2_upper_micro_ablation.png}
+\caption{Kiểm định loại bỏ thành phần (ablation) đối với luồng vi biểu cảm nửa mặt trên trên các điều kiện chỉ thị giác (\texttt{V\_only}) và âm thanh--thị giác (\texttt{AV\_no\_text}).}
+\label{fig:upper_ablation}
+\end{figure}
+
+Hình~\ref{fig:upper_ablation} minh họa đóng góp trực tiếp của luồng vi biểu cảm nửa mặt trên (FER-ViT vùng mắt--lông mày + luồng quang học 4-ROI): lợi ích tăng đơn điệu theo mức độ che khuất, đạt $+1{,}64$ điểm ở \texttt{Clean}, $+2{,}39$ điểm ở khẩu trang y tế \texttt{S1}, $+3{,}42$ điểm ở \texttt{Dark Cloth} và lớn nhất $+3{,}98$ điểm ở khẩu trang che phủ nặng nhất N95 \texttt{S3} trên \texttt{V\_only}, đồng thời tăng thêm $+1{,}43$ điểm trên \texttt{AV\_no\_text} dưới N95. Ngoài ra, việc tinh chỉnh trực tiếp 4 tầng trên của \texttt{FER-ViT} hai luồng đạt 0,6411 Acc-2 trên \texttt{S3} chỉ từ một khung hình giữa, song thí nghiệm chỉ ra bài học quan trọng chống quá khớp: chỉ nên trộn xác suất của ViT tinh chỉnh ở bước suy luận bằng trọng số chọn trên validation thay vì đưa trực tiếp logit huấn luyện vào tầng hợp nhất cấp hai.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/fig4_method_landscape.png}
+\caption{Bức tranh đối chuẩn tổng thể độ chính xác Acc-2 dưới khẩu trang \texttt{S1} giữa các mô hình VLM nền tảng, 6 kiến trúc xu hướng 2024--2026 và nhóm hợp nhất bằng chứng.}
+\label{fig:landscape}
+\end{figure}
+
+So sánh trực diện sáu kiến trúc xu hướng giai đoạn 2024--2026 trong Hình~\ref{fig:landscape} cho thấy mỗi mô hình có thế mạnh riêng: \texttt{T2\_SparseMoE} đạt khoảng cách Clean$\to$Masked nhỏ nhất ($+0{,}0034$ trên \texttt{physical\_mask\_full}), \texttt{T3\_DQF\_QFormer}~\cite{miyoshi2026dqf} mạnh nhất trong nhóm xu hướng khi mất văn bản (0,6573), \texttt{T4\_LatentFlowRecon} tái tạo tốt nhất đặc trưng mặt bị che (\texttt{V\_only} 0,6153), còn tổ hợp \texttt{ENS\_TRENDING\_ALL} đạt đỉnh sạch 0,8445. Tuy nhiên, kiến trúc \texttt{M6} và \texttt{ENS\_FINAL\_P6} sử dụng mục tiêu Clean-Teacher KD + đa nhiệm vẫn vượt mọi mô hình xu hướng đứng riêng từ $+1{,}5$ đến $+2{,}7$ điểm dưới các kịch bản suy giảm nặng, đồng thời vượt xa các VLM nền tảng như \texttt{CLIP-ViT-L/14}~\cite{radford2021clip} (zero-shot V+T 0,6836; tinh chỉnh nhẹ 0,7457) và \texttt{SigLIP-Base} (0,6686). Thử nghiệm tự huấn luyện bán giám sát \texttt{Noisy-Student} mở rộng gấp 2,4 lần dữ liệu (lên 17.910 clip từ kho không nhãn MER2024/RAVDESS/MSP-Face) nâng nhẹ Acc-2 \texttt{S1} thêm $+0{,}77$ điểm ($0{,}8175 \to 0{,}8252$) nhưng chưa cải thiện được nhánh \texttt{V\_only}.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả 5-seed trên 3.126 clip kiểm thử (CMU-MOSEI + MELD) với khẩu trang, bản dịch Whisper thực và nhiễu OOD chưa từng thấy.}
+\label{tab:evidential_5seed}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Điều kiện kiểm thử} & \textbf{\texttt{M6\_Softmax}} & \textbf{\texttt{TMC\_Evidential}} & \textbf{\texttt{ENS\_EVIDENTIAL\_HYBRID}} \\
+ & Acc-2 / UAR (ECE) & Acc-2 / UAR (ECE) & Acc-2 / UAR (ECE) \\
+\midrule
+Clean \texttt{AVT} (Oracle Text) & 0,8386 / 0,8342 (0,072) & 0,8349 / 0,8346 (0,038) & \textbf{0,8429 / 0,8437 (0,015)} \\
+Masked \texttt{S1} (Oracle Text) & 0,8308 / 0,8277 (0,077) & 0,8331 / 0,8329 (0,038) & \textbf{0,8363 / 0,8353 (0,019)} \\
+Masked \texttt{S3} N95 (Oracle Text) & 0,8289 / 0,8267 (0,079) & 0,8319 / 0,8311 (0,037) & \textbf{0,8350 / 0,8335 (0,021)} \\
+\textbf{Real PhysicalMask \texttt{S1} (31\% WER)} & 0,8081 / 0,8028 (0,081) & 0,8063 / 0,8051 (\textbf{0,020}) & \textbf{0,8109 / 0,8096} (0,028) \\
+\textbf{Real NoisyMask 5~dB (47\% WER)} & 0,7669 / 0,7574 (0,107) & 0,7631 / 0,7588 (\textbf{0,021}) & \textbf{0,7715 / 0,7658} (0,056) \\
+\texttt{AV\_NoText\_S1} (Muffled + Masked) & 0,6472 / 0,6380 (0,079) & 0,6591 / 0,6608 (0,020) & \textbf{0,6646 / 0,6608 (0,019)} \\
+\texttt{V\_Only\_S1} (Chỉ khuôn mặt che) & 0,6163 / 0,6026 (0,088) & 0,6272 / 0,6054 (0,032) & \textbf{0,6351 / 0,6201 (0,024)} \\
+Unseen OOD Text ($\sigma = 3{,}0$, 3-seed) & 0,8058 / 0,7985 (0,071) & \textbf{0,8218 / 0,8155} (0,042) & 0,8106 / 0,8136 (\textbf{0,041})$^\ast$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item $^\ast$Hàng cuối cột phải hiển thị kết quả của \texttt{EF-TMC}; \texttt{ENS\_HYBRID} vượt \texttt{M6\_Softmax} có ý nghĩa thống kê với $\Delta\mathrm{UAR} = +0{,}0087$, 95\% CI $[+0{,}0009,\,+0{,}0163]$, $p = 0{,}032$.
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig1_masked_asr_comparison.png}
+\caption{Hiệu năng UAR (trái) và sai số hiệu chuẩn ECE (phải) trung bình trên 5 hạt giống dưới điều kiện khẩu trang, bản dịch Whisper thực (31\%/47\% WER) và mất văn bản.}
+\label{fig:masked_asr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig3_ood_uncertainty_ece.png}
+\caption{Khả năng kháng nhiễu ngoài phân phối OOD ($\sigma = 0 \to 3$, trái) và tính đơn điệu chọn lọc 100\% của độ bất định nhận thức Dirichlet $u_m$ trên đúng phương thức bị nhiễu (phải).}
+\label{fig:ood_ece}
+\end{figure}
+
+Bảng~\ref{tab:evidential_5seed}, Hình~\ref{fig:masked_asr} và Hình~\ref{fig:ood_ece} chứng minh rõ ưu thế của khung hợp nhất bằng chứng. Tổ hợp \texttt{ENS\_EVIDENTIAL\_HYBRID} đạt cao nhất ở mọi điều kiện độ chính xác (84,29\% sạch, 81,09\% dưới Whisper 31\% WER, 77,15\% ở 5~dB 47\% WER), trong khi \texttt{TMC\_Evidential} cắt giảm sai số hiệu chuẩn ECE từ 2,5 đến 4 lần (chỉ còn 0,020--0,021 dưới bản dịch Whisper thực so với 0,081--0,107 của Softmax). Khi gặp nhiễu OOD chưa từng thấy ($\sigma = 3{,}0$ trên văn bản), \texttt{TMC} đạt 0,8155 UAR ($+1{,}70$ điểm so với Softmax) và độ bất định nhận thức $u_m$ của \texttt{EF-TMC} tăng đơn điệu tuyệt đối và tách biệt hoàn toàn đúng trên kênh bị nhiễu ($u_T: 0{,}410 \to 0{,}447$ khi nhiễu Text trong khi $u_A = 0{,}488, u_V = 0{,}361$ bất biến). Hơn nữa, khi đánh giá chuyển miền zero-shot trên 656 clip kiểm thử CMU-MOSI (không dùng bất kỳ mẫu MOSI nào để huấn luyện), tổ hợp đạt 81,40\% (\texttt{S1}/\texttt{S3}) và 82,01\% (\texttt{Dark Cloth}), vượt mô hình \texttt{MulT} huấn luyện nội miền trên MOSI (79,01\%).
+
+\subsection{Giai đoạn 4: Kiểm định chuẩn hóa không rò rỉ và hiệu chuẩn công bằng}
+
+Để trả lời chặt chẽ câu hỏi RQ3 và RQ4 mà không bị ảnh hưởng bởi việc dùng chung MELD trong huấn luyện hay so sánh với Softmax chưa hiệu chuẩn, khóa luận thực hiện benchmark chuẩn hóa (6.478 clip huấn luyện, 1.182 clip hiệu chuẩn tách biệt video, 813 clip kiểm định đều chỉ lấy từ CMU-MOSEI; 2.137 clip test MOSEI và 989 clip chuyển miền hoàn toàn ngoại lai MELD).
+
+\begin{table}[H]
+\centering
+\caption{So sánh hiệu năng và hiệu chuẩn trên điều kiện chuẩn hóa (\texttt{S1} + âm thanh lọc 3,2~kHz + Whisper ASR, trung bình 3 seeds) có đối chứng Temperature-Scaled Softmax.}
+\label{tab:submission_bench}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Mô hình} & \textbf{Tổng hợp (3.126)} & \textbf{CMU-MOSEI (2.137)} & \textbf{MELD Transfer (989)} \\
+ & UAR / F1 / ECE & UAR / F1 / ECE & UAR / F1 / ECE \\
+\midrule
+Softmax (chưa hiệu chuẩn) & 0,798 / 0,795 / 0,086 & 0,841 / 0,827 / 0,057 & 0,677 / 0,675 / 0,149 \\
+Temperature-Scaled Softmax & 0,798 / 0,795 / 0,033 & 0,841 / 0,827 / \textbf{0,014} & 0,677 / 0,675 / 0,089 \\
+\texttt{TMC} (Evidential) & 0,800 / 0,797 / \textbf{0,022} & 0,842 / 0,827 / \textbf{0,014} & \textbf{0,683 / 0,681 / 0,079} \\
+\texttt{EF-TMC} & 0,798 / 0,795 / 0,080 & 0,840 / 0,826 / 0,047 & 0,681 / 0,679 / 0,149 \\
+Evidential Hybrid & \textbf{0,801 / 0,798} / 0,052 & \textbf{0,842 / 0,828} / 0,024 & 0,681 / 0,680 / 0,112 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/factorial.png}
+\caption{Bảng nhiệt phân tích nhân tố đầy đủ các tổ hợp suy giảm $V$ (khẩu trang \texttt{S1}), $A$ (âm thanh lọc) và $T$ (bản dịch Whisper) so với điều kiện tham chiếu sạch trên CMU-MOSEI và MELD.}
+\label{fig:factorial}
+\end{figure}
+
+Số liệu trong Bảng~\ref{tab:submission_bench} mang lại hai kết luận hết sức khách quan. Thứ nhất, dù \texttt{TMC} hạ ECE tổng hợp từ 0,086 xuống 0,022, phép đối chứng \texttt{Temperature-Scaled Softmax} cũng hạ ECE xuống 0,033 và đạt NLL tổng hợp gần tương đương với \texttt{TMC} (hiệu NLL $+0{,}003$, 95\% CI $[-0{,}005,\,+0{,}011]$): trên MOSEI nội miền Temperature Scaling nhỉnh hơn về NLL ($+0{,}014$), nhưng trên MELD chuyển miền ngoại lai \texttt{TMC} thắng rõ rệt cả ECE (0,079 vs 0,089) lẫn NLL ($-0{,}021$, 95\% CI $[-0{,}036,\,-0{,}006]$). Thứ hai, khi cố định âm thanh lọc và bản dịch Whisper, bổ sung video khẩu trang \texttt{S1} giúp \texttt{TMC} tăng $+0{,}91$ điểm UAR tổng hợp so với bỏ video ($79{,}12\% \to 80{,}03\%$, CI $[0{,}26,\,1{,}57]$), nhưng lợi ích tập trung trên CMU-MOSEI ($+1{,}06$ điểm, CI $[0{,}14,\,1{,}94]$) trong khi MELD có ước lượng $-1{,}36$ điểm (khoảng cách chuyển miền $2{,}42$ điểm, CI $[0{,}76,\,4{,}09]$). Ngoài ra, phép kiểm thử che đồng diện tích $144\times 56$ px (320 clip) cho thấy che miệng thấp hơn che mắt $1{,}06$ điểm UAR nhưng khoảng tin cậy $[-2{,}39,\,+0{,}17]$ vẫn chứa 0. Hình~\ref{fig:factorial} cho thấy phần áp đảo của tổn thất UAR đến từ yếu tố văn bản ASR ($T$), đặc biệt làm sụp mạnh độ nhạy lớp Positive trên MELD.
+
+\subsection{Giai đoạn 5: Chẩn đoán chéo hai đường lan truyền nhiễu và giới hạn của các can thiệp}
+
+Chuỗi thực nghiệm Giai đoạn~5 trực tiếp giải mã câu hỏi RQ5. Trước hết, kiểm nghiệm có hệ thống năm nhóm chiến lược huấn luyện nâng cao (Vulnerability-Guided Training, Balanced 7-Pattern Schedule, Matched Exposure và ASR Training 102 lần chạy, Directional Consistency 96 lần chạy, và Shared-Noise / Linear Filtering / Unstable-Text Dropout) đều cho thấy không phương pháp nào vượt qua được mô hình huấn luyện cặp đôi cơ sở (paired baseline) trên cả hai tập dữ liệu mà vẫn giữ nguyên ngưỡng bảo vệ hiệu năng sạch; chẳng hạn lịch xoay vòng đủ 7 tổ hợp suy giảm chỉ thay đổi UAR đồng thời $+0{,}03$ điểm (MOSEI) và $+0{,}01$ điểm (MELD).
+
+Nguyên nhân sâu xa được làm sáng tỏ bởi nghiên cứu chẩn đoán chéo $2\times 2$ trên 928 nguồn độc lập (12 mô hình cố định: \texttt{TMC} và Softmax Transformer $\times$ 6 hạt giống 42--47) trình bày trong Bảng~\ref{tab:crossed} và Hình~\ref{fig:crossed}.
+
+\begin{table}[H]
+\centering
+\caption{Tỷ lệ đảo quyết định cân bằng lớp (\%) theo từng kênh khi hoán đổi giữa nhiễu trắng và giọng nói cạnh tranh ở 5~dB trên 928 nguồn độc lập.}
+\label{tab:crossed}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Nhóm nguồn (1 clip/nguồn)} & \textbf{Số nguồn} & \textbf{Kênh Text (\%)} & \textbf{Kênh Audio (\%)} & \textbf{Chênh lệch $D$ [98,75\% CI]} \\
+\midrule
+MOSEI test & 439 & 17,26 & 6,41 & \textbf{$+$10,85} $[6{,}41,\,15{,}81]$ \\
+MELD test & 147 & 19,97 & 7,18 & \textbf{$+$12,79} $[5{,}64,\,20{,}62]$ \\
+MOSEI validation & 241 & 13,42 & 5,88 & \textbf{$+$7,54} $[1{,}97,\,13{,}65]$ \\
+MELD validation & 101 & 22,44 & 7,68 & \textbf{$+$14,77} $[5{,}73,\,24{,}64]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/crossed.png}
+\caption{Tỷ lệ đảo quyết định vượt trội của kênh văn bản ASR so với kênh âm thanh trực tiếp: bốn nhóm nguồn chính với khoảng tin cậy hiệu chỉnh Bonferroni 98,75\% (trái) và tính nhất quán trên toàn bộ 60 tổ hợp kiểm thử (phải).}
+\label{fig:crossed}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/three_corpora.png}
+\caption{Tổn thất UAR bổ sung từ kênh văn bản so với kênh âm thanh (trái) và tác động bất định của bộ lọc tuyến tính âm thanh (phải) trên cả ba bộ dữ liệu CMU-MOSEI, MELD và CMU-MOSI.}
+\label{fig:three_corpora}
+\end{figure}
+
+Trên cả bốn nhóm nguồn, kênh văn bản ASR gây đảo quyết định nhiều hơn kênh âm học trực tiếp từ 7,54 đến 14,77 điểm phần trăm với mọi cận dưới của khoảng tin cậy 98,75\% đều lớn hơn 0. Xu hướng này giữ nguyên dấu dương trong 60/60 tổ hợp (nhóm nguồn $\times$ trạng thái thị giác $\times$ chiến lược giải mã) và 718/720 cặp kiến trúc--hạt giống. Kiểm chứng chéo trên ba bộ dữ liệu (Hình~\ref{fig:three_corpora}) khẳng định tổn thất UAR bổ sung từ nhiễu văn bản vượt trội trên cả MOSEI ($+3{,}47$ pts nhiễu trắng / $+6{,}73$ pts giọng nói cạnh tranh), MELD ($+9{,}29$ / $+10{,}53$ pts) và CMU-MOSI ($+6{,}08$ / $+6{,}70$ pts). Khi tăng cường độ giọng nói cạnh tranh từ 10~dB lên 0~dB trên 605 clip, kênh văn bản gây đảo 27,68\% (MOSEI) và 32,16\% (MELD) so với chỉ 5,18\% và 5,72\% ở kênh âm thanh; trên MOSEI văn bản chiếm 12,74/13,42 điểm UAR bị mất, còn trên MELD nhiều lần đảo thực ra sửa lại lỗi cũ (13,63 điểm \emph{Fixes} so với 18,53 điểm \emph{Harm}).
+
+Phân tích độ nhạy phương sai còn lý giải trọn vẹn vì sao ổn định hóa kênh âm thanh không giúp tăng độ chính xác chung: phép chiếu khử hướng dịch chuyển âm học một chiều (vốn xuất hiện khi đổi từ nhiễu trắng sang giọng nói cạnh tranh làm tăng dự đoán Positive $+4{,}54$ đến $+7{,}60$ điểm trên cả ba tập) cắt giảm thành công 68\% độ nhạy âm học trên MOSEI ($95{,}61 \to 30{,}65$) và 55\% trên MELD ($118{,}96 \to 53{,}43$), nhưng độ nhạy của kênh văn bản lớn gấp 6,43 lần (MOSEI) và 5,19 lần (MELD) ($\sim 620$) nên UAR chung gần như bất biến. Cuối cùng, đánh giá các chiến lược giải mã bản dịch thứ hai (Bảng~\ref{tab:decoding}) cho thấy trung bình hóa hai bản dịch lệch 320~ms cải thiện điểm ước lượng trên tập test ($+1{,}62$ và $+2{,}39$ pts) nhưng \emph{không lặp lại đáng tin cậy} trên tập validation tách biệt nguồn ($+0{,}91$ CI $[-1{,}17,\,3{,}19]$ và $-0{,}21$ CI $[-3{,}27,\,2{,}78]$), tốn gấp 1,77 lần thời gian CPU so với beam search, đồng thời tỷ lệ kích hoạt giải mã chọn lọc bị trôi từ 25\% lên 43,48\% trên MELD do dịch chuyển phân phối.
+
+\begin{table}[H]
+\centering
+\caption{Hiệu năng UAR trung bình (\%) trên hai nền nhiễu 5~dB giữa các chiến lược giải mã văn bản (giữ nguyên khẩu trang \texttt{S1}).}
+\label{tab:decoding}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Nhóm nguồn} & \textbf{Greedy} & \textbf{Beam (w=2)} & \textbf{Alignment (320~ms)} & \textbf{Selective (25\%)} \\
+\midrule
+MOSEI test & 75,77 & 76,83 & 77,39 & 77,32 \\
+MELD test & 63,52 & 65,24 & 65,91 & 65,43 \\
+MOSEI validation & 78,28 & 77,78 & 79,18 & 79,14 \\
+MELD validation & 64,58 & 65,31 & 64,37 & 65,03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phân tích, thảo luận và hạn chế của nghiên cứu}
+
+Tổng hợp kết quả qua năm giai đoạn rút ra bốn bài học phương pháp luận có giá trị lâu dài. Thứ nhất, độ bền suy giảm không bao giờ được kết luận chỉ từ khoảng cách Clean$\to$Masked nhỏ nếu không kiểm tra đồng thời \texttt{V\_only}, độ chênh \texttt{AT} so với \texttt{AVT} và đối chứng \texttt{Erase}. Thứ hai, trong cải thiện khả năng kháng che mặt, mục tiêu huấn luyện (Modality Dropout + Clean-Teacher KD + cân bằng lớp) mang lại tác động lớn hơn độ phức tạp của riêng kiến trúc hợp nhất, đồng thời hiệu chuẩn xác suất của học sâu bằng chứng cần luôn được kiểm chứng cạnh Temperature-Scaled Softmax. Thứ ba, trên bài toán có nhiễu giọng nói, việc phân tách \emph{Switches} thành \emph{Harm} và \emph{Fixes} cùng phân tích độ nhạy hai đường chứng minh rằng sự ổn định dự đoán không tự động đồng nghĩa với tăng độ chính xác, và nút thắt chi phối mạnh nhất nằm ở sai số ngữ nghĩa của bản dịch ASR. Thứ tư, kỷ luật giữ vững kết quả âm tính trước các đối chứng đơn giản và ngưỡng bảo vệ dữ liệu sạch giúp tránh đưa ra các kết luận quá khớp trên tập kiểm thử đã được khảo sát nhiều lần.
+
+Về giới hạn phạm vi, toàn bộ thí nghiệm che mặt và tạp âm đều dựa trên mô phỏng có kiểm soát và chạy bộ dò mặt trước khi phủ khẩu trang, nên chưa phản ánh hiện tượng trượt bộ dò mặt hay thay đổi cách phát âm tự nhiên khi đeo khẩu trang thật. Bên cạnh đó, nghiên cứu mới khảo sát một bộ giải mã ASR (\texttt{Whisper base.en}), cắt clip tối đa 10--12 giây, chưa tích hợp định vị người đang nói cho bối cảnh đa khuôn mặt của MELD, và tập MELD validation có kích thước lớp Positive nhỏ (29 mẫu) khiến khoảng tin cậy còn rộng. Những giới hạn này định hình trực tiếp hướng phát triển tiếp theo của đề tài.

@@ -1,0 +1,103 @@
+\chapter{Phương pháp đề xuất}
+
+\section{Tổng quan phương pháp và kiến trúc tổng thể}
+
+Để giải quyết đồng thời bài toán nâng cao độ bền phân loại dưới suy giảm đa kênh, hiệu chuẩn độ tin cậy dưới nhiễu ngoài phân phối và lý giải cơ chế lan truyền sai số giọng nói, khóa luận đề xuất một khung phương pháp thống nhất gồm bốn khối thành phần liên hoàn. Khối thứ nhất là quy trình chuẩn hóa và kiểm toán dữ liệu đa nguồn (Unified v1/v2) kết hợp lọc góc quay khuôn mặt nhằm loại trừ rò rỉ dữ liệu và đảm bảo ranh giới nguồn nghiêm ngặt. Khối thứ hai là giao thức tạo suy giảm cặp đôi đa kênh tác động trực tiếp lên điểm ảnh khuôn mặt và tín hiệu sóng âm trước bước mã hóa. Khối thứ ba là kiến trúc hợp nhất bằng chứng hiệu chuẩn cân bằng lớp (\texttt{TMC} và \texttt{EF-TMC}) tích hợp luồng vi biểu cảm nửa mặt trên, kỹ thuật loại bỏ phương thức ngẫu nhiên và chưng cất tri thức từ mô hình sạch. Khối thứ tư là phép chẩn đoán chéo $2\times 2$ trên cùng một bản ghi nhiễu nhằm đo lường bất biến thang đo đối với hai đường lan truyền âm học và văn bản ASR.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig0_architecture.png}
+\caption{Kiến trúc tổng thể của khung hợp nhất bằng chứng điều biến theo độ bất định (\texttt{EF-TMC}) kết hợp luồng vi biểu cảm nửa mặt trên.}
+\label{fig:architecture}
+\end{figure}
+
+Như minh họa trong Hình~\ref{fig:architecture}, thay vì chỉ dựa vào đặc trưng toàn khuôn mặt vốn bị khẩu trang che mất nửa dưới, hệ thống trích xuất song song năm luồng biểu diễn gồm văn bản, âm thanh, khuôn mặt toàn phần (có hoặc không có khẩu trang), vi biểu cảm nửa mặt trên (vùng mắt và lông mày chiếm 54\% chiều cao khuôn mặt) và chuyển động quang học 4 vùng quan tâm (mắt trái, mắt phải, lông mày/giữa trán và gò má trên). Mỗi phương thức đi qua một tầng chiếu đặc thù để tạo ra cặp tham số ý kiến Dirichlet $(\mathbf{b}_m, u_m)$ kèm cơ chế suy giảm bằng chứng OOD; độ bất định $u_m$ vừa trực tiếp điều biến trọng số chú ý đa phương thức theo hệ số $(1 - u_m)$, vừa tham gia phép hợp nhất Dempster--Shafer để tạo ra phân phối dự đoán cuối cùng có độ hiệu chuẩn cao và có thể giải thích được.
+
+\section{Xây dựng bộ dữ liệu hợp nhất và kiểm toán chống rò rỉ}
+
+Để đánh giá tổng quát vượt ra ngoài một tập dữ liệu đơn lẻ, khóa luận xây dựng hai phiên bản kho dữ liệu cảm xúc 7 lớp hợp nhất (\texttt{Unified v1} gồm 31.631 clip và \texttt{Unified v2} gồm 35.899 clip) trên lược đồ 16 cột thống nhất, bảo toàn nguyên vẹn tệp video/audio gốc ở dạng muxed mà không nén lại. Bảng~\ref{tab:datasets} tổng hợp quy mô, chính sách phân chia tập và quy tắc lọc của từng bộ dữ liệu thành phần.
+
+\begin{table}[H]
+\centering
+\caption{Thành phần và quy tắc chia tập của bộ dữ liệu hợp nhất Unified v1 và Unified v2.}
+\label{tab:datasets}
+\small
+\begin{tabular}{lrrp{4.1cm}p{4.3cm}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{v1} & \textbf{v2} & \textbf{Chính sách chia tập} & \textbf{Ghi chú và quy tắc lọc} \\
+\midrule
+CMU-MOSEI~\cite{zadeh2018multimodal} & 13.510 & 13.510 & Official train/val/test (tách video) & Nhãn 7 lớp suy từ cường độ ($\mathrm{top} \ge 2\times \mathrm{second}$ và $\ge 1{,}0$); sắc thái nhị phân loại giá trị 0. \\
+MELD~\cite{poria2019meld} & 13.707 & 13.707 & Official train/dev$\to$val/test & Hội thoại phim \emph{Friends}; thiếu 1 clip dev gốc; loại 141 clip phụ có tiền tố. \\
+MER2024 & 4.414 & 4.414 & Ánh xạ theo split MER2023 + 10\% val & Đại diện kho chung MER2023/2024; loại 1.510 clip \texttt{worried}. \\
+RAVDESS & --- & 1.248 & Tách theo diễn viên (01--17 / 18--20 / 21--24) & Video phòng thu nghe--nhìn; loại lớp \texttt{calm}. \\
+MSP-Face & --- & 3.020 & Official Train/Val/Test & Khôi phục 387/728 nguồn YouTube; loại nhãn thiếu đồng thuận. \\
+\midrule
+\textbf{Tổng có nhãn} & \textbf{31.631} & \textbf{35.899} & \textbf{v2:} 25.357 / 2.969 / 7.573 & Định danh duy nhất toàn cục qua cột \texttt{sample\_id}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bên cạnh năm bộ dữ liệu chính trong Bảng~\ref{tab:datasets}, tập CMU-MOSI (2.199 clip, trong đó có 656 clip kiểm thử sắc thái khác không) được giữ tách biệt hoàn toàn để làm tập nền tảng Giai đoạn~1 và tập đánh giá chuyển miền zero-shot ở Giai đoạn~3 và~5. Toàn bộ dữ liệu được quét hướng đầu bằng lưới 478 điểm mốc MediaPipe và thuật toán \texttt{solvePnP} ở tần suất 2 khung hình/giây nhằm trích ra tập khuôn mặt gần chính diện (tỷ lệ phát hiện mặt $\ge 70\%$ và góc quay ngang $|\mathrm{yaw}| \le 30^\circ$ trên $\ge 70\%$ khung hình phát hiện được), thu được 30.581 clip cho bài toán cảm xúc 7 lớp và 12.063 clip có nhãn sắc thái nhị phân trên CMU-MOSEI và MELD.
+
+Quá trình kiểm toán dữ liệu trước thực nghiệm đã phát hiện và khắc phục bốn vấn đề nghiêm trọng có thể làm sai lệch kết luận khoa học. Thứ nhất, toàn bộ 1.657 ID kiểm thử của MER2023 (\texttt{test1}: 411, \texttt{test2}: 412, \texttt{test3}: 834) đều trùng nguyên văn bên trong tập có nhãn 5.030 clip của MER2024 với 0 trường hợp sai khác nhãn; khóa luận đã loại bỏ MER2023 khỏi danh sách huấn luyện và ánh xạ cố định tập kiểm thử nhằm triệt tiêu 100\% rò rỉ liên năm. Thứ hai, kiểm toán bộ dữ liệu MEFD (146 clip) bằng phép đối chứng tráo nhãn ngẫu nhiên (đạt $26{,}67\% \pm 5{,}16\%$, tương đương mức lớp đa số $25{,}34\%$) khẳng định MEFD chỉ gán nhãn theo đoạn phim kích thích cảm xúc chứ không phải nhãn biểu cảm khuôn mặt thực tế, do đó không dùng MEFD làm chuẩn đánh giá che mặt. Thứ ba, mã \texttt{original\_sample\_id} của MELD lặp lại giữa các tập train/dev/test, nên toàn bộ pipeline bắt buộc nối khóa bằng \texttt{sample\_id} duy nhất toàn cục. Thứ tư, mọi bộ chuẩn hóa \texttt{StandardScaler} và phép giảm chiều \texttt{PCA} (chiếu về 256 chiều văn bản, 192 chiều âm thanh và 128 chiều thị giác) đều được khớp nghiêm ngặt chỉ trên phân vùng huấn luyện.
+
+\section{Giao thức mô phỏng suy giảm đa phương thức cặp đôi}
+
+Để đảm bảo mọi so sánh giữa điều kiện sạch và suy giảm đều loại trừ nhiễu chọn mẫu, khóa luận áp dụng giao thức tạo suy giảm cặp đôi (paired degradation) trên chính các đoạn phát ngôn giống nhau. Ở kênh thị giác, khẩu trang được vẽ trực tiếp lên điểm ảnh khuôn mặt trước bước trích xuất đặc trưng theo tọa độ điểm mốc khuôn mặt với năm mức độ: ảnh gốc không che (\texttt{Clean}), khẩu trang y tế chuẩn che miệng và cằm (\texttt{S1}), khẩu trang y tế che cao qua sống mũi (\texttt{S2}), khẩu trang dạng N95 che sát vùng dưới mắt (\texttt{S3}) và khẩu trang vải tối màu (\texttt{Dark Cloth}). Trong huấn luyện, mô hình chỉ thấy \texttt{Clean} và \texttt{S1}, còn \texttt{S3} và \texttt{Dark Cloth} được giữ lại hoàn toàn cho kiểm thử ngoại suy. Để loại trừ nguy cơ mô hình học mẹo theo đường viền khẩu trang, giao thức bổ sung đối chứng xóa hình chữ nhật ngẫu nhiên cùng diện tích (\texttt{Erase}) và phép kiểm thử miếng che đồng diện tích $144 \times 56$ điểm ảnh đặt lên vùng mắt so với vùng miệng trên khung cắt $224 \times 224$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig5_qualitative_cases.png}
+\caption{Minh họa trực quan các mức độ che khẩu trang cặp đôi (\texttt{Clean}, \texttt{S1}, \texttt{S3}), vùng ROI vi biểu cảm nửa mặt trên và sự khác biệt giữa văn bản chuẩn với bản dịch Whisper thực trên giọng nói bị lọc 3,2~kHz.}
+\label{fig:qualitative}
+\end{figure}
+
+Ở kênh âm thanh và văn bản, nhằm mô phỏng hiệu ứng khẩu trang vật lý ngoài thực tế~\cite{corey2020acoustic}, tín hiệu sóng âm 16~kHz (giới hạn 10 giây đầu cho HuBERT và 12 giây cho Whisper) được cho qua bộ lọc thông thấp tần số cắt 3,2~kHz, sau đó đưa trực tiếp vào bộ nhận dạng tiếng nói \texttt{Whisper base.en} INT8 để tạo văn bản tự động thực tế với tỷ lệ lỗi từ trung bình 31,0\% (và tăng lên 46,9\% khi cộng thêm tạp âm ở mức 5~dB SNR). Hình~\ref{fig:qualitative} cho thấy sự biến dạng đồng thời của khuôn mặt và nội dung từ vựng trong các mẫu thực tế của CMU-MOSEI và MELD. Trong các thí nghiệm nhiễu nền đồng bộ ở Giai đoạn~5, cùng một tín hiệu giọng nói $x$ được trộn với nhiễu trắng Gaussian ($W$) và hỗn hợp giọng nói cạnh tranh ($S$, tổng chuẩn hóa của bốn video MOSEI huấn luyện khác nhau dịch vòng ngẫu nhiên) theo công thức điều chỉnh tỷ số tín hiệu trên nhiễu:
+\begin{equation}
+x_n = x + 10^{-\mathrm{SNR}/20}\,\frac{\|x\|_2}{\|n\|_2}\,n, \qquad \mathrm{SNR} \in \{10, 5, 0\}~\mathrm{dB}.
+\end{equation}
+Mã băm tệp âm thanh được kiểm tra tự động để xác nhận cả bộ mã hóa âm học (HuBERT) lẫn bộ giải mã ASR (Whisper) nhận đúng cùng một sóng âm nhiễu $x_n$.
+
+\section{Hợp nhất bằng chứng hiệu chuẩn và vi biểu cảm nửa mặt trên}
+
+Khóa luận xây dựng và so sánh bốn mô hình hợp nhất cốt lõi trên cùng bộ đặc trưng đầu vào: mạng Cross-Modal Transformer Softmax đa nhiệm (\texttt{M6}), mạng phân loại đa góc nhìn đáng tin cậy cân bằng lớp (\texttt{TMC}), kiến trúc hợp nhất bằng chứng điều biến theo độ bất định (\texttt{EF-TMC}) và tổ hợp lai (\texttt{ENS\_EVIDENTIAL\_HYBRID}).
+
+Đối với luồng thị giác, bên cạnh đặc trưng FER-ViT toàn mặt (12 khung hình), hệ thống tách riêng vùng 54\% phía trên khuôn mặt (không bị khẩu trang \texttt{S1}--\texttt{S3} che khuất) để trích xuất vận tốc và giá trị đỉnh biểu cảm ViT theo thời gian, kết hợp 64 đặc trưng luồng quang học và vận tốc điểm mốc trên 4 vùng mắt--lông mày--giữa trán--gò má trên. Nhờ đó, ngay cả khi nửa dưới khuôn mặt mất hoàn toàn, các vi biểu cảm nhíu mày, nheo mắt và chuyển động gò má trên vẫn cung cấp tín hiệu sắc thái hữu ích.
+
+Trong nhánh học sâu bằng chứng, mỗi phương thức $m$ tạo ra bằng chứng không âm $\mathbf{e}_m = \mathrm{Softplus}(\mathbf{h}_m)$. Tuy nhiên, thực nghiệm sơ bộ cho thấy công thức bằng chứng tiêu chuẩn gặp hai hạn chế lớn: cơ chế suy giảm bằng chứng theo chuẩn lý thuyết $\sqrt{d}$ làm suy yếu quá mức dữ liệu sạch, và hàm mất mát EDL không trọng số khiến mô hình sụp đổ về lớp đa số khi thiếu văn bản. Khóa luận khắc phục triệt để bằng hai cải tiến toán học:
+
+Thứ nhất, hệ thống áp dụng hệ số suy giảm OOD dựa trên \emph{phân vị thứ 95 thực nghiệm} $r_{m,0.95}$ của chuẩn $L_2$ đặc trưng trên tập huấn luyện:
+\begin{equation}
+\tilde{\mathbf{e}}_m = \mathbf{e}_m \cdot \exp\!\Big(-\gamma \max\big(0, \|\mathbf{z}_m\|_2 - r_{m,0.95}\big)\Big),
+\end{equation}
+giúp bảo toàn trọn vẹn bằng chứng trên dữ liệu trong phân phối nhưng suy giảm mượt mà và đẩy độ bất định $u_m \to 1$ khi gặp nhiễu OOD cường độ lớn. Trong kiến trúc \texttt{EF-TMC}, biểu diễn token của mỗi phương thức trước tầng Cross-Modal Attention được nhân điều biến theo độ tin cậy $(1 - u_m)$, cho phép tầng chú ý tự động bỏ qua kênh bị nhiễu nặng.
+
+Thứ hai, hàm mất mát huấn luyện kết hợp hàm mất mát học sâu bằng chứng cân bằng lớp (Class-Balanced EDL với trọng số nghịch đảo tần suất lớp $w_y$), thành phần điều chuẩn KL về phân phối Dirichlet đồng nhất với hệ số tăng dần $\lambda_t$, loại bỏ phương thức ngẫu nhiên trong mỗi lô huấn luyện ($p_T = 0{,}25$, $p_A = 0{,}15$, $p_V = 0{,}15$) và hàm phạt nhất quán cosin trọng số $0{,}35$ căn chỉnh biểu diễn ẩn của góc nhìn suy giảm về phía góc nhìn sạch tách đạo hàm (stop-gradient):
+\begin{equation}
+\mathcal{L}_{\mathrm{total}} = \sum_{m \in \{T, A, V, \mathrm{fused}\}} w_y\,\mathcal{L}_{\mathrm{EDL}}(\boldsymbol{\alpha}_m, y) + \lambda_t\,\mathrm{KL}\big(\mathrm{Dir}(\tilde{\boldsymbol{\alpha}}_m)\,\|\,\mathrm{Dir}(\mathbf{1})\big) + \beta_{\mathrm{cons}}\,\big(1 - \cos(\mathbf{h}_{\mathrm{deg}}, \mathrm{sg}(\mathbf{h}_{\mathrm{clean}}))\big).
+\end{equation}
+Tất cả các mô hình được tối ưu hóa bằng thuật toán AdamW (tốc độ học khởi tạo $7\times 10^{-4}$, lịch giảm cosin) và lưu điểm kiểm tra chỉ dựa trên tập kiểm định CMU-MOSEI nhằm bảo toàn tính khách quan.
+
+\section{Khung chẩn đoán chéo hai đường lan truyền nhiễu giọng nói}
+
+Khi một đoạn ghi âm nhiễu $x$ đi vào bộ phân loại đa phương thức đã huấn luyện cố định $f$, nó ảnh hưởng đồng thời tới cả đặc trưng âm học trực tiếp $A(x)$ lẫn bản dịch tự động $T(x)$. Để phân tách ảnh hưởng của từng đường mà không cần tới sóng âm sạch, khóa luận đề xuất phép chẩn đoán chéo $2 \times 2$ giữa hai loại nền nhiễu có cùng tỷ số tín hiệu trên nhiễu 5~dB là nhiễu trắng ($W$) và giọng nói cạnh tranh ($S$). Với cùng một phát ngôn, cùng đầu vào thị giác $v$ và bộ phân loại $f$, ta thu được bốn quyết định nhị phân:
+\begin{equation}
+d_{ij} = \argmax_{y \in \{0, 1\}} f_y\big(v, A(x_i), T(x_j)\big), \qquad i, j \in \{W, S\}.
+\end{equation}
+Đặt $(a, b, c, d) = (d_{WW}, d_{WS}, d_{SW}, d_{SS})$. Hai ô trên đường chéo chính ($a, d$) tương ứng với hai bản ghi vật lý thực tế, còn hai ô ngoài đường chéo ($b, c$) giữ cố định một kênh và thay đổi riêng kênh còn lại. Ảnh hưởng tọa độ của kênh văn bản ($I_T$), kênh âm học trực tiếp ($I_A$) và độ chênh lệch nhạy cảm $D$ được định nghĩa như sau:
+\begin{equation}
+I_T = \frac{[a \neq b] + [c \neq d]}{2}, \qquad I_A = \frac{[a \neq c] + [b \neq d]}{2}, \qquad D = I_T - I_A.
+\end{equation}
+Bằng cách liệt kê toàn bộ 16 cấu hình bảng nhị phân có thể của $(a, b, c, d)$, ta chứng minh được đồng nhất thức giải tích chính xác:
+\begin{equation}
+D = [a = c,\, b = d,\, a \neq b] - [a = b,\, c = d,\, a \neq c].
+\end{equation}
+Đồng nhất thức này cho thấy $D > 0$ đếm trực tiếp phần vượt trội của các mẫu mà quyết định của mô hình hoàn toàn đi theo nền nhiễu của kênh văn bản so với các mẫu đi theo riêng nền nhiễu của kênh âm thanh. Hơn nữa, trên các mẫu đảo quyết định, khóa luận phân tách rõ tổng số lần đảo (\emph{Switches}) thành số lần gây hại (\emph{Harm}: đúng chuyển thành sai) và số lần sửa lỗi (\emph{Fixes}: sai chuyển thành đúng), gắn kết trực tiếp với sự biến thiên UAR qua hệ thức $\Delta\mathrm{UAR} = \mathrm{Fixes} - \mathrm{Harm}$ và tỷ lệ đúng đồng thời trên cả hai nền nhiễu bằng UAR trung bình trừ đi một nửa tỷ lệ đảo quyết định trên đường chéo.
+
+Từ cơ chế chẩn đoán này, khóa luận kiểm nghiệm hai nhóm can thiệp: (1) chiếu tuyến tính khử hướng dịch chuyển âm học một chiều (xác định từ trung bình hiệu đặc trưng HuBERT giữa hai loại nhiễu trên tập huấn luyện), và (2) giải mã lặp lại bản dịch thứ hai bằng cách dịch chuyển cửa sổ âm thanh thêm 320~ms khoảng lặng ở đầu tệp rồi lấy trung bình vector nhúng văn bản trước bước hợp nhất, đối chiếu công bằng với tìm kiếm chùm độ rộng 2 (beam search width-2), trung bình hóa xác suất hai lần chạy và giải mã chọn lọc theo 25\% mẫu có độ tự tin thấp nhất.
+
+\section{Phân tích ưu điểm và nhược điểm của thiết kế}
+
+Thiết kế tổng thể của khóa luận sở hữu ba ưu điểm nổi bật. Thứ nhất, quy trình kiểm toán chống rò rỉ và giao thức suy giảm cặp đôi đảm bảo mọi cải thiện hay phát hiện cơ chế đều có giá trị nhân quả rõ ràng và có thể kiểm định bằng bootstrap cụm nguồn. Thứ hai, sự kết hợp giữa luồng vi biểu cảm nửa mặt trên, loại bỏ phương thức ngẫu nhiên và hợp nhất bằng chứng cân bằng lớp mang lại đồng thời ba lợi ích: giữ vững độ chính xác dữ liệu sạch, chống sụp đổ khi mất văn bản và cung cấp độ bất định nhận thức đơn điệu tin cậy mà không cần mô-đun phát hiện nhiễu bên ngoài. Thứ ba, phép chẩn đoán chéo $2\times 2$ hoàn toàn bất biến với phép co giãn xác suất, giúp đánh giá trực tiếp hành vi quyết định cuối cùng của hệ thống.
+
+Ở chiều ngược lại, thiết kế cũng có những giới hạn cần ghi nhận thẳng thắn. Quá trình mô phỏng che mặt được thực hiện sau bước phát hiện khuôn mặt trên khung hình gốc, nên chưa định lượng được tỷ lệ bỏ sót khuôn mặt của bộ dò mặt khi đối diện khẩu trang vật lý thực. Việc cắt tín hiệu âm thanh tối đa 10--12 giây và sử dụng một bộ giải mã Whisper duy nhất có thể chưa bao quát hết các phát ngôn rất dài hoặc đặc thù của các kiến trúc ASR khác. Ngoài ra, trên các hội thoại nhiều người nói như MELD, bộ theo dõi khuôn mặt lớn nhất chưa tích hợp định vị người đang nói, khiến chất lượng tín hiệu thị giác trên MELD thấp hơn đáng kể so với CMU-MOSEI đơn người nói.

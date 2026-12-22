@@ -1,0 +1,67 @@
+\chapter{Cơ sở lý thuyết}
+
+\section{Các khái niệm và định nghĩa cơ bản}
+
+Để tránh sự nhầm lẫn phương pháp luận thường gặp trong lĩnh vực học đa phương thức, khóa luận phân định rạch ròi ba dạng bài toán suy giảm đầu vào. Dạng thứ nhất là \emph{che khuất khuôn mặt cục bộ} (face occlusion), trong đó thông tin vùng miệng và mũi bị loại bỏ trực tiếp ở mức điểm ảnh trước khi đưa qua bộ mã hóa thị giác, trong khi luồng video vẫn còn nguyên vẹn ở vùng mắt, lông mày và cử động đầu. Với khẩu trang vật lý ngoài đời thực, che khuất thị giác luôn đi kèm suy hao âm học tần số cao và sai số nhận dạng tiếng nói~\cite{corey2020acoustic,bujnowski2023select}. Dạng thứ hai là \emph{thiếu hoàn toàn phương thức} (missing modalities), khi toàn bộ một kênh đặc trưng bị xóa bằng không; đây chỉ là đối chứng cực đoan chứ không thể thay thế cho kiểm thử che mặt. Dạng thứ ba là \emph{mã hóa tự động che mặt nạ} (masked autoencoding --- MAE), vốn là một mục tiêu học biểu diễn tự giám sát chứ không đồng nghĩa với khả năng kháng khẩu trang y tế.
+
+Bên cạnh đó, hai bài toán mục tiêu trong lĩnh vực tính toán cảm xúc cần được tách biệt về đầu ra và thước đo. Bài toán phân loại cảm xúc rời rạc 7 lớp thường chịu mất cân bằng lớp rất lớn (lớp trung tính chiếm ưu thế), trong khi bài toán phân loại sắc thái nhị phân có tỷ lệ lớp tích cực và tiêu cực đối lập nhau giữa các bộ dữ liệu (CMU-MOSEI thiên về tích cực, còn MELD thiên về tiêu cực với tỷ lệ vượt quá 2:1). Do đó, bên cạnh độ chính xác tổng thể (Acc-2 hoặc Accuracy) và sai số tuyệt đối trung bình (MAE) cho hồi quy, khóa luận sử dụng độ nhạy trung bình không trọng số (Unweighted Average Recall --- UAR) và Macro-F1 làm thước đo chính. Độ bền trước suy giảm được đo bằng khoảng cách suy giảm $\Delta_{\mathrm{gap}} = M(\mathrm{clean}) - M(\mathrm{degraded})$ song hành với giá trị tuyệt đối trên dữ liệu suy giảm, bởi một khoảng cách nhỏ chỉ có ý nghĩa khi mô hình thực sự sử dụng kênh thị giác và không hy sinh hiệu năng trên dữ liệu sạch.
+
+Về đánh giá chất lượng xác suất dự đoán, khóa luận sử dụng ba thước đo chuẩn~\cite{guo2017calibration}: sai số hiệu chuẩn kỳ vọng với 10 khoảng đều (Expected Calibration Error --- ECE), hàm mất mát log-hợp lý âm (Negative Log-Likelihood --- NLL) và điểm Brier. Trong đó, ECE được xác định như sau:
+\begin{equation}
+\mathrm{ECE} = \sum_{b=1}^{B} \frac{|I_b|}{N} \big|\mathrm{acc}(I_b) - \mathrm{conf}(I_b)\big|,
+\end{equation}
+với $B = 10$ là số khoảng tin cậy, $I_b$ là tập các mẫu có xác suất dự đoán cực đại rơi vào khoảng thứ $b$, còn $\mathrm{acc}(I_b)$ và $\mathrm{conf}(I_b)$ lần lượt là độ chính xác thực nghiệm và độ tự tin trung bình trong khoảng đó.
+
+Đối với bài toán phân tích đường lan truyền nhiễu ở giai đoạn cuối, khóa luận vận dụng khái niệm \emph{ảnh hưởng tọa độ của hàm Boolean} (coordinate influence)~\cite{odonnell2014boolean}. Khi xét hai đầu vào phụ thuộc cùng một nhiễu sóng âm và một đầu ra quyết định nhị phân, ảnh hưởng của từng tọa độ đo xác suất thay đổi nhãn đầu ra khi chỉ hoán đổi riêng tọa độ đó và giữ nguyên tọa độ còn lại. Đại lượng này hoàn toàn bất biến với mọi phép biến đổi đơn điệu làm co giãn xác suất mà không làm đổi nhãn dự đoán.
+
+\section{Các mô hình và phương pháp học đa phương thức nền tảng}
+
+\subsection{Hợp nhất đa phương thức cổ điển và kiến trúc Transformer}
+
+Các phương pháp hợp nhất đa phương thức kinh điển tạo thành thang đối sánh nền tảng cho khóa luận. Mạng hợp nhất Tensor (Tensor Fusion Network --- TFN)~\cite{zadeh2017tensor} mô hình hóa tường minh tương tác đơn phương thức, song phương thức và tam phương thức thông qua tích ngoài của các véc-tơ đặc trưng mở rộng. Mạng hợp nhất hạng thấp (Low-rank Multimodal Fusion --- LMF)~\cite{liu2018efficient} phân rã tensor trọng số thành các nhân tử hạng thấp riêng cho từng phương thức nhằm giảm độ phức tạp tính toán. Để xử lý sự không đồng bộ theo thời gian giữa lời nói, âm điệu và hình ảnh, Transformer đa phương thức (Multimodal Transformer --- MulT)~\cite{tsai2019multimodal} sử dụng cơ chế chú ý chéo có hướng (directional cross-modal attention) giữa mọi cặp phương thức. Ngoài ra, MISA~\cite{hazarika2020misa} phân tách biểu diễn thành không gian bất biến phương thức và không gian đặc thù phương thức.
+
+Trong các hệ thống hiện đại hơn, kiến trúc Cross-Modal Transformer biểu diễn mỗi nguồn tín hiệu (văn bản, âm thanh, khuôn mặt toàn phần, vi biểu cảm nửa mặt trên, chuyển động quang học) thành một token trong cùng không gian ẩn kích thước $d$, sau đó áp dụng nhiều tầng tự chú ý đa đầu (Multi-Head Self-Attention) kết hợp cổng trọng số học được. Tuy nhiên, nếu huấn luyện theo cách thông thường, các kiến trúc này có xu hướng phụ thuộc quá mức vào văn bản (modality laziness), khiến mô hình gần như rơi về mức dự đoán ngẫu nhiên khi văn bản bị mất hoặc suy giảm nghiêm trọng. Hai kỹ thuật bổ trợ thiết yếu được sử dụng là loại bỏ phương thức ngẫu nhiên trong huấn luyện (Modality Dropout) và chưng cất tri thức từ mô hình giáo viên sạch (Clean-Teacher Knowledge Distillation), trong đó biểu diễn và phân phối logit của mẫu bị che mặt được căn chỉnh về phía mẫu sạch ghép cặp thông qua hàm mất mát nhất quán cosin và phân kỳ Kullback--Leibler (KL).
+
+\subsection{Học sâu bằng chứng, quy tắc Dempster--Shafer và Temperature Scaling}
+
+Phân loại đa góc nhìn đáng tin cậy (Trusted Multi-View Classification --- TMC)~\cite{han2021trusted,han2023trusted} dựa trên lý thuyết bằng chứng Dempster--Shafer và lô-gic chủ quan (Subjective Logic). Với bài toán phân loại $K$ lớp ($K = 2$ cho sắc thái nhị phân), mỗi phương thức $m \in \{V, A, T\}$ không xuất trực tiếp xác suất Softmax mà dự đoán một véc-tơ bằng chứng không âm $\mathbf{e}_m = (e_{m,1}, \dots, e_{m,K}) \ge 0$, từ đó tham số hóa phân phối Dirichlet với tham số nồng độ $\boldsymbol{\alpha}_m = \mathbf{e}_m + \mathbf{1}$ và tổng cường độ Dirichlet $S_m = \sum_{k=1}^{K} \alpha_{m,k}$. Khối tin tưởng (belief mass) cho từng lớp và khối độ bất định nhận thức (epistemic uncertainty) của phương thức $m$ được xác định chặt chẽ bởi:
+\begin{equation}
+b_{m,k} = \frac{e_{m,k}}{S_m}, \qquad u_m = \frac{K}{S_m}, \qquad u_m + \sum_{k=1}^{K} b_{m,k} = 1.
+\end{equation}
+Khi một phương thức nhận đầu vào nhiễu hoặc ngoài phân phối, bằng chứng thu được nhỏ dẫn tới $u_m \to 1$, biểu thị mô hình nhận thức rõ sự thiếu tin cậy của kênh đó. Ý kiến của hai phương thức $\mathcal{M}_1 = (\mathbf{b}_1, u_1)$ và $\mathcal{M}_2 = (\mathbf{b}_2, u_2)$ được kết hợp động theo quy tắc Dempster--Shafer giảm xung đột:
+\begin{equation}
+b_k = \frac{b_{1,k} b_{2,k} + b_{1,k} u_2 + b_{2,k} u_1}{1 - C}, \qquad u = \frac{u_1 u_2}{1 - C}, \qquad C = \sum_{i \neq j} b_{1,i} b_{2,j}.
+\end{equation}
+Theo tính chất giao hoán và kết hợp, quy tắc này mở rộng trực tiếp cho ba phương thức $\mathcal{M} = \mathcal{M}_T \oplus \mathcal{M}_A \oplus \mathcal{M}_V$. Một kênh có độ bất định $u_m$ cao sẽ tự động giảm trọng số ảnh hưởng tới quyết định tổng hợp mà không cần huấn luyện bộ phát hiện nhiễu riêng biệt.
+
+Để đảm bảo đánh giá hiệu chuẩn một cách công bằng, khóa luận luôn đối chiếu hợp nhất bằng chứng với kỹ thuật điều chỉnh nhiệt độ hậu xử lý (Temperature Scaling)~\cite{guo2017calibration} áp dụng cho mô hình Softmax. Kỹ thuật này tìm một tham số vô hướng dương duy nhất $T > 0$ bằng cách cực tiểu hóa NLL trên một tập hiệu chuẩn tách biệt nguồn, sau đó tính xác suất hiệu chuẩn $\hat{p}_k = \mathrm{softmax}(\mathbf{z} / T)_k$. Phép biến đổi này giữ nguyên hoàn toàn nhãn dự đoán cực đại nhưng thường cải thiện mạnh ECE và NLL của mạng Softmax.
+
+\section{Các công cụ và bộ mã hóa nền tảng sử dụng}
+
+Chất lượng biểu diễn đơn phương thức đóng vai trò quyết định đối với cả hiệu năng sạch lẫn khả năng chống chịu suy giảm. Khóa luận khai thác một hệ sinh thái các bộ mã hóa tiền huấn luyện chuyên biệt cho từng kênh tín hiệu. Đối với kênh văn bản, nghiên cứu tiến hóa từ biểu diễn thống kê TF-IDF/SVD sang câu nhúng gọn nhẹ \texttt{all-MiniLM-L6-v2}, và hoàn thiện bằng tổ hợp các mô hình ngôn ngữ tiền huấn luyện mạnh gồm \texttt{siebert/sentiment-roberta-large-english} và \texttt{cardiffnlp/twitter-roberta-base-sentiment-latest}. Đối với kênh âm thanh, ngoài đặc trưng âm học cổ điển MFCC và phổ log-mel ở giai đoạn đầu, nghiên cứu sử dụng các bộ mã hóa tự giám sát giọng nói hiện đại gồm \texttt{wav2vec2-base} và đặc biệt là \texttt{superb/hubert-large-superb-er} dựa trên kiến trúc HuBERT~\cite{hsu2021hubert} được tinh chỉnh cho nhận diện cảm xúc giọng nói.
+
+Đối với chuyển đổi giọng nói thành văn bản tự động, khóa luận sử dụng mô hình \texttt{Whisper base.en}~\cite{radford2023whisper} chạy suy luận định lượng INT8 trên CPU nhằm tái lập chính xác hành vi và lỗi giải mã ASR thực tế trên các sóng âm bị lọc thông thấp và trộn tạp âm. Đối với kênh thị giác, quá trình phát hiện khuôn mặt và ước lượng hướng đầu sử dụng kết hợp OpenCV Zoo YuNet và lưới 478 điểm mốc khuôn mặt MediaPipe kết hợp thuật toán \texttt{solvePnP}. Biểu diễn hình ảnh khuôn mặt được nâng cấp từ ResNet-18 tiền huấn luyện trên ImageNet lên Vision Transformer chuyên biệt cho biểu cảm khuôn mặt (\texttt{trpakov/vit-face-expression} --- FER-ViT), bổ sung chuyển động quang học Farneback trên 4 vùng nửa mặt trên và đối chuẩn với các mô hình thị giác--ngôn ngữ lớn như CLIP-ViT-L/14~\cite{radford2021clip} và SigLIP-Base.
+
+\section{Các nghiên cứu liên quan}
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp các nhóm nghiên cứu liên quan và vị trí đóng góp của khóa luận.}
+\label{tab:related_work}
+\small
+\begin{tabular}{p{3.0cm}p{3.8cm}p{7.1cm}}
+\toprule
+\textbf{Nhóm nghiên cứu} & \textbf{Công trình tiêu biểu} & \textbf{Đặc điểm chính và khoảng trống còn tồn tại} \\
+\midrule
+Nhận diện đa phương thức có khẩu trang thực & Bujnowski et al.~\cite{bujnowski2023select}, Yang et al.~\cite{yang2022masked}, Corey et al.~\cite{corey2020acoustic} & Cung cấp bằng chứng thực tế về suy giảm thị giác (V: 27,0\%$\to$16,3\% F1), suy hao âm học và lỗi ASR khi đeo khẩu trang, nhưng quy mô mẫu nhỏ ($\sim$400 clip) và chưa công khai mã/dữ liệu đầy đủ để đối chuẩn rộng. \\
+\midrule
+Kháng thiếu và nhiễu phương thức & MMIN~\cite{zhao2021missing}, TFR-Net~\cite{yuan2021transformer}, MissModal~\cite{lin2023missmodal}, Robust-MSA~\cite{mao2023robust}, Hazarika et al.~\cite{hazarika2022analyzing} & Tập trung tái tạo hoặc căn chỉnh biểu diễn khi mất toàn bộ kênh hay nhiễu đặc trưng. Tuy nhiên, kiểm toán mã nguồn cho thấy kho công khai của MissModal tại commit ghim không chứa mã huấn luyện; các phương pháp ít đánh giá suy giảm cặp đôi ở mức pixel và sóng âm. \\
+\midrule
+Kiến trúc xu hướng 2024--2026 & DQF/Q-Former~\cite{miyoshi2026dqf}, Prompt-MER, Sparse MoE, Rectified Flow, MER2024 & DQF đề xuất trích xuất dựa trên truy vấn thích nghi không cần giáo viên đầy đủ; các kiến trúc mới mạnh trên dữ liệu sạch nhưng thiếu so sánh trực diện dưới cùng bộ đặc trưng và mục tiêu huấn luyện với Clean-Teacher KD và Evidential Fusion. \\
+\midrule
+Hiệu chuẩn, ASR và đa giả thuyết & TMC~\cite{han2021trusted,han2023trusted}, Guo et al.~\cite{guo2017calibration}, Ganesan et al.~\cite{ganesan2021nbest}, Rugayan et al.~\cite{rugayan2023semantic} & TMC định lượng tốt độ bất định nhưng thường chưa được kiểm định song song với Temperature-Scaled Softmax trên chuyển miền; các nghiên cứu N-best ASR cho SLU chưa tách bạch ảnh hưởng nhân quả giữa nhánh âm học trực tiếp và nhánh văn bản từ cùng một bản ghi nhiễu. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:related_work} tóm tắt bốn hướng nghiên cứu sát sườn nhất với khóa luận. Có thể thấy các công trình trước đây chủ yếu giải quyết rời rạc từng mảnh ghép: hoặc chỉ xét che khuất ảnh tĩnh, hoặc chỉ xét mất phương thức ở mức vector đặc trưng, hoặc chỉ đánh giá chất lượng ASR riêng lẻ. Khóa luận này lấp đầy khoảng trống bằng cách liên kết trọn vẹn cả chuỗi từ kiểm toán dữ liệu đa nguồn, tạo suy giảm cặp đôi pixel--âm học--ASR, hợp nhất bằng chứng hiệu chuẩn tích hợp vi biểu cảm nửa mặt trên, cho tới chẩn đoán chéo hai đường lan truyền nhiễu giọng nói với kiểm định thống kê bootstrap cụm chặt chẽ.

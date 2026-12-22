@@ -1,0 +1,16 @@
+\begin{center}
+\textbf{\large{Tóm tắt}}
+\end{center}
+
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+\begin{small}
+Các hệ thống nhận diện sắc thái và cảm xúc đa phương thức kết hợp thị giác, âm thanh và văn bản thường đạt hiệu năng cao trong điều kiện ghi hình lý tưởng, nhưng suy giảm nghiêm trọng khi một hoặc nhiều phương thức bị hư hại trong môi trường thực tế như người nói đeo khẩu trang, giọng nói bị suy hao tần số cao, nhiễu nền mạnh và sai số nhận dạng tiếng nói tự động (ASR). Khóa luận này trình bày một nghiên cứu hệ thống và toàn diện về bài toán phân loại sắc thái và cảm xúc đa phương thức dưới điều kiện suy giảm đồng thời nhiều kênh đầu vào, dựa trên kho thực nghiệm hợp nhất quy mô 35.899 đoạn video từ năm bộ dữ liệu chuẩn (CMU-MOSEI, MELD, MER2024, RAVDESS, MSP-Face) cùng kiểm chứng chuyển miền ngoại lai trên CMU-MOSI và kiểm toán chất lượng dữ liệu nghiêm ngặt.
+
+Về mặt phương pháp, khóa luận xây dựng quy trình mô phỏng suy giảm cặp đôi ở mức pixel và sóng âm, phát hiện và loại bỏ hoàn toàn rò rỉ dữ liệu liên năm giữa MER2023 và MER2024 (1.657/1.657 mẫu trùng khớp), đồng thời đề xuất kiến trúc hợp nhất bằng chứng cân bằng lớp (Class-Balanced Evidential Multimodal Fusion --- \texttt{TMC} và \texttt{EF-TMC}) kết hợp luồng vi biểu cảm nửa mặt trên (vùng mắt, lông mày và luồng quang học 4 vùng) với kỹ thuật loại bỏ phương thức ngẫu nhiên (Modality Dropout) và chưng cất tri thức từ mô hình sạch (Clean-Teacher Knowledge Distillation). Bên cạnh đó, khóa luận thiết lập khung chẩn đoán chéo $2\times 2$ bất biến theo thang đo xác suất nhằm định lượng mức độ lan truyền nhiễu sóng âm qua hai đường độc lập: đặc trưng âm học trực tiếp và văn bản giải mã tự động.
+
+Kết quả thực nghiệm trên tập kiểm thử sắc thái 3.126 clip (5 hạt giống ngẫu nhiên) cho thấy tổ hợp hợp nhất bằng chứng đạt độ chính xác nhị phân 84,29\% trên dữ liệu sạch, 81,09\% dưới điều kiện khẩu trang y tế kèm bản dịch Whisper thực (31\% WER), 77,15\% ở mức nhiễu 5~dB (47\% WER), giảm sai số hiệu chuẩn ECE từ 2,5 đến 4 lần so với kiến trúc Softmax tiêu chuẩn và đạt 81,40\%--82,01\% trong bài toán chuyển miền zero-shot trên CMU-MOSI (vượt mô hình \texttt{MulT} huấn luyện nội miền 79,01\%). Trong kiểm định chuẩn hóa tách biệt nguồn và chẩn đoán chéo trên 928 nguồn video/hội thoại độc lập, khóa luận chỉ ra phát hiện cơ chế then chốt: kênh văn bản ASR gây tỷ lệ đảo quyết định vượt trội từ 7,54 đến 14,77 điểm phần trăm so với kênh âm học trực tiếp (đúng trên 60/60 tổ hợp kiểm thử), đồng thời lượng hóa rõ giới hạn của các chiến lược huấn luyện thay thế và giải mã lặp lại.
+
+\vspace*{0.8cm}
+\textbf{Từ khóa}: Phân loại sắc thái đa phương thức, Che khuất khuôn mặt, Hợp nhất bằng chứng, Hiệu chuẩn độ tin cậy, Nhiễu giọng nói và ASR.
+\end{small}

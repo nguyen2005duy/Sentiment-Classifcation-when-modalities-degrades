@@ -1,0 +1,15 @@
+\begin{center}
+\textbf{\large{Abstract}}
+\end{center}
+
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{small}
+Multimodal sentiment and emotion recognition systems combining vision, audio, and text achieve strong performance under clean recording conditions, yet degrade substantially when real-world stressors such as medical face masks, high-frequency acoustic attenuation, background interference, and automatic speech recognition (ASR) errors corrupt one or more modalities simultaneously. This thesis presents a systematic empirical and methodological investigation of multimodal sentiment and emotion classification under degraded modalities, built upon a unified multi-corpus benchmark of 35,899 labeled utterances (CMU-MOSEI, MELD, MER2024, RAVDESS, and MSP-Face), zero-shot cross-dataset validation on CMU-MOSI, and rigorous data-integrity auditing.
+
+Methodologically, we construct a paired pixel-level occlusion and waveform-degradation protocol, uncover and eliminate a 100\% cross-year test leakage between MER2023 and MER2024 (1,657/1,657 overlapping test IDs), and develop a Class-Balanced Evidential Multimodal Fusion framework (\texttt{TMC} and \texttt{EF-TMC}) integrating visible upper-face micro-expressions (eye/brow ViT dynamics and 4-ROI optical flow), modality dropout, and clean-teacher knowledge distillation. Furthermore, we introduce a scale-invariant $2\times 2$ crossed decision diagnostic to isolate whether a single noisy speech waveform alters downstream sentiment decisions primarily through direct acoustic representations or through its automatic transcript.
+
+Across 3,126 held-out sentiment clips (5 seeds), our evidential hybrid ensemble achieves 84.29\% Acc-2 on clean inputs, 81.09\% under surgical masks with real muffled Whisper ASR (31\% WER), and 77.15\% at 5~dB noise (47\% WER), cutting expected calibration error (ECE) by 2.5--4$\times$ relative to uncalibrated softmax while transferring zero-shot to CMU-MOSI at 81.40\%--82.01\% (outperforming in-domain \texttt{MulT} at 79.01\%). In a strictly leak-free benchmark against temperature-scaled softmax and a crossed decision study spanning 928 independent foreground sources, we demonstrate that the ASR transcript path triggers 7.54 to 14.77 percentage points more decision switches than direct audio (consistent across 60/60 test configurations), and we rigorously quantify the empirical boundaries of repeated decoding and adaptive training interventions.
+
+\vspace*{0.8cm}
+\textbf{Keywords}: Multimodal Sentiment Analysis, Masked-Face Occlusion, Evidential Fusion, Probability Calibration, Speech Interference and ASR.
+\end{small}
