@@ -1,6 +1,6 @@
 # Masked Multimodal Emotion & Sentiment Recognition — Research Hub
 
-This directory is the central research reference for the **Masked MER** workspace (`/mnt/data/duy-nguyen/additional_data/wav_transcript`). It consolidates all literature briefs, empirical findings, measured results, dataset audits, and runnable experiment registries without modifying any underlying data, feature caches, or script paths.
+This directory collects the research papers, findings, experiment protocols and results. Some historical instructions refer to the original workspace at `/mnt/data/duy-nguyen/additional_data/wav_transcript` and require local path adjustments.
 
 ## Active research direction
 [Current paper draft](paper/crossed/main.pdf) · [Crossed decision study](findings/crossed.md) · [Compact replication](results/crossed_paper.zip)
@@ -33,7 +33,7 @@ The manuscript uses the December 17 corrected benchmark. The historical experime
 
 | Section | Document | Purpose |
 |---|---|---|
-| **Manuscript** | [PAPER_DRAFT.md](PAPER_DRAFT.md) | Current paired sentiment study and calibration results |
+| **Manuscript** | [PAPER_DRAFT.md](PAPER_DRAFT.md) | Earlier paired sentiment study and calibration results |
 | **Findings** | [findings/key_findings.md](findings/key_findings.md) | Core empirical takeaways, what worked vs. what didn't, and critical data audits |
 | | [findings/masked_sentiment_directions.md](findings/masked_sentiment_directions.md) | Concrete research directions for making sentiment classification truly robust on masked faces |
 | | [findings/literature_synthesis.md](findings/literature_synthesis.md) | State-of-the-art summary (masked FER, missing-modality MER, feature stacks, novelty gap) |
